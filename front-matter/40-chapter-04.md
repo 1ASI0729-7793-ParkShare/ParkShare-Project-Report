@@ -822,6 +822,99 @@ Evidencias de código fuente:
 
 Las validaciones descritas corresponden a las restricciones identificadas en el código fuente. Su comprobación mediante pruebas de ejecución y escenarios de aceptación se documenta en las evidencias correspondientes del Capítulo V.
 
+##### Domain Events
+
+Los Domain Events representan acontecimientos relevantes que ocurren dentro del dominio de negocio. Su utilización permite comunicar cambios de estado y facilitar la ejecución de comportamientos asociados a dichos acontecimientos.
+
+En ParkShare, los eventos de dominio implementan la interfaz `DomainEvent`, definida en el paquete `shared.domain.events`. Asimismo, la clase `AbstractDomainAggregateRoot` proporciona los métodos `registerEvent()` y `pullDomainEvents()` para gestionar los eventos registrados por los agregados.
+
+Los siguientes eventos fueron identificados en la implementación del backend.
+
+| Bounded Context            | Domain Event                       | Acontecimiento representado                     |
+| -------------------------- | ---------------------------------- | ----------------------------------------------- |
+| Booking                    | `ParkingListingCreatedEvent`       | Creación de una publicación de estacionamiento. |
+| Booking                    | `ReservationCreatedEvent`          | Registro de una nueva reserva.                  |
+| Booking                    | `ReservationCompletedEvent`        | Finalización de una reserva de estacionamiento. |
+| Parking Space Management   | `ParkingSpaceCreatedEvent`         | Registro de un espacio de estacionamiento.      |
+| Profile                    | `ProfileCreatedEvent`              | Creación de un perfil de usuario.               |
+| Profile                    | `VerificationDocumentCreatedEvent` | Registro de un documento de verificación.       |
+| Reputation & Notifications | `NotificationCreatedEvent`         | Creación de una notificación.                   |
+| Reputation & Notifications | `RatingCreatedEvent`               | Creación de una valoración.                     |
+| Reputation & Notifications | `RatingSubmittedEvent`             | Registro persistido de una valoración.          |
+| Incident Reporting         | `IncidentCreatedEvent`             | Registro de un incidente.                       |
+| Emergency Alerts           | `EmergencyAlertCreatedEvent`       | Creación de una alerta de emergencia.           |
+
+###### Publicación y procesamiento de eventos
+
+La implementación utiliza `ApplicationEventPublisher` de Spring Framework para publicar determinados eventos desde los servicios de aplicación. Los componentes interesados pueden reaccionar mediante métodos anotados con `@EventListener`.
+
+Este mecanismo permite que un Bounded Context ejecute comportamientos como consecuencia de acontecimientos producidos en otro contexto.
+
+| Domain Event                | Publicador                      | Event Handler                      | Bounded Context receptor | Resultado esperado                                                                                |
+| --------------------------- | ------------------------------- | ---------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `ReservationCompletedEvent` | `ReservationCommandServiceImpl` | `ReservationCompletedEventHandler` | Payments                 | Cálculo de comisión, actualización de ingresos y registro de una transacción.                     |
+| `RatingSubmittedEvent`      | `RatingCommandServiceImpl`      | `ListingRatingEventHandler`        | Booking                  | Actualización de la puntuación y cantidad de valoraciones del estacionamiento cuando corresponde. |
+
+###### Event Flow 1: Generación automática de ingresos
+
+Este flujo representa una iniciativa de automatización orientada a facilitar la gestión económica de los propietarios.
+
+Cuando una reserva cambia al estado `completed`, el servicio `ReservationCommandServiceImpl` publica un evento `ReservationCompletedEvent`.
+
+El Bounded Context Payments recibe el evento mediante `ReservationCompletedEventHandler`, que delega su procesamiento a `PaymentsCommandServiceImpl`.
+
+El servicio comprueba que exista un importe asociado y que no se haya registrado previamente una transacción para la reserva. Posteriormente, calcula el ingreso neto del propietario, actualiza su saldo y registra la transacción correspondiente.
+
+| Elemento                  | Descripción                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| Actor                     | Conductor.                                                                               |
+| Command                   | `UpdateReservationStatusCommand`.                                                        |
+| Aggregate                 | `Reservation`.                                                                           |
+| Domain Event              | `ReservationCompletedEvent`.                                                             |
+| Event Handler             | `ReservationCompletedEventHandler`.                                                      |
+| Regla de negocio          | Aplicar la comisión de la plataforma y comprobar la existencia de transacciones previas. |
+| Modelos afectados         | `OwnerPayout`, `PaymentTransaction`.                                                     |
+| Resultado                 | Registro automático de ingresos para el propietario.                                     |
+| User Stories relacionadas | US20, US23, US26.                                                                        |
+| Iniciativa de innovación  | Automatización.                                                                          |
+
+###### Event Flow 2: Actualización automática de reputación
+
+Este flujo permite mantener actualizada la información de reputación de los estacionamientos a partir de las valoraciones registradas por los usuarios.
+
+Cuando `RatingCommandServiceImpl` registra una valoración válida, actualiza la reputación del usuario calificado y publica el evento `RatingSubmittedEvent`.
+
+El Bounded Context Booking recibe dicho evento mediante `ListingRatingEventHandler`. El componente consulta la reserva asociada y comprueba que el usuario calificado corresponda al propietario.
+
+Cuando se cumple esta condición y existe la publicación correspondiente, se actualiza la puntuación promedio y la cantidad de valoraciones del estacionamiento.
+
+| Elemento                  | Descripción                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Actor                     | Usuario que registra una valoración.                                                                       |
+| Command                   | `CreateRatingCommand`.                                                                                     |
+| Aggregate                 | `Rating`.                                                                                                  |
+| Domain Event              | `RatingSubmittedEvent`.                                                                                    |
+| Event Handler             | `ListingRatingEventHandler`.                                                                               |
+| Regla de negocio          | Actualizar la puntuación del estacionamiento únicamente cuando la valoración corresponde a su propietario. |
+| Aggregate afectado        | `ParkingListing`.                                                                                          |
+| Resultado                 | Actualización automática de la información de reputación del estacionamiento.                              |
+| User Stories relacionadas | US13, US24, US26.                                                                                          |
+| Iniciativa de innovación  | Automatización y adaptación de la información.                                                             |
+
+###### Evidencias de implementación
+
+- [ReservationCompletedEvent](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/domain/model/events/ReservationCompletedEvent.java).
+- [ReservationCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/application/internal/commandservices/ReservationCommandServiceImpl.java).
+- [ReservationCompletedEventHandler](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/application/internal/eventhandlers/ReservationCompletedEventHandler.java).
+- [PaymentsCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/application/internal/commandservices/PaymentsCommandServiceImpl.java).
+- [RatingSubmittedEvent](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/events/RatingSubmittedEvent.java).
+- [RatingCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/application/internal/commandservices/RatingCommandServiceImpl.java).
+- [ListingRatingEventHandler](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/application/internal/eventhandlers/ListingRatingEventHandler.java).
+
+La existencia de una clase de evento o su registro dentro de un agregado no implica necesariamente su publicación y procesamiento por otros componentes. Los flujos descritos corresponden a los mecanismos de publicación y consumo explícitamente identificados en el código fuente.
+
+Las pruebas de ejecución correspondientes se presentan en las evidencias de implementación y validación del Capítulo V.
+
 ### 4.6.2. Software Architecture Context Diagram.
 
 ![ParkShare Context Diagram](../assets/chapter-04/SystemContext-dark.png)
