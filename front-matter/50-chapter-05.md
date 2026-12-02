@@ -1803,6 +1803,120 @@ Los frentes de trabajo comprenden las siguientes responsabilidades:
 
 - **Final Documentation:** consolidación de los capítulos del informe, actualización del registro de versiones, Student Outcome, evidencias de colaboración, conclusiones y demás artefactos correspondientes a la entrega final.
 
+#### 5.2.4.3. Sprint Backlog 4
+
+Durante el Sprint 4, el equipo orientó sus actividades hacia la consolidación de la versión final de ParkShare, priorizando el fortalecimiento del sistema de autenticación, la vinculación de cuentas con perfiles de usuario, la integración de los servicios REST con la Web Application y la preparación de las evidencias correspondientes al cierre del proyecto.
+
+El Sprint Backlog comprende tareas de implementación, integración, validación, documentación y preparación de los entregables finales. Las tareas técnicas se relacionan con las User Stories definidas en el Product Backlog y con las actividades transversales necesarias para la Release Review.
+
+El seguimiento de las actividades del Sprint 4 se realiza mediante Trello, utilizando un tablero organizado en las columnas To-Do, In Progress, To Review y Done. Esta organización permite visualizar el estado de las tareas, facilitar la coordinación entre los integrantes del equipo y realizar el seguimiento de los avances correspondientes a la entrega final.
+
+<div align="center">
+
+![Sprint Backlog 4 - Trello](../assets/chapter-05/sprint-4-backlog.png)
+
+_Tablero de seguimiento de las actividades correspondientes al Sprint 4. Fuente: elaboración propia._
+
+</div>
+
+**URL del tablero:** [ParkShare – Sprint Backlog 4](https://trello.com/b/bySQh4bX/parkshare-sprint-backlog-4)
+
+A continuación, se presentan las tareas técnicas y transversales correspondientes al Sprint 4, considerando los avances registrados en los repositorios del proyecto y las actividades necesarias para la entrega final.
+
+**Sprint #: Sprint 4**
+
+| Story ID    | Story Title                                                      | Task ID | Task Title                     | Task Description                                                                                                                                         | Estimation (Hours) | Assigned To            | Status      |
+| ----------- | ---------------------------------------------------------------- | ------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---------------------- | ----------- |
+| US02, US05  | Inicio de sesión / Servicio API de usuarios e identidad          | TSK401  | Vinculación de cuentas         | Vincular las cuentas de usuario con sus respectivos perfiles e incluir los roles y el identificador del perfil en la respuesta de autenticación.         | Pendiente          | F4bris                 | To Review   |
+| US01, US05  | Registro de usuario / Servicio API de usuarios e identidad       | TSK402  | Creación de perfiles           | Implementar la creación automática de perfiles durante el registro y configurar cuentas administrativas y de demostración.                               | Pendiente          | F4bris                 | To Review   |
+| US03, US05  | Verificación de identidad / Servicio API de usuarios e identidad | TSK403  | Documentos de identidad        | Incorporar la creación de documentos de identidad asociados a cuentas nuevas y existentes.                                                               | Pendiente          | F4bris                 | To Review   |
+| US01, US02  | Registro de usuario / Inicio de sesión                           | TSK404  | Interfaces de autenticación    | Implementar las interfaces de registro e inicio de sesión en la Web Application.                                                                         | Pendiente          | F4bris                 | To Review   |
+| US02, US05  | Inicio de sesión / Servicio API de usuarios e identidad          | TSK405  | Sesiones y protección de rutas | Implementar la gestión de sesiones, interceptor HTTP y mecanismos de protección de rutas según los roles del usuario.                                    | Pendiente          | F4bris                 | To Review   |
+| US02, US05  | Inicio de sesión / Servicio API de usuarios e identidad          | TSK406  | Cuenta y cierre de sesión      | Integrar la visualización de la cuenta autenticada, el cierre de sesión y la restricción del selector de roles.                                          | Pendiente          | F4bris                 | To Review   |
+| US05        | Servicio API de usuarios e identidad                             | TSK407  | Identificadores de usuario     | Sustituir los identificadores fijos de demostración por los identificadores correspondientes al perfil autenticado en los módulos de la Web Application. | Pendiente          | F4bris                 | To Review   |
+| Transversal | Requirements & Architecture                                      | TSK408  | Corrección de artefactos       | Actualizar los artefactos de requerimientos, matrices de trazabilidad, documentación de DDD táctico y Bounded Contexts.                                  | Pendiente          | u20241d945             | In Progress |
+| Transversal | Final Documentation                                              | TSK409  | Documentación final            | Actualizar el Registro de Versiones, Project Report Collaboration Insights, Student Outcome y documentación del Sprint 4.                                | Pendiente          | Daroh19, u20241d945    | In Progress |
+| Transversal | Product Validation                                               | TSK410  | Pruebas funcionales            | Ejecutar pruebas funcionales, pruebas de servicios REST y pruebas de integración de los principales flujos de ParkShare.                                 | Pendiente          | Pendiente de confirmar | To-Do       |
+| Transversal | Software Deployment                                              | TSK411  | Verificación del despliegue    | Verificar el funcionamiento de la Landing Page, Web Application y Web Services correspondientes a la versión final desplegada.                           | Pendiente          | Pendiente de confirmar | To-Do       |
+| Transversal | Release Review                                                   | TSK412  | Entregables TB2                | Consolidar el informe final, conclusiones, bibliografía, anexos, presentación y materiales audiovisuales de la Release Review.                           | Pendiente          | Equipo                 | In Progress |
+
+Los identificadores y estados de las tareas corresponden a los registrados en el tablero de seguimiento del Sprint 4. Las estimaciones en horas y las asignaciones pendientes deberán consolidarse con los integrantes responsables.
+
+##### Sprint 4 Traceability Matrix
+
+Con la finalidad de fortalecer la trazabilidad entre los requerimientos funcionales, las tareas de desarrollo y las evidencias de aceptación, se presenta una matriz que relaciona las User Stories del Product Backlog con las actividades del Sprint 4 y los commits representativos de su implementación.
+
+Esta matriz complementa el seguimiento de las tareas realizado mediante Trello y facilita la identificación de las evidencias necesarias para verificar el cumplimiento de los criterios de aceptación.
+
+Se utilizan las siguientes abreviaturas para identificar los repositorios:
+
+- **BE:** ParkShare-Platform.
+- **FE:** ParkShare-frontend.
+- **DOC:** ParkShare-Project-Report.
+
+| Task ID | User Stories | Story Points por US | Commit de referencia                                                                                                                                                                                                                                                                                                                                                                                           | Criterio de aceptación o verificación                                                                           | Estado de aceptación         |
+| ------- | ------------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| TSK401  | US02, US05   | 3, 8                | [BE: 93f538a](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a)                                                                                                                                                                                                                                                                                                                    | La respuesta de autenticación proporciona los roles y el identificador del perfil asociado a la cuenta.         | Pendiente de acreditar       |
+| TSK402  | US01, US05   | 5, 8                | [BE: 99dcdfd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd)                                                                                                                                                                                                                                                                                                                    | El registro de una cuenta válida permite crear y vincular su perfil correspondiente.                            | Pendiente de acreditar       |
+| TSK403  | US03, US05   | 8, 8                | [BE: 089bb71](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71)                                                                                                                                                                                                                                                                                                                    | Los documentos de identidad requeridos se encuentran asociados al perfil del usuario.                           | Pendiente de acreditar       |
+| TSK404  | US01, US02   | 5, 3                | [FE: 9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e)                                                                                                                                                                                                                                                                                                                    | El usuario puede registrarse e iniciar sesión mediante las interfaces de autenticación.                         | Pendiente de acreditar       |
+| TSK405  | US02, US05   | 3, 8                | [FE: 9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e)                                                                                                                                                                                                                                                                                                                    | La aplicación restringe la navegación hacia rutas protegidas según la sesión y los roles del usuario.           | Pendiente de acreditar       |
+| TSK406  | US02, US05   | 3, 8                | [FE: 71d72da](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/71d72da)                                                                                                                                                                                                                                                                                                                    | La aplicación muestra la cuenta autenticada y permite finalizar la sesión correctamente.                        | Pendiente de acreditar       |
+| TSK407  | US05         | 8                   | [FE: 86ca805](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805)                                                                                                                                                                                                                                                                                                                    | Los módulos utilizan el identificador del perfil autenticado en lugar de identificadores fijos de demostración. | Pendiente de acreditar       |
+| TSK408  | Transversal  | No aplica           | [DOC: e5cfa77](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/e5cfa77), [DOC: da58156](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/da58156)                                                                                                                                                                                                         | Los artefactos presentan una mayor trazabilidad entre requerimientos, arquitectura e implementación.            | Evidencia documental parcial |
+| TSK409  | Transversal  | No aplica           | [DOC: 0098aa9](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/0098aa9), [DOC: f5d2304](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/f5d2304), [DOC: c60a96e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/c60a96e), [DOC: 49a78ff](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/49a78ff) | Las secciones correspondientes a la TB2 se encuentran actualizadas.                                             | Evidencia documental parcial |
+| TSK410  | Transversal  | No aplica           | Pendiente de incorporar                                                                                                                                                                                                                                                                                                                                                                                        | Los principales flujos de negocio cuentan con evidencias de ejecución y resultados verificables.                | Pendiente de acreditar       |
+| TSK411  | Transversal  | No aplica           | Pendiente de incorporar                                                                                                                                                                                                                                                                                                                                                                                        | Los productos desplegados se encuentran accesibles y permiten ejecutar los flujos funcionales correspondientes. | Pendiente de acreditar       |
+| TSK412  | Transversal  | No aplica           | Pendiente de incorporar                                                                                                                                                                                                                                                                                                                                                                                        | Los entregables finales cumplen las instrucciones y convenciones establecidas en el Final Project Statement.    | Pendiente de acreditar       |
+
+La existencia de commits asociados a una tarea permite identificar evidencias de su implementación, pero no implica necesariamente el cumplimiento de todos los criterios de aceptación de las historias relacionadas. Los resultados de las pruebas se documentarán en las secciones de Execution Evidence for Sprint Review y Services Documentation Evidence for Sprint Review.
+
+Asimismo, la creación de documentos de identidad constituye una contribución a la US03, sin representar por sí sola la finalización del proceso completo de verificación de identidad.
+
+##### Task Status Distribution
+
+Para el seguimiento de las actividades del Sprint 4 se utilizan los siguientes estados:
+
+- **To-Do:** tareas pendientes de iniciar.
+- **In Progress:** tareas que se encuentran en desarrollo o actualización.
+- **To Review:** tareas cuya implementación requiere revisión y validación.
+- **Done:** tareas que han completado las actividades y verificaciones correspondientes a su alcance.
+
+La distribución de tareas registrada en el tablero de Trello al momento de elaborar esta sección es la siguiente:
+
+| Estado      | Cantidad de tareas |  Porcentaje |
+| ----------- | -----------------: | ----------: |
+| To-Do       |                  2 |      16.67% |
+| In Progress |                  3 |      25.00% |
+| To Review   |                  7 |      58.33% |
+| Done        |                  0 |       0.00% |
+| **Total**   |             **12** | **100.00%** |
+
+Las tareas correspondientes a las funcionalidades de autenticación, vinculación de perfiles y gestión de sesiones se encuentran en estado To Review, debido a que cuentan con evidencias de implementación en los repositorios, pero requieren completar la verificación de sus resultados.
+
+##### Sprint Backlog Summary
+
+| Indicador                                          | Cantidad |
+| -------------------------------------------------- | -------: |
+| User Stories relacionadas con el alcance propuesto |        4 |
+| Story Points asociados a historias únicas          |       24 |
+| Tareas técnicas y transversales identificadas      |       12 |
+| Tareas con implementación de software identificada |        7 |
+| Tareas de documentación, validación y cierre       |        5 |
+
+Las estimaciones en Story Points corresponden a los valores establecidos en el Product Backlog del Capítulo III. Estos valores se contabilizan por historia de usuario única, evitando duplicar las estimaciones cuando una misma historia se encuentra relacionada con diferentes tareas técnicas.
+
+Las historias retomadas de incrementos anteriores no deben contabilizarse como nuevas historias completadas sin verificar sus respectivos criterios de aceptación.
+
+La velocidad final del Sprint se determinará considerando las historias efectivamente aceptadas durante el cierre del proyecto.
+
+##### Reference Repositories
+
+- [ParkShare-Platform – Web Services](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+- [ParkShare-frontend – Web Application](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend).
+- [ParkShare-Project-Report – Project Documentation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report).
+- [ParkShare – Sprint Backlog 4](https://trello.com/b/bySQh4bX/parkshare-sprint-backlog-4).
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas
