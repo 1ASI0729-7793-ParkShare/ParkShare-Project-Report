@@ -1090,6 +1090,6 @@ En esta sección se presenta el diseño de base de datos, desarrollado a partir 
 
 El objetivo es garantizar la integridad y organización de la información utilizada por la plataforma, permitiendo almacenar datos relacionados con usuarios, vehículos, espacios de estacionamiento, disponibilidad, reservas, pagos y notificaciones. Se contemplan relaciones entre entidades, restricciones y mecanismos que soporten operaciones de búsqueda en tiempo real y gestión confiable de reservas.
 
-Para la elaboración de los diagramas de base de datos se utilizará PlantUML, empleando diagramas entidad-relación para representar tablas, columnas, claves primarias, claves foráneas y relaciones entre entidades.
+Para la elaboración de los diagramas de base de datos se utilizará dbdiagram.io, empleando diagramas entidad-relación para representar tablas, columnas, claves primarias, claves foráneas y relaciones entre entidades.
 
 <div style="text-align:center;"><img src="../assets/parkShare-database-diagram.png" alt="texto"></div>

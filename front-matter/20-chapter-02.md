@@ -345,13 +345,13 @@ En esta sección se presentan los User Personas representativos de la plataforma
 
 User persona del 1er segmento objetivo - Conductores que requieren estacionamiento temporal
 
-![userpersona1](/report/assets/Marcos%20Garcia%20-%20user%20persona.png)
+![userpersona1](../report/assets/Marcos%20Garcia%20-%20user%20persona.png)
 
 Marcos García representa al segmento de conductores con necesidad de estacionamiento temporal, construido a partir de las entrevistas realizadas a profesionales en zonas de alta congestión urbana. Se definió como un hombre de 38 años, asesor comercial ubicado en Lima, que refleja el perfil de usuarios que se desplazan constantemente por reuniones laborales y gestionan el parqueo de forma operativa y diaria. Sus objetivos de encontrar estacionamiento seguro de manera rápida, optimizar los tiempos de traslado y evitar sobrecostos por tarifas no transparentes responden directamente a lo expresado por la totalidad de los entrevistados, quienes señalaron la puntualidad, la seguridad del vehículo y la previsibilidad de costos como sus prioridades principales. Sus frustraciones de dar vueltas a la manzana perdiendo tiempo, la falta de información en tiempo real sobre disponibilidad, las tarifas elevadas en cocheras tradicionales y el temor al robo o daño de sus herramientas de trabajo fueron mencionadas de forma unánime en las entrevistas. Se eligieron Waze y Google Maps como referentes e influencias porque son las aplicaciones con las que este segmento interactúa diariamente para la navegación urbana. Sus canales incluyen WhatsApp, Google Maps, aplicaciones de pago digital y llamadas telefónicas, reflejando un perfil digitalizado que busca resolver la movilidad inmediata pero que aún depende de métodos informales para encontrar espacio al llegar a su destino.
 
 User persona del 2do segmento objetivo - Propietarios de cocheras privadas con disponibilidad temporal.
 
-![userpersona1](/report/assets/Maria%20Becerra%20-%20user%20persona.png)
+![userpersona1](../report/assets/Maria%20Becerra%20-%20user%20persona.png)
 
 María Becerra representa al segmento de propietarios de cocheras privadas con disponibilidad temporal. Es una diseñadora de interiores de 33 años que reside en Surco, con un ingreso promedio de S/ 3,500 a S/ 5,500. Trabaja en modalidad remota desde su hogar, por lo que su cochera techada con portón eléctrico permanece desocupada de lunes a viernes mientras su esposo utiliza el auto familiar para ir a la oficina.
 
@@ -365,7 +365,7 @@ En cuanto a sus hábitos digitales, María muestra un perfil altamente conectado
 
 Para diseñar la solución que optimice el uso y rentabilidad de espacios de estacionamiento urbanos, se identificaron dos tipos de usuarios: los conductores con necesidad de estacionamiento temporal, que buscan un lugar para guardar su vehículo durante sus jornadas laborales; y los propietarios de cocheras privadas, que cuentan con disponibilidad temporal para sus espacios en desuso. El diseño de la plataforma se enfoca en facilitar la interacción entre ambos usuarios para asegurar flexibilidad, seguridad y transparencia en todo el proceso.
 
-![UserTaskMatrix](/report/assets/USER%20TASK%20MATRIX.png)
+![UserTaskMatrix](../report/assets/USER%20TASK%20MATRIX.png)
 
 ### 2.3.3. User Journey Mapping
 
@@ -373,11 +373,11 @@ El User Journey Mapping es una herramienta para mostrar paso a paso cómo vive u
 
 User Journey Mapping del 1er segmento objetivo - Conductores que requieren estacionamiento temporal
 
-![JourneyMapping](/report/assets/Marcos%20Garcia%20-%20Journey%20Map.png)
+![JourneyMapping](../report/assets/Marcos%20Garcia%20-%20Journey%20Map.png)
 
 User Journey Mapping del 2do segmento objetivo - Propietarios de cocheras privadas con disponibilidad temporal.
 
-![JourneyMapping2](/report/assets/Maria%20Becerra%20-%20Journey%20Map.png)
+![JourneyMapping2](../report/assets/Maria%20Becerra%20-%20Journey%20Map.png)
 
 ### 2.3.4. Empathy Mapping
 
@@ -387,11 +387,11 @@ Para Park Share, crear esta matriz para Marcos García y María Becerra fue indi
 
 Empathy Mapping del 1er segmento objetivo - Conductores que requieren estacionamiento temporal
 
-![JourneyMapping2](/report/assets/Marcos%20-%20Empathy%20map.png)
+![JourneyMapping2](../report/assets/Marcos%20-%20Empathy%20map.png)
 
 Empathy Mapping del 2do segmento objetivo - Propietarios de cocheras privadas con disponibilidad temporal.
 
-![JourneyMapping2](/report/assets/Maria%20Becerra%20-%20Empathy%20map.png)
+![JourneyMapping2](../report/assets/Maria%20Becerra%20-%20Empathy%20map.png)
 
 ### 2.4. Big Picture Event Storming
 
@@ -416,7 +416,7 @@ Se identificaron eventos que cubren el ciclo de vida completo de los dos roles p
 
 - Excepciones y Cancelaciones: Identity Verification Failed, Listing Registration Rejected y Reservation Cancelled
 
-![STEP1](/report/assets/STEP1.png)
+![STEP1](../report/assets/STEP1.png)
 
 ## Paso 2: Líneas de Tiempo (Timelines)
 
@@ -428,7 +428,7 @@ En este paso organizamos los eventos de manera secuencial, separando los flujos 
 
 - Encuentro de Uso: Ambos flujos coinciden en Parking Resource Assigned, pasan a System Permissions Configured y culminan en User Session Started. Si ocurre un error, se activa Space Capacity Exceeded o User Access Denied.
 
-![STEP2](/report/assets/STEP2.png)
+![STEP2](../report/assets/STEP2.png)
 
 ## Paso 3: Líneas de Tiempo con Puntos Criticos(Timelines with Hotspots)
 
@@ -442,7 +442,7 @@ Para complementar el análisis, identificamos los Puntos de Dolor o Puntos de Co
 
 - Falta de Acceso Automatizado: Fricción en el ingreso si el propietario no se encuentra en casa y no dispone de un sistema de apertura automática o remoto para el portón.
 
-![STEP3](/report/assets/STEP3.png)
+![STEP3](../report/assets/STEP3.png)
 
 ### 2.5. Ubiquitous Language
 
