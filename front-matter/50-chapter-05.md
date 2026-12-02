@@ -583,9 +583,9 @@ Durante el desarrollo del Sprint 1, el alcance del equipo se centró exclusivame
 
 Debido a que en esta primera iteración no se abordó el desarrollo de lógica de servidor, persistencia de datos ni exposición de APIs RESTful, no se implementaron ni documentaron endpoints bajo la especificación OpenAPI/Swagger durante el Sprint 1. La arquitectura de servicios web y su respectiva documentación interactiva fueron planificadas e iniciadas a partir del siguiente sprint del proyecto.
 
-| Endpoint | Método HTTP | Sintaxis de llamada | Parámetro | Enlace de documentación |
-| --- | --- | --- | --- | --- |
-| *No aplica* | — | *Sin endpoints implementados en Sprint 1 (alcance exclusivo de Landing Page).* | — | *Disponible a partir del Sprint 2* |
+| Endpoint    | Método HTTP | Sintaxis de llamada                                                            | Parámetro | Enlace de documentación            |
+| ----------- | ----------- | ------------------------------------------------------------------------------ | --------- | ---------------------------------- |
+| _No aplica_ | —           | _Sin endpoints implementados en Sprint 1 (alcance exclusivo de Landing Page)._ | —         | _Disponible a partir del Sprint 2_ |
 
 ### 5.2.1.7. Software Deployment Evidence for Sprint Review
 
@@ -602,7 +602,7 @@ A continuación, se detalla el proceso de configuración y despliegue ejecutado:
   </p>
 </div>
 
- <br><br>
+<br><br>
 
 <div align="center">
   <img src="../assets/chapter-05/Evidence-Pages-Sprint1.png"
@@ -623,13 +623,9 @@ A continuación, se detalla el proceso de configuración y despliegue ejecutado:
   </p>
 </div>
 
-
-
 ### 5.2.1.8. Team Collaboration Insights during Sprint 1.
 
 Durante el desarrollo del Sprint 1, el equipo ACME Industries mantuvo una dinámica de trabajo colaborativa y organizada para cumplir con la implementación y despliegue de la Landing Page de ParkShare. La coordinación diaria se gestionó mediante reuniones rápidas de sincronización a través de Discord y mensajería instantánea, mientras que el seguimiento del avance de tareas se centralizó en un tablero en Trello donde cada integrante actualizaba el estado de sus asignaciones (To Do, In Progress y Done).
-
-
 
 <div align="center">
   <img src="../assets/chapter-05/colaboracion-sprint1.png"
@@ -639,8 +635,6 @@ Durante el desarrollo del Sprint 1, el equipo ACME Industries mantuvo una dinám
     <i><b>Figura 1 :</b> Evidencia de la colaboracion en equipo.</i>
   </p>
 </div>
-
-
 
 ## 5.2.2. Sprint 2
 
@@ -658,17 +652,17 @@ En esta sección se describen los principales acuerdos y definiciones realizados
 | :-------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Sprint #**                            | Sprint 2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | **Sprint Planning Background**          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Date                                    | 2026-10-10                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Time                                    | 16:30                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Date                                    | 2026-10-10                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Time                                    | 16:30                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Location                                | Reunión virtual (Discord)                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| Prepared By                             | Tello Palacios, Fabrizio Rafael                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Prepared By                             | Tello Palacios, Fabrizio Rafael                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | Attendees (to planning meeting)         | Palomino Vilcañaupa, Daril Johan - Tello Palacios, Fabrizio Rafael - Checa Burga, Oscar Diego - Yanac Flores, Gabriel Stefano - Urviola Condori, Mateo Sebastian                                                                                                                                                                                                                                                                                                                                       |
 | **Sprint 2 – Review Summary**           | En esta entrega se tomó en cuenta el Sprint 1 (Landing Page), el Product Backlog definido y los prototipos de la Web Application diseñados en el capítulo IV.                                                                                                                                                                                                                                                                                                                                          |
-| **Sprint 2 – Retrospective Summary**    | Funcionó correctamente la separación de responsabilidades por capas (DDD) y el uso de json-server para validar los flujos de interfaz sin depender aún del backend. Como dificultad, se presentaron ajustes en las rutas por rol y validaciones de formularios, por lo que para el Sprint 3 se acordó estandarizar los contratos de endpoints antes de iniciar la integración con Spring Bootsprint                                                                                                                                                                                                                                                                                                                     |
+| **Sprint 2 – Retrospective Summary**    | Funcionó correctamente la separación de responsabilidades por capas (DDD) y el uso de json-server para validar los flujos de interfaz sin depender aún del backend. Como dificultad, se presentaron ajustes en las rutas por rol y validaciones de formularios, por lo que para el Sprint 3 se acordó estandarizar los contratos de endpoints antes de iniciar la integración con Spring Bootsprint                                                                                                    |
 | **Sprint Goal & User Stories**          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | **Sprint 2 Goal**                       | Nuestro objetivo es construir la primera versión de la Web Application de ParkShare, con una navegación clara por rol y un perfil de conductor funcional. Consideramos que esto permitirá a los conductores mantener actualizados los datos de su vehículo y gestionar sus documentos de verificación. Confirmaremos el éxito de este objetivo cuando el conductor pueda consultar, editar y guardar la información de su vehículo, y cargar sus documentos, con los datos persistidos en la Fake Api. |
 | **User Stories incluidas en el Sprint** | **US04**: Registro de vehículo; **US03**: Verificación de identidad (carga de documentos y estados de revisión).                                                                                                                                                                                                                                                                                                                                                                                       |
-| **Sprint 2 Velocity**                   | 11 Story PointsTrello                                                                                                                                                                                                                                                                                                                                                      |
+| **Sprint 2 Velocity**                   | 11 Story PointsTrello                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | **Sum of Story Points**                 | 11 Story Points (US04: 3, US03: 8)                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 #### 5.2.2.2. Aspect Leaders and Collaborators
@@ -691,58 +685,58 @@ Durante el Sprint 2, la prioridad principal fue el desarrollo de la primera vers
 
 El seguimiento del Sprint Backlog se administró mediante Trello, con las columnas To-Do, In Progress y Done. Las User Stories se dividieron en las siguientes tareas técnicas:
 
-| User Story  | Tarea técnica                                                                                                      |   Estado    |
-| :---------- | :----------------------------------------------------------------------------------------------------------------- | :---------: |
-| Transversal | Configuración del proyecto Angular, Angular Material, tema y estructura por bounded contexts (`shared`, `profile`) | TO-DONE     |
-| Transversal | Layout con barra lateral, selector de rol Conductor / Propietario y rutas por vista                                | TO-DONE     |
-| Transversal | Internacionalización con ngx-translate (EN / ES) y selector de idioma                                              |  TO-DONE    |
-| US04        | Entidad `Profile`, assembler, endpoint y servicio de infraestructura                                               | TO-DONE     |
-| US04        | Vista de detalle del perfil con datos del vehículo registrado                                                      | TO-DONE     |
-| US04        | Formulario de edición del vehículo con validaciones (placa, modelo, tipo)                                          | TO-DONE     |
-| US03        | Entidad `VerificationDocument`, assembler, endpoint y servicio                                                     | TO-DONE     |
-| US03        | Lista de documentos con estado (Verificado, En revisión, Rechazado) y carga de archivo                             | TO-DONE     |
-| Transversal | API simulada con json-server (`db.json`)                                                                           | TO-DONE     |
+| User Story  | Tarea técnica                                                                                                      | Estado  |
+| :---------- | :----------------------------------------------------------------------------------------------------------------- | :-----: |
+| Transversal | Configuración del proyecto Angular, Angular Material, tema y estructura por bounded contexts (`shared`, `profile`) | TO-DONE |
+| Transversal | Layout con barra lateral, selector de rol Conductor / Propietario y rutas por vista                                | TO-DONE |
+| Transversal | Internacionalización con ngx-translate (EN / ES) y selector de idioma                                              | TO-DONE |
+| US04        | Entidad `Profile`, assembler, endpoint y servicio de infraestructura                                               | TO-DONE |
+| US04        | Vista de detalle del perfil con datos del vehículo registrado                                                      | TO-DONE |
+| US04        | Formulario de edición del vehículo con validaciones (placa, modelo, tipo)                                          | TO-DONE |
+| US03        | Entidad `VerificationDocument`, assembler, endpoint y servicio                                                     | TO-DONE |
+| US03        | Lista de documentos con estado (Verificado, En revisión, Rechazado) y carga de archivo                             | TO-DONE |
+| Transversal | API simulada con json-server (`db.json`)                                                                           | TO-DONE |
 
 #### 5.2.2.4. Development Evidence for Sprint Review
 
 En este Sprint se logró la implementación de la estructura base de la Web Application de ParkShare y del módulo de perfil del conductor, aplicando una arquitectura por capas (domain, application, infrastructure y presentation) separada en bounded contexts, con estado manejado mediante signals y sin valores fijos en el código (URLs en archivos de entorno y textos en archivos de idioma).
 
-| Repository           | Branch    | Commit Id | Commit Message                                                                                                     | Commit Message Body | Committed on |
-| :------------------- | :-------- | :-------- | :----------------------------------------------------------------------------------------------------------------- | :------------------ | :----------- |
-| `ParkShare-frontend` | `main`    | `77b3cd7` | `Merge branch 'release/1.0.0' into main`                                                                           | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `bcb9971` | `feat(dashboard): create dashboard view`                                                                           | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `5c6385c` | `Merge branch 'feature/booking.1' into develop`                                                                    | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `5e1f219` | `update(booking): add day time`                                                                                    | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `aab1937` | `update(booking): add owner requets`                                                                               | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `2b33956` | `update(booking): add booking routes types service`                                                                | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `f04e5bb` | `update(booking): add driver-reservation`                                                                          | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `09a9c05` | `update(booking): add parking-listing`                                                                             | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `b396d9b` | `update(booking): add driver-search`                                                                               | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `945fd33` | `update(booking): add listing`                                                                                     | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `ef446ee` | `update(booking): add reservation`                                                                                 | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `8a6fa6b` | `update(booking): add request component`                                                                           | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `bd8d7bc` | `update(booking): add search-filter component`                                                                     | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `946bb5d` | `update(booking): add booking store`                                                                               | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `6c0b933` | `Merge pull request #1 from 1ASI0729-7793-ParkShare/feature/Payment-Payouts`                                       | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `ba495ea` | `feat(payments): update owner payout details and adjust navigation routes`                                         | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `53a983d` | `feat: add reputation notifications feature with components for notifications, ratings, and user reputation`       | —                   | 2026-10-09   |
-| `ParkShare-frontend` | `develop` | `8f4e3cd` | `feat(payments): implement owner income management with payout and transaction details.`                           | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `6c7dd8b` | `Merge branch 'feature/reputation&notifications' into develop`                                                     | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `144f0af` | `feat(notifications-page): create notifications page component with recipient ID input and notification loading`   | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `9065171` | `feat(reputation-page): create reputation page component with user ID input and data loading`                      | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `5a8645a` | `feat(reputation-summary): create reputation summary component with user reputation input`                         | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `ec87136` | `feat(rating-form): create rating form component with score selection and submission logic`                        | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `728598b` | `feat(notification-bell): create notification bell component with dynamic loading of notifications`               | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `dec776a` | `feat(notifications): create notifications page component with dynamic content display`                            | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `867e397` | `feat(reputation): create reputation page component with reviews display`                                          | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `0b4ffb3` | `feat: Add parking space title and features`                                                                       | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `6073420` | `fix: Align parking-space routes to owner area`                                                                    | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `1fa3cd8` | `feat(booking-verification): implement HttpBookingVerificationAdapter for managing booking verification`           | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `c197170` | `feat(notification): implement HttpNotificationRepository for managing notifications`                              | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `0a40b33` | `Merge branch 'feature/parking-space-management' into develop`                                                     | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `7ef66d8` | `feat(rating): implement HttpRatingRepository for managing ratings and user reputations`                           | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `b21dbb3` | `feat(notification): implement NotificationsApiEndpoint for handling notification API interactions`                | —                   | 2026-10-08   |
-| `ParkShare-frontend` | `develop` | `d11954d` | `feat(reputation): implement UserReputationsApiEndpoint for handling user reputation API interactions`             | —                   | 2026-10-08   |
+| Repository           | Branch    | Commit Id | Commit Message                                                                                                   | Commit Message Body | Committed on |
+| :------------------- | :-------- | :-------- | :--------------------------------------------------------------------------------------------------------------- | :------------------ | :----------- |
+| `ParkShare-frontend` | `main`    | `77b3cd7` | `Merge branch 'release/1.0.0' into main`                                                                         | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `bcb9971` | `feat(dashboard): create dashboard view`                                                                         | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `5c6385c` | `Merge branch 'feature/booking.1' into develop`                                                                  | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `5e1f219` | `update(booking): add day time`                                                                                  | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `aab1937` | `update(booking): add owner requets`                                                                             | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `2b33956` | `update(booking): add booking routes types service`                                                              | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `f04e5bb` | `update(booking): add driver-reservation`                                                                        | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `09a9c05` | `update(booking): add parking-listing`                                                                           | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `b396d9b` | `update(booking): add driver-search`                                                                             | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `945fd33` | `update(booking): add listing`                                                                                   | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `ef446ee` | `update(booking): add reservation`                                                                               | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `8a6fa6b` | `update(booking): add request component`                                                                         | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `bd8d7bc` | `update(booking): add search-filter component`                                                                   | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `946bb5d` | `update(booking): add booking store`                                                                             | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `6c0b933` | `Merge pull request #1 from 1ASI0729-7793-ParkShare/feature/Payment-Payouts`                                     | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `ba495ea` | `feat(payments): update owner payout details and adjust navigation routes`                                       | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `53a983d` | `feat: add reputation notifications feature with components for notifications, ratings, and user reputation`     | —                   | 2026-10-09   |
+| `ParkShare-frontend` | `develop` | `8f4e3cd` | `feat(payments): implement owner income management with payout and transaction details.`                         | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `6c7dd8b` | `Merge branch 'feature/reputation&notifications' into develop`                                                   | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `144f0af` | `feat(notifications-page): create notifications page component with recipient ID input and notification loading` | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `9065171` | `feat(reputation-page): create reputation page component with user ID input and data loading`                    | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `5a8645a` | `feat(reputation-summary): create reputation summary component with user reputation input`                       | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `ec87136` | `feat(rating-form): create rating form component with score selection and submission logic`                      | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `728598b` | `feat(notification-bell): create notification bell component with dynamic loading of notifications`              | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `dec776a` | `feat(notifications): create notifications page component with dynamic content display`                          | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `867e397` | `feat(reputation): create reputation page component with reviews display`                                        | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `0b4ffb3` | `feat: Add parking space title and features`                                                                     | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `6073420` | `fix: Align parking-space routes to owner area`                                                                  | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `1fa3cd8` | `feat(booking-verification): implement HttpBookingVerificationAdapter for managing booking verification`         | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `c197170` | `feat(notification): implement HttpNotificationRepository for managing notifications`                            | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `0a40b33` | `Merge branch 'feature/parking-space-management' into develop`                                                   | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `7ef66d8` | `feat(rating): implement HttpRatingRepository for managing ratings and user reputations`                         | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `b21dbb3` | `feat(notification): implement NotificationsApiEndpoint for handling notification API interactions`              | —                   | 2026-10-08   |
+| `ParkShare-frontend` | `develop` | `d11954d` | `feat(reputation): implement UserReputationsApiEndpoint for handling user reputation API interactions`           | —                   | 2026-10-08   |
 | `ParkShare-frontend` | `develop` | `ab23951` | `feat(rating): implement RatingsApiEndpoint for handling rating API interactions`                                | —                   | 2026-10-08   |
 
 #### 5.2.2.5. Execution Evidence for Sprint Review
@@ -799,20 +793,13 @@ Durante este sprint, los datos del perfil se consumen desde una API REST simulad
 
 #### 5.2.2.7. Software Deployment Evidence for Sprint Review
 
+1.- ![Evidencia](../assets/chapter-05/environments-configuration.png)
 
+2.- [Evidencia](../assets/chapter-05/link-web-app.png)
 
-  1.- ![Evidencia](../assets/chapter-05/environments-configuration.png)
+3.- ![Evidencia](../assets/chapter-05/Frotend-view.png)
 
-
-
-  2.- [Evidencia](../assets/chapter-05/link-web-app.png)
-
-
-  
-
-  3.- ![Evidencia](../assets/chapter-05/Frotend-view.png)
-
-Link de la Web Application:https://1asi0729-7793-parkshare.github.io/ParkShare-frontend/ 
+Link de la Web Application:https://1asi0729-7793-parkshare.github.io/ParkShare-frontend/
 
 #### 5.2.2.8. Team Collaboration Insights during Sprint
 
@@ -887,6 +874,65 @@ El seguimiento del Sprint Backlog se administró mediante Trello utilizando una 
 | Transversal                      | `USOPS00-TSK312`      | Configuración de `Dockerfile`, carga de datos semilla (`seed`), despliegue del backend en Render y workflow CI/CD del frontend en GitHub Pages.                                    |  Done  |
 
 URL del Trello(Sprint 3): https://trello.com/b/KHiki8SD/product-backlog-3
+
+##### Sprint 3 Traceability Matrix
+
+Con la finalidad de fortalecer la trazabilidad entre los requerimientos funcionales, la planificación del Sprint 3, las actividades de desarrollo y las evidencias de aceptación, se presenta una matriz que relaciona las User Stories del Product Backlog con las tareas técnicas registradas en Trello y los commits representativos de su implementación.
+
+Las estimaciones corresponden a los Story Points definidos en el Product Backlog del Capítulo III. Los integrantes asociados a cada tarea representan los autores de las contribuciones identificadas en los repositorios, complementando la distribución de responsabilidades establecida en la matriz de Aspect Leaders and Collaborators.
+
+Para identificar los repositorios se utilizan las siguientes abreviaturas:
+
+- BE: ParkShare-Platform (Backend).
+- FE: ParkShare-frontend (Frontend).
+
+| User Stories                 | Story Points por US | Task ID          | Responsable / Colaboradores identificados | Commit de referencia                                                                                                                                                                                                                                                                  | Prueba de aceptación                                                                                 | Estado de aceptación         |
+| ---------------------------- | ------------------- | ---------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------- |
+| US01, US02, US05             | 5, 3, 8             | USPSIAM01-TSK301 | BeyaminUv                                 | [BE: 158193c](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/158193c)                                                                                                                                                                                           | Registro, autenticación y rechazo de credenciales inválidas. EC01, EC02.                             | Pendiente de acreditar       |
+| US05                         | 8                   | USIAM05-TSK302   | OscarCheca, u20241d945                    | [BE: 81094a5](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/81094a5), [BE: 22139d5](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/22139d5)                                                                                              | Registro y consulta de perfiles y documentos de verificación.                                        | Pendiente de acreditar       |
+| US06, US07, US08, US09, US10 | 5, 3, 5, 3, 8       | USPSM10-TSK303   | OscarCheca                                | [BE: e6e04c6](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/e6e04c6), [BE: 0ff3dce](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/0ff3dce)                                                                                              | Creación, consulta y actualización de espacios. EC03, EC04, EC05.                                    | Evidencia documental parcial |
+| US06, US07                   | 5, 3                | USPSM06-TSK304   | F4bris                                    | [FE: de32ea3](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/de32ea3)                                                                                                                                                                                           | Publicación y edición de espacios desde la Web Application.                                          | Evidencia documental parcial |
+| US15, US16, US17, US18       | 5, 8, 5, 5          | USBKG16-TSK305   | OscarCheca                                | [BE: 6adccbf](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/6adccbf), [BE: e39db59](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/e39db59)                                                                                              | Creación y actualización de reservas, conflictos de disponibilidad y cancelación. EC06, EC07, EC08.  | Pendiente de acreditar       |
+| US15, US18                   | 5, 5                | USBKG15-TSK306   | F4bris                                    | [FE: 99c68e3](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/99c68e3), [FE: 8dd0525](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/8dd0525)                                                                                              | Visualización del historial y filtrado de reservas según su estado.                                  | Evidencia documental parcial |
+| US22, US26                   | 8, 8                | USPAY26-TSK307   | BeyaminUv                                 | [BE: 735ab8f](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/735ab8f), [BE: 9386cbf](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/9386cbf)                                                                                              | Consulta de transacciones, cálculo de ingresos y validación de solicitudes de transferencia.         | Evidencia documental parcial |
+| US22                         | 8                   | USPAY22-TSK308   | F4bris                                    | [FE: 5754387](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/5754387)                                                                                                                                                                                           | Solicitud de transferencia y actualización del saldo del propietario.                                | Pendiente de acreditar       |
+| US24, US25, US26             | 3, 5, 8             | USREP26-TSK309   | OscarCheca, F4bris                        | [BE: 6fe0e58](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/6fe0e58), [BE: 1cad747](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/1cad747)                                                                                              | Registro de valoraciones, actualización de reputación y gestión de notificaciones. EC13, EC14, EC15. | Pendiente de acreditar       |
+| US23, US26                   | 3, 8                | USANL23-TSK310   | Daroh19, F4bris                           | [BE: bd8138e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/bd8138e), [FE: 804a704](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/804a704)                                                                                              | Consulta de indicadores y visualización del dashboard del propietario.                               | Evidencia documental parcial |
+| Transversal                  | No aplica           | USSAF00-TSK311   | OscarCheca, F4bris, u20241d945            | [BE: cb9b260](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/cb9b260), [BE: e671a67](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/e671a67), [BE: d011dd6](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/d011dd6) | Registro de incidentes, carga de fotografías y gestión de alertas de emergencia.                     | Evidencia documental parcial |
+| Transversal                  | No aplica           | USOPS00-TSK312   | F4bris                                    | [BE: 03b5e8b](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/03b5e8b), [FE: c1b34fd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/c1b34fd)                                                                                              | Acceso a las aplicaciones desplegadas y comprobación de comunicación con los Web Services.           | Evidencia documental parcial |
+
+##### Interpretación del estado de aceptación
+
+Los estados de las tareas registrados en Trello representan el seguimiento realizado por el equipo durante el desarrollo. Sin embargo, el estado Done no constituye por sí mismo evidencia del cumplimiento de todos los criterios de aceptación asociados a una User Story.
+
+Para fortalecer la verificación se emplean los siguientes estados:
+
+- Aceptado: el escenario cuenta con evidencia de ejecución y cumple el resultado esperado.
+- Evidencia documental parcial: existen capturas, referencias o pruebas documentadas, pero todavía no se acredita la totalidad de los criterios de aceptación.
+- Pendiente de acreditar: se requiere completar o vincular la evidencia de ejecución correspondiente.
+- No aceptado: el resultado obtenido durante una prueba no cumple el criterio establecido.
+
+Los escenarios identificados mediante los códigos EC corresponden a la matriz de escenarios críticos del apartado 3.1 User Stories.
+
+Las evidencias de ejecución y pruebas de servicios se desarrollan en los apartados 5.2.3.5 y 5.2.3.6, respectivamente.
+
+##### Resumen de trazabilidad
+
+| Indicador                                     | Cantidad |
+| --------------------------------------------- | -------: |
+| User Stories planificadas                     |       17 |
+| Story Points planificados                     |       90 |
+| Tareas técnicas registradas                   |       12 |
+| Tareas marcadas como Done en Trello           |       12 |
+| Tareas vinculadas con commits representativos |       12 |
+
+Los Story Points corresponden a las historias de usuario únicas del Sprint y no deben sumarse nuevamente cuando una misma historia se relaciona con diferentes tareas técnicas.
+
+Repositorio de Web Services: [ParkShare-Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+
+Repositorio de Web Application: [ParkShare-frontend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend).
+
+Tablero de seguimiento: [Sprint Backlog 3 - Trello](https://trello.com/b/KHiki8SD/product-backlog-3).
 
 #### 5.2.3.4. Development Evidence for Sprint Review
 
@@ -1787,13 +1833,13 @@ Después del recorrido se realizarán las siguientes preguntas:
 
 **Datos del entrevistado**
 
-- **Nombres y apellidos:** Richard Palomino 
+- **Nombres y apellidos:** Richard Palomino
 - **Edad:** 20 años
 - **Distrito:** SJL
 - **Segmento:** Conductores en Zonas Urbanas
 - **Inicio de la entrevista:** 00:00
 - **Duración aproximada:** 9 minutos 16 segundos
-- **URL del video:** https://youtu.be/ZxhUMCFCTQE?si=ejNBluJLtlklTBX5 
+- **URL del video:** https://youtu.be/ZxhUMCFCTQE?si=ejNBluJLtlklTBX5
 
 <div align="center">
   <img src="../assets/chapter-05/interview-richard.png" alt="Entrevista de validación a Daniel Pinedo Gonzalez">
@@ -1804,7 +1850,7 @@ Después del recorrido se realizarán las siguientes preguntas:
 
 ##### Resumen de la entrevista
 
-Durante la sesión con el segmento de conductores, se presentó  el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Richard Palomino, de 20 años y residente en San Juan de Lurigancho— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
+Durante la sesión con el segmento de conductores, se presentó el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Richard Palomino, de 20 años y residente en San Juan de Lurigancho— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
 
 El participante manifestó comprender rápidamente la propuesta de valor de ParkShare y consideró que la navegación resulta ordenada e intuitiva, destacando la búsqueda y reserva en tiempo real mediante mapa o lista como su función más útil.
 
@@ -1837,7 +1883,7 @@ Finalmente, calificó la facilidad de uso con **4.5 de 5** y afirmó que utiliza
 
 ##### Resumen de la entrevista
 
-Durante la sesión con el segmento de conductores, se presentó  el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Wilson Zapata, de 46 años y residente en Breña— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
+Durante la sesión con el segmento de conductores, se presentó el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Wilson Zapata, de 46 años y residente en Breña— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
 
 El participante realizo la observación en ajustar la lista de opciones para seleccionar en tipo de vehículo, ya que no se encuentra la opción de camioneta. Además, sugirió que se pueda visualizar el tamaño del espacio de estacionamiento para poder reservarlo según el tipo de vehículo. Además en la seccion de registrar o actualizar su vehiculo de su perfil recomienda establecer un formato en el campo de la placa de vehiculo con el guion fijado y un límite de caracteres para una placa de vehiculo de acuerdo a las normas del MTC, y que las mayusculas al introducir la placa del vehiculo se encuentren en mayúsculas. Además, en el campo de modelos de vehiculo deberia haber una tabla estándar para los modelos de vehiculos. También recomendó que se pueda visualizar la cantidad de cocheras disponibles en el mapa sin necesidad de reservarlas, para poder elegir la mejor opción según su ubicación y precio. Además que en el mapa digital se muestren los precios diferenciados de las cocheras con un juego de colores para poder diferenciar los precios más económicos de los más caros.
 
@@ -1846,6 +1892,7 @@ En cuanto al proceso de reserva y gestión de cuenta, encontró los pasos claros
 Finalmente, calificó la facilidad de uso con **4 de 5** y afirmó que utilizaría y recomendaria ParkShare diariamente porque frecuentemente usa este tipo de servicios si levantamos las observaciones clave como mostrar en el mapa la cantidad de cocheras disponibles sin reservar en una posicion del mapa.
 
 ---
+
 #### Entrevista de Validación 1 — Segmento 2: Propietarios de Espacios y Negocios
 
 **Datos del entrevistado**
@@ -1888,7 +1935,7 @@ Finalmente, calificó la facilidad de administración de una cochera con **4 de 
 **Datos del entrevistado**
 
 - **Nombres y apellidos:** Jilbert Rivera
-- **Edad:**  50 años
+- **Edad:** 50 años
 - **Distrito:** Jesús María
 - **Segmento:** Propietarios de Espacios y Negocios
 - **Inicio de la entrevista:** 00:00
@@ -1917,19 +1964,19 @@ Finalmente, calificó la facilidad de administración de una cochera con 4 de 5 
 ### 5.3.3. Evaluaciones según heurísticas
 
 **Escala utilizada (criterio de evaluación):**
+
 - 1 = Cumplimiento muy bajo (requiere rediseño)
 - 2 = Cumplimiento bajo (requiere correcciones mayores)
 - 3 = Cumplimiento aceptable (requiere mejoras)
 - 4 = Cumplimiento bueno (ajustes menores)
 - 5 = Cumplimiento completo (sin observaciones críticas)
 
-| Heurística  | Hallazgo principal                                  | Evidencia observada | Puntaje (1-5) |
-| :--- |:----------------------------------------------------| :--- | :---: |
-|  Relación sistema–mundo real | Terminología alineada al negocio de cocheras         | Entrevistados comprenden módulos sin capacitación previa | 5 |
-|  Consistencia y estándares | Coherencia visual entre landing y web app           | Design system uniforme en colores, tipografía y navegación | 5 |
-|  Flexibilidad y eficiencia | Dashboard accesible desde navegador sin instalación | Acceso desde Chrome en desktop y móvil| 4 |
-|  Diseño estético y minimalista | Interfaz limpia orientada a datos operativos        | Entrevistados no reportan sobrecarga visual | 5 | 
-
+| Heurística                    | Hallazgo principal                                  | Evidencia observada                                        | Puntaje (1-5) |
+| :---------------------------- | :-------------------------------------------------- | :--------------------------------------------------------- | :-----------: |
+| Relación sistema–mundo real   | Terminología alineada al negocio de cocheras        | Entrevistados comprenden módulos sin capacitación previa   |       5       |
+| Consistencia y estándares     | Coherencia visual entre landing y web app           | Design system uniforme en colores, tipografía y navegación |       5       |
+| Flexibilidad y eficiencia     | Dashboard accesible desde navegador sin instalación | Acceso desde Chrome en desktop y móvil                     |       4       |
+| Diseño estético y minimalista | Interfaz limpia orientada a datos operativos        | Entrevistados no reportan sobrecarga visual                |       5       |
 
 ## 5.4. Video About-the-Product
 
@@ -1940,7 +1987,6 @@ El Video About-the-Product de **ParkShare** presenta qué es la plataforma, cóm
 El video está dirigido a dos segmentos:
 
 1. **Visitantes del Landing Page**, que quieren entender el modelo de negocio de ParkShare y conocer las características principales del producto antes de registrarse: una plataforma que conecta a **propietarios con cocheras disponibles** con **conductores que necesitan estacionar** en Lima, Perú.
-   
 2. **Usuarios de la aplicación** (conductores y propietarios), que quieren aprender a realizar las tareas de cada rol: buscar y reservar una cochera, publicar y administrar espacios, cobrar ingresos, reportar incidencias o pedir ayuda rápida en caso de emergencia.
 
 ### Tono de comunicación
@@ -1949,35 +1995,30 @@ El video mantiene el mismo tono que nuestro producto: **cercano, claro y directo
 
 ### Contenido del video
 
-| Momento | Contenido | Pantalla mostrada |
-|---|---|---|
-| Introducción | Qué es ParkShare y qué problema resuelve: conductores sin dónde estacionar y propietarios con espacios sin uso. | Pantalla principal y selector de rol (Conductor / Propietario) |
-| Modelo de negocio | El propietario publica su cochera y fija su tarifa por hora; el conductor reserva y paga por el tiempo usado. ParkShare cobra una **tarifa por servicio del 10%** sobre cada cobro. | Tarifa por hora y detalle de cobros |
-| Rol Conductor | Buscar cocheras en el mapa, ver sus características, reservar, seguir la reserva activa, consultar el historial, calificar al propietario y gestionar su perfil, vehículo y documentos verificados. | Buscar cochera, Mi reserva, Historial, Mi perfil |
-| Rol Propietario | Ver el panel con ingresos y reservas, aceptar o rechazar solicitudes, publicar y editar cocheras (horario, tarifa, pausar publicación) y revisar los ingresos acumulados con la opción de transferirlos a su banco. | Dashboard, Solicitudes, Mis cocheras, Mis ingresos |
-| Seguridad | Reporte de incidencias con foto y ubicación, y botón de **emergencia SOS** (incendio, robo, accidente u otro) que comparte la ubicación del propietario. | Incidencias y Emergencia SOS |
-| Cierre | Invitación a probar la plataforma y enlace al Landing Page. | Pantalla de cierre con el logo de ParkShare |
+| Momento           | Contenido                                                                                                                                                                                                           | Pantalla mostrada                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Introducción      | Qué es ParkShare y qué problema resuelve: conductores sin dónde estacionar y propietarios con espacios sin uso.                                                                                                     | Pantalla principal y selector de rol (Conductor / Propietario) |
+| Modelo de negocio | El propietario publica su cochera y fija su tarifa por hora; el conductor reserva y paga por el tiempo usado. ParkShare cobra una **tarifa por servicio del 10%** sobre cada cobro.                                 | Tarifa por hora y detalle de cobros                            |
+| Rol Conductor     | Buscar cocheras en el mapa, ver sus características, reservar, seguir la reserva activa, consultar el historial, calificar al propietario y gestionar su perfil, vehículo y documentos verificados.                 | Buscar cochera, Mi reserva, Historial, Mi perfil               |
+| Rol Propietario   | Ver el panel con ingresos y reservas, aceptar o rechazar solicitudes, publicar y editar cocheras (horario, tarifa, pausar publicación) y revisar los ingresos acumulados con la opción de transferirlos a su banco. | Dashboard, Solicitudes, Mis cocheras, Mis ingresos             |
+| Seguridad         | Reporte de incidencias con foto y ubicación, y botón de **emergencia SOS** (incendio, robo, accidente u otro) que comparte la ubicación del propietario.                                                            | Incidencias y Emergencia SOS                                   |
+| Cierre            | Invitación a probar la plataforma y enlace al Landing Page.                                                                                                                                                         | Pantalla de cierre con el logo de ParkShare                    |
 
 ### Testimonio de un usuario validado
 
-> *"Antes me costaba publicitar mi cochera y tener un seguimiento de mis ingresos sin tener que hacer un conteo manual diariamente, cuando descubrí ParkShare me encantó el diseño tan simple de la interfaz y la facilidad con la que se pueden acceder a las funciones, gracias a ParkShare ahora puedo tener un seguimiento de mis ingresos con exactitud y también  hacer un análisis de mis ganancias durante la semana o el mes."*
+> _"Antes me costaba publicitar mi cochera y tener un seguimiento de mis ingresos sin tener que hacer un conteo manual diariamente, cuando descubrí ParkShare me encantó el diseño tan simple de la interfaz y la facilidad con la que se pueden acceder a las funciones, gracias a ParkShare ahora puedo tener un seguimiento de mis ingresos con exactitud y también hacer un análisis de mis ganancias durante la semana o el mes."_
 >
 > — **Jilbert Rivera**, Propietario de una cochera, participante de las entrevistas de validación
 
-
 ### Datos de publicación
 
-| Elemento | Detalle |
-|---|---|
-| **Duración (timing)** | 04:06 |
-| **Versión en Microsoft Stream** | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202113310_upc_edu_pe/IQDJPErLZyVjQalCjndhOg0wAceyBGE5uWrxyyasJBYWUlI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pOpjFx) |
-| **Versión en YouTube** (incrustada en el Landing Page) | [Ver video en YouTube](https://www.youtube.com/watch?v=CDJ3CpESB9U) |
-| **Screenshot** | ver imagen siguiente |
+| Elemento                                               | Detalle                                                                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Duración (timing)**                                  | 04:06                                                                                                                                                                                                                                                                                                                                                         |
+| **Versión en Microsoft Stream**                        | [Ver video en Microsoft Stream](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202113310_upc_edu_pe/IQDJPErLZyVjQalCjndhOg0wAceyBGE5uWrxyyasJBYWUlI?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=pOpjFx) |
+| **Versión en YouTube** (incrustada en el Landing Page) | [Ver video en YouTube](https://www.youtube.com/watch?v=CDJ3CpESB9U)                                                                                                                                                                                                                                                                                           |
+| **Screenshot**                                         | ver imagen siguiente                                                                                                                                                                                                                                                                                                                                          |
 
 ![Screenshot del Video About-the-Product de ParkShare](../report/assets/product-parkshared.png)
 
-*Figura: captura del Video en Youtube en About-the-Product de ParkShare.*
-
-
-
-
+_Figura: captura del Video en Youtube en About-the-Product de ParkShare._
