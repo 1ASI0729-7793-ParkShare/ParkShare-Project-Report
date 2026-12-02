@@ -59,6 +59,25 @@ El siguiente Impact Mapping representa la relación entre los objetivos de negoc
 
 ![Impact Mapping de ParkShare](../assets/impact-map.png)
 
+### Matriz de trazabilidad estratégica
+
+Con la finalidad de evidenciar la alineación entre los objetivos de negocio establecidos durante el proceso Lean UX y los requerimientos funcionales del producto, se presenta una matriz de trazabilidad basada en los elementos del Impact Mapping: Business Goals (Why), Actors (Who), Impacts (How) y Deliverables (What).
+
+| Business Goal (Why)                                                    | Actor (Who)                           | Impact (How)                                                                      | Deliverable (What)                                                        | User Stories                 |
+| ---------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------- |
+| Reducir el tiempo y esfuerzo de búsqueda de estacionamientos.          | Conductores                           | Identificar y comparar alternativas con mayor rapidez.                            | Búsqueda por ubicación, filtros y consulta de características.            | US11, US12, US13             |
+| Incrementar las oportunidades de reserva de estacionamientos.          | Conductores y propietarios            | Reducir la incertidumbre sobre la disponibilidad y facilitar la contratación.     | Consulta de disponibilidad, solicitud y confirmación de reservas.         | US14, US15, US16, US17       |
+| Aprovechar económicamente los espacios de estacionamiento disponibles. | Propietarios                          | Facilitar la publicación y administración de sus espacios.                        | Gestión de espacios, disponibilidad, tarifas y servicios REST.            | US06, US07, US08, US09, US10 |
+| Mejorar la confianza entre los participantes de la plataforma.         | Conductores y propietarios            | Facilitar la identificación de usuarios y vehículos.                              | Registro, autenticación, verificación de identidad y perfiles.            | US01, US02, US03, US04, US05 |
+| Mejorar el control operativo de las reservas.                          | Conductores y propietarios            | Gestionar el acceso y uso del espacio reservado.                                  | Cancelaciones, autorizaciones de acceso y sesiones de estacionamiento.    | US18, US19, US20, US21       |
+| Facilitar la gestión económica de los estacionamientos.                | Conductores y propietarios            | Simplificar la gestión de pagos e ingresos.                                       | Pago de reservas y consulta de ingresos.                                  | US22, US23                   |
+| Fortalecer la confianza y comunicación entre usuarios.                 | Conductores y propietarios            | Incorporar experiencias de otros usuarios e información sobre eventos relevantes. | Calificaciones, reputación, notificaciones y servicios REST relacionados. | US24, US25, US26             |
+| Promover la adopción de ParkShare.                                     | Visitantes conductores y propietarios | Comprender la propuesta de valor y acceder a la plataforma.                       | Landing Page informativa y redirección a la aplicación web.               | US27, US28, US29, US30       |
+
+La matriz permite identificar la contribución de cada User Story a los objetivos estratégicos de ParkShare, facilitando la priorización del Product Backlog y la evaluación de los resultados obtenidos durante los Sprints.
+
+Esta trazabilidad representa el alcance funcional previsto del producto. El cumplimiento de los objetivos y criterios de aceptación se acredita mediante las evidencias de implementación, ejecución y validación presentadas en el Capítulo V.
+
 ## 3.3 Product Backlog
 
 El Product Backlog de ParkShare organiza y prioriza las User Stories definidas previamente de acuerdo con el valor que aportan al negocio y a los segmentos objetivo. Las estimaciones se expresan mediante Story Points utilizando la escala de Fibonacci 1, 2, 3, 5 y 8, considerando la complejidad relativa, esfuerzo e incertidumbre asociados a cada historia.
