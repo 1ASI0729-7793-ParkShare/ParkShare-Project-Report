@@ -1734,6 +1734,49 @@ Backend:
 
 ![Evidencia de participacion Sprint 3](../assets/chapter-05/Backend-Sprint3.png)
 
+## 5.2.4. Sprint 4
+
+### 5.2.4.1. Sprint Planning 4.
+
+
+#### 5.2.4.1. Sprint Planning 4.
+
+#### 5.2.4.1. Sprint Planning 4.
+
+#### 5.2.4.1. Sprint Planning 4.
+
+En esta sección se describen los principales acuerdos y definiciones realizados durante el Sprint Planning del Sprint 4, donde el equipo se enfocó en la consolidación del producto mínimo viable (MVP), la actualización integral del *Bounded Context* de **IAM (Identity and Access Management)** para los flujos de registro e inicio de sesión, el refinamiento de la transición desde la Landing Page y la búsqueda georreferenciada con filtrado de cocheras, así como en la reestructuración y depuración del informe técnico final.
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Sprint #** | Sprint 4 |
+| **Sprint Planning Background** | |
+| Date | 2026-11-28 |
+| Time | 17:00 |
+| Location | Reunión virtual (Discord) |
+| Prepared By | Palomino Vilcañaupa, Daril Johan |
+| Attendees (to planning meeting) | Palomino Vilcañaupa, Daril Johan - Tello Palacios, Fabrizio Rafael - Checa Burga, Oscar Diego - Yanac Flores, Gabriel Stefano - Urviola Condori, Mateo Sebastian |
+| **Sprint 4 – Review Summary** | En esta entrega se tomó como base el incremento funcional del Sprint 3 (integración completa entre Angular y Spring Boot, despliegue en Render y GitHub Pages) junto con las observaciones recogidas en las entrevistas de validación (sección 5.3) y las evaluaciones heurísticas. |
+| **Sprint 4 – Retrospective Summary** | Se consolidó la comunicación entre el frontend en Angular y los servicios RESTful en Spring Boot, logrando estabilidad en la persistencia de datos. Como oportunidad de mejora tras las pruebas con usuarios reales, se identificó la necesidad de actualizar el *Bounded Context* de IAM (Identity and Access Management) para optimizar el registro con selección de rol y el inicio de sesión, mejorar la visualización de resultados de búsqueda y filtros en el mapa interactivo, y estandarizar la estructura y trazabilidad de todos los capítulos del informe técnico. |
+| **Sprint Goal & User Stories** | |
+| **Sprint 4 Goal** | Nuestro objetivo es actualizar el *Bounded Context* de IAM (Identity and Access Management) y refinar la experiencia visual y funcional de los flujos clave de ParkShare —creación de cuenta con selección de rol, inicio de sesión, redirección rápida desde la Landing Page y búsqueda filtrada de cocheras en mapa interactivo— junto con la actualización integral de la documentación del proyecto. Confirmaremos el éxito de este objetivo cuando los usuarios puedan registrarse e iniciar sesión mediante el módulo IAM actualizado, explorar cocheras filtradas en mapa con disponibilidad y tarifas claras, y toda la evidencia esté reflejada de forma coherente en el informe final. |
+| **User Stories incluidas en el Sprint** | **US01**: Registro de usuario; **US02**: Inicio de sesión; **US05**: Servicio API de usuarios e identidad (IAM); **US11**: Búsqueda de estacionamientos por ubicación; **US12**: Filtrado de estacionamientos; **US30**: Redirección desde el Landing Page a la Web Application. |
+| **Sprint 4 Velocity** | 28 Story Points |
+| **Sum of Story Points** | 28 Story Points (US01: 5, US02: 3, US05: 8, US11: 5, US12: 5, US30: 2) |
+
+
+
+### 5.2.4.2. Aspect Leaders and Collaborators.
+### 5.2.4.3. Sprint Backlog 4.
+### 5.2.4.4. Development Evidence for Sprint Review.
+### 5.2.4.5. Execution Evidence for Sprint Review.
+### 5.2.4.6. Services Documentation Evidence for Sprint Review.
+### 5.2.4.7. Software Deployment Evidence for Sprint Review.
+### 5.2.4.8. Team Collaboration Insights during Sprint.
+
+
+
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas
