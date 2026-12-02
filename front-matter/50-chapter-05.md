@@ -1767,6 +1767,42 @@ El Sprint 4 se orienta hacia la consolidación funcional de ParkShare y la prepa
 
 Como parte del alcance transversal del Sprint 4, se considera la validación de los principales flujos de negocio, la revisión de las evidencias de implementación, la actualización de la documentación técnica y la preparación de los entregables correspondientes a la Release Review.
 
+#### 5.2.4.2. Aspect Leaders and Collaborators
+
+Durante el Sprint 4, los frentes de trabajo se orientaron hacia la consolidación de la versión final de ParkShare, considerando el fortalecimiento de las funcionalidades de autenticación y gestión de perfiles, la integración de los componentes de software, la validación del producto y la actualización de los artefactos del informe.
+
+La distribución de responsabilidades considera tanto las actividades de implementación como las actividades de documentación, revisión y preparación de los entregables correspondientes a la Release Review.
+
+A continuación, se presenta la distribución propuesta de roles para los diferentes frentes de trabajo del Sprint 4.
+
+- **L:** Líder.
+- **C:** Colaborador.
+- **A:** Apoyo.
+- **X:** Sin participación directa.
+- **P:** Participación pendiente de confirmar.
+
+| Team Member (Last Name, First Name)  | GitHub Username | IAM & Profile | Frontend Integration | Requirements & Architecture | Validation & Deployment | Final Documentation |
+| ------------------------------------ | --------------- | :-----------: | :------------------: | :-------------------------: | :---------------------: | :-----------------: |
+| **Palomino Vilcañaupa, Daril Johan** | `Daroh19`       |      [P]      |         [P]          |             [C]             |           [P]           |         [L]         |
+| **Urviola Condori, Mateo Sebastian** | `BeyaminUv`     |      [P]      |         [P]          |             [P]             |           [P]           |         [P]         |
+| **Checa Burga, Oscar Diego**         | `OscarCheca`    |      [P]      |         [P]          |             [P]             |           [P]           |         [P]         |
+| **Tello Palacios, Fabrizio Rafael**  | `F4bris`        |      [L]      |         [L]          |             [P]             |           [P]           |         [P]         |
+| **Yanac Flores, Gabriel Stefano**    | `u20241d945`    |      [P]      |         [P]          |             [L]             |           [P]           |         [C]         |
+
+La distribución presentada toma como referencia las contribuciones identificadas en los repositorios oficiales del proyecto y deberá consolidarse considerando las responsabilidades acordadas por el equipo y las actividades realizadas durante el cierre del Sprint.
+
+Los frentes de trabajo comprenden las siguientes responsabilidades:
+
+- **IAM & Profile:** implementación y fortalecimiento del registro de usuarios, autenticación, gestión de roles, vinculación de cuentas con perfiles y documentos de identidad.
+
+- **Frontend Integration:** integración de los servicios de autenticación con la Web Application, gestión de sesiones, protección de rutas y utilización de información asociada al usuario autenticado.
+
+- **Requirements & Architecture:** actualización de las historias de usuario, matrices de trazabilidad, criterios de aceptación, documentación de DDD táctico y descripción de los Bounded Contexts.
+
+- **Validation & Deployment:** comprobación de los principales flujos funcionales, pruebas de integración entre frontend y backend, validación de servicios REST y revisión de los entornos de despliegue.
+
+- **Final Documentation:** consolidación de los capítulos del informe, actualización del registro de versiones, Student Outcome, evidencias de colaboración, conclusiones y demás artefactos correspondientes a la entrega final.
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas
