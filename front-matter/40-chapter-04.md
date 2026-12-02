@@ -699,16 +699,64 @@ El siguiente diagrama fue elaborado en Miro y representa el resultado del proces
 
 #### Bounded Contexts identificados
 
-Como resultado del proceso se identificaron seis Bounded Contexts. Estos fueron clasificados como **Core** o **Supporting** de acuerdo con el nivel de importancia que poseen dentro de la propuesta de valor y funcionamiento de ParkShare.
+Durante el proceso inicial de Design-Level Event Storming se identificaron seis Bounded Contexts, clasificados como Core o Supporting según su contribución a la propuesta de valor de ParkShare.
 
-| Bounded Context            | Tipo       | Responsabilidad                                                                                                                                        | User Stories     |
-| -------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| Identity & Access          | Supporting | Gestiona el registro de usuarios, selección de roles, perfiles, verificación de identidad y vehículos asociados a los conductores.                     | US01–US05        |
-| Parking Space Management   | Core       | Gestiona la creación, publicación, actualización, disponibilidad y tarifas de los espacios de estacionamiento ofrecidos por los propietarios.          | US06–US10        |
-| Booking                    | Core       | Gestiona la búsqueda de espacios, consulta de disponibilidad, solicitudes de reserva, confirmaciones, rechazos y cancelaciones.                        | US11–US18        |
-| Parking Operations         | Core       | Gestiona el pase de estacionamiento, validación de acceso e inicio y finalización de la sesión de uso del espacio reservado.                           | US19–US21        |
-| Payments & Payouts         | Supporting | Gestiona los pagos asociados a las reservas, cálculo de cargos, registro de ingresos y transferencias correspondientes a los propietarios.             | US22, US23, US26 |
-| Reputation & Notifications | Supporting | Gestiona las calificaciones, reputación de los usuarios y notificaciones relacionadas con reservas, pagos y otras operaciones relevantes del servicio. | US24–US26        |
+Como resultado de la evolución de la solución durante su implementación, algunas responsabilidades fueron reorganizadas y se incorporaron módulos funcionales adicionales relacionados con la gestión de incidentes, alertas de emergencia y análisis de información.
+
+La siguiente tabla presenta la organización funcional actual del backend y su correspondencia con los Bounded Contexts de la solución.
+
+| Bounded Context            | Tipo       | Paquete de implementación | Responsabilidad                                                                                                                                                      | User Stories relacionadas    |
+| -------------------------- | ---------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Identity & Access          | Supporting | `iam`                     | Gestiona el registro de usuarios, autenticación y roles de acceso a la plataforma.                                                                                   | US01, US02, US05             |
+| Profile                    | Supporting | `profile`                 | Gestiona los perfiles de usuario, información de vehículos y documentos de verificación de identidad.                                                                | US03, US04, US05             |
+| Parking Space Management   | Core       | `parkingspacemanagement`  | Gestiona el registro, actualización, publicación, disponibilidad y tarifas de los espacios de estacionamiento.                                                       | US06–US10                    |
+| Booking                    | Core       | `booking`                 | Gestiona las publicaciones consultadas por los conductores, solicitudes de reserva, confirmaciones, rechazos e inicio y finalización de sesiones de estacionamiento. | US11–US21                    |
+| Payments & Payouts         | Supporting | `payments`                | Gestiona el registro de ingresos asociados a reservas completadas, cálculo de comisiones, consulta de transacciones y solicitudes de transferencia.                  | US22, US23, US26             |
+| Reputation & Notifications | Supporting | `reputationnotifications` | Gestiona las valoraciones, reputación de los usuarios y registro y consulta de notificaciones.                                                                       | US24–US26                    |
+| Incident Reporting         | Supporting | `incidentreporting`       | Gestiona el registro, revisión y resolución de incidentes relacionados con los estacionamientos.                                                                     | Funcionalidad complementaria |
+| Emergency Alerts           | Supporting | `emergencyalerts`         | Gestiona el registro, consulta y resolución de alertas de emergencia reportadas por los propietarios.                                                                | Funcionalidad complementaria |
+| Report Analytics           | Supporting | `reportanalytics`         | Proporciona información consolidada e indicadores para el panel de control de los propietarios.                                                                      | Relacionado con US23         |
+
+La relación con las User Stories representa la trazabilidad funcional de los módulos respecto al alcance del producto y no implica que todos los criterios de aceptación asociados hayan sido completados.
+
+##### Evolución del diseño de dominio
+
+Durante la implementación se realizaron los siguientes ajustes respecto al modelo inicial:
+
+- Las responsabilidades de Identity & Access se distribuyeron entre los módulos `iam` y `profile`, diferenciando la autenticación y gestión de roles de la administración de información personal.
+- Las principales operaciones relacionadas con el ciclo de vida de las sesiones de estacionamiento, inicialmente contempladas en Parking Operations, se incorporaron al módulo `booking`.
+- Se incorporó Incident Reporting para gestionar los incidentes reportados por los usuarios.
+- Se incorporó Emergency Alerts para registrar y gestionar situaciones de emergencia.
+- Se incorporó Report Analytics para proporcionar información consolidada sobre la actividad de los propietarios.
+
+Estos ajustes reflejan la evolución del diseño de dominio durante el proceso de desarrollo y permiten establecer una correspondencia entre las responsabilidades funcionales y la estructura del código fuente.
+
+##### Shared Module
+
+Adicionalmente, el backend dispone del paquete `shared`, que contiene componentes transversales reutilizados por los diferentes módulos de la plataforma.
+
+Entre estos componentes se encuentran:
+
+- `AbstractDomainAggregateRoot`: clase base para el registro y recuperación de eventos de dominio.
+- `DomainEvent`: interfaz común para representar acontecimientos del dominio.
+- `Result`: mecanismo para representar resultados exitosos y fallidos de operaciones de aplicación.
+- Componentes compartidos de infraestructura y servicios.
+
+El módulo `shared` no se considera un Bounded Context funcional independiente, debido a que proporciona soporte técnico y elementos reutilizables para los demás contextos.
+
+##### Evidencias de implementación
+
+La organización de los módulos puede verificarse en el código fuente del backend de ParkShare.
+
+- [Estructura de paquetes del backend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform).
+- [Identity & Access](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/iam).
+- [Profile](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/profile).
+- [Booking](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/booking).
+- [Incident Reporting](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/incidentreporting).
+- [Emergency Alerts](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/emergencyalerts).
+- [Report Analytics](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/reportanalytics).
+
+La documentación de los Aggregate Roots, Value Objects, Domain Events y reglas de negocio complementa esta descripción mediante evidencias específicas de la implementación de DDD táctico.
 
 #### Landing Page
 
