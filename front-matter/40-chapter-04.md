@@ -20,7 +20,7 @@ Se prioriza una interfaz limpia e intuitiva, fácil de usar tanto para jóvenes 
 
 La combinación de colores transmite seguridad, transparencia y dinamismo urbano:
 
-![PaletadeColores](/report/assets/paletadecolores.png)
+![PaletadeColores](../report/assets/paletadecolores.png)
 
 ### Tipografía:
 
