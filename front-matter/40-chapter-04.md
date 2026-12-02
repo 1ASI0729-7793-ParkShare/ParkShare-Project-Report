@@ -760,6 +760,68 @@ Evidencias de código fuente:
 - [ParkingSpace](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/aggregates/ParkingSpace.java).
 - [UserReputation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/UserReputation.java).
 
+#### Value Objects
+
+Los Value Objects representan conceptos del dominio definidos por sus valores y características, en lugar de poseer una identidad independiente. Su utilización permite encapsular información relacionada, representar restricciones del negocio y favorecer la consistencia del modelo de dominio.
+
+En ParkShare se utilizan Java Records para representar Value Objects inmutables, proporcionando igualdad basada en sus componentes y mecanismos de validación durante su construcción.
+
+| Bounded Context            | Value Object         | Atributos                           | Responsabilidad                                                 | Validaciones implementadas                                       |
+| -------------------------- | -------------------- | ----------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Parking Space Management   | `AvailabilityPeriod` | `dayOfWeek`, `startTime`, `endTime` | Representar un periodo de disponibilidad de un estacionamiento. | Los tres atributos deben contener valores no nulos y no vacíos.  |
+| Reputation & Notifications | `RatingScore`        | `value`                             | Representar la puntuación asignada durante una valoración.      | La puntuación debe ser un número entero comprendido entre 1 y 5. |
+
+El Value Object `AvailabilityPeriod` forma parte del agregado `ParkingSpace`, permitiendo representar los periodos de disponibilidad mediante una colección de objetos de valor.
+
+Por otro lado, `RatingScore` forma parte del agregado `Rating` y encapsula la restricción correspondiente al rango permitido de las puntuaciones.
+
+###### Evidencia de implementación: RatingScore
+
+El siguiente fragmento de código representa la validación de una regla de negocio dentro de un Value Object:
+
+```java
+public record RatingScore(int value) {
+    public RatingScore {
+        if (value < 1 || value > 5) {
+            throw new IllegalArgumentException(
+                "Rating score must be an integer between 1 and 5."
+            );
+        }
+    }
+}
+```
+
+Esta implementación evita la construcción de objetos `RatingScore` con puntuaciones fuera del rango permitido, contribuyendo a preservar la consistencia del agregado `Rating`.
+
+###### Valores enumerados del dominio
+
+Adicionalmente, el Bounded Context Identity & Access dispone de la enumeración `Roles`, que representa los roles contemplados dentro de la plataforma.
+
+| Valor         | Descripción                                            |
+| ------------- | ------------------------------------------------------ |
+| `ROLE_DRIVER` | Conductor que busca y reserva estacionamientos.        |
+| `ROLE_OWNER`  | Propietario que publica y administra estacionamientos. |
+| `ROLE_ADMIN`  | Administrador de la plataforma.                        |
+
+La enumeración permite representar los roles mediante un conjunto de valores predefinidos, evitando el uso de cadenas arbitrarias para este concepto del dominio.
+
+###### Trazabilidad con los requerimientos
+
+| Elemento del dominio | User Stories relacionadas | Contribución                                                           |
+| -------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `AvailabilityPeriod` | US08, US10, US14          | Representación estructurada de los periodos de disponibilidad.         |
+| `RatingScore`        | US24, US26                | Validación del rango permitido de las calificaciones.                  |
+| `Roles`              | US01, US02, US05          | Representación de los roles de usuario contemplados por la plataforma. |
+
+Evidencias de código fuente:
+
+- [AvailabilityPeriod](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/valueobjects/AvailabilityPeriod.java).
+- [RatingScore](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/valueobjects/RatingScore.java).
+- [Roles](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/iam/domain/model/valueobjects/Roles.java).
+- [Rating](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/Rating.java).
+
+Las validaciones descritas corresponden a las restricciones identificadas en el código fuente. Su comprobación mediante pruebas de ejecución y escenarios de aceptación se documenta en las evidencias correspondientes del Capítulo V.
+
 ### 4.6.2. Software Architecture Context Diagram.
 
 ![ParkShare Context Diagram](../assets/chapter-04/SystemContext-dark.png)
