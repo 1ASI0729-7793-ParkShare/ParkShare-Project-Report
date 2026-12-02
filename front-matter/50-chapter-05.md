@@ -577,6 +577,29 @@ Seccion Footer + Questions
 
 ![footer](../report/assets/landing8.png)
 
+### 5.2.1.6. Services Documentation Evidence for Sprint Review
+
+Durante el desarrollo del Sprint 1, el alcance del equipo se centró exclusivamente en el diseño, maquetación y despliegue de la Landing Page de ParkShare (correspondiente a las historias de usuario US27, US28, US29 y US30), empleando tecnologías frontend estáticas (HTML5, CSS3 y JavaScript).
+
+Debido a que en esta primera iteración no se abordó el desarrollo de lógica de servidor, persistencia de datos ni exposición de APIs RESTful, no se implementaron ni documentaron endpoints bajo la especificación OpenAPI/Swagger durante el Sprint 1. La arquitectura de servicios web y su respectiva documentación interactiva fueron planificadas e iniciadas a partir del siguiente sprint del proyecto.
+
+| Endpoint | Método HTTP | Sintaxis de llamada | Parámetro | Enlace de documentación |
+| --- | --- | --- | --- | --- |
+| *No aplica* | — | *Sin endpoints implementados en Sprint 1 (alcance exclusivo de Landing Page).* | — | *Disponible a partir del Sprint 2* |
+
+### 5.2.1.7. Software Deployment Evidence for Sprint Review
+
+Durante el Sprint 1, las actividades de despliegue se centraron exclusivamente en la publicación de la Landing Page de ParkShare, desarrollada con HTML5, CSS3 y JavaScript. Para ello, se utilizó el servicio GitHub Pages vinculado directamente al repositorio oficial del equipo (landing-page-ParkShare), logrando automatizar la publicación web ante cada integración en la rama principal (main). Respecto a los demás componentes de la solución , no se realizaron despliegues en esta primera iteración al encontrarse fuera del alcance planificado para el sprint.
+
+A continuación, se detalla el proceso de configuración y despliegue ejecutado:
+
+
+
+
+
+
+
+
 ### 5.2.2. Sprint 2
 
 En esta sección se presenta el avance del Sprint 2 en términos de desarrollo del producto y trabajo colaborativo del equipo.
