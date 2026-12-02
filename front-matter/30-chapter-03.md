@@ -143,3 +143,31 @@ El Product Backlog de ParkShare organiza y prioriza las User Stories definidas p
 |      28 | US16          | Servicio API de búsqueda y reservas                    | Como Developer, deseo disponer de servicios RESTful para consultar disponibilidad y gestionar solicitudes de reserva, para permitir la integración de estas operaciones con los clientes de ParkShare. |            8 |
 |      29 | US21          | Servicio API de acceso y sesiones                      | Como Developer, deseo disponer de servicios RESTful para validar accesos y administrar sesiones de estacionamiento, para integrar el flujo de entrada y salida con ParkShare.                          |            8 |
 |      30 | US26          | Servicio API de pagos, reputación y notificaciones     | Como Developer, deseo disponer de servicios RESTful para gestionar pagos, calificaciones y notificaciones, para integrar estas funcionalidades con los distintos clientes de ParkShare.                |            8 |
+
+### Resumen del Product Backlog por épica
+
+Con la finalidad de facilitar el seguimiento del alcance funcional y del esfuerzo estimado del proyecto, se presenta la distribución de las User Stories y Story Points agrupados por épica.
+
+| Epic ID   | Épica                                                     | User Stories | Total de Story Points |
+| --------- | --------------------------------------------------------- | -----------: | --------------------: |
+| EP01      | Gestión de usuarios, identidad y confianza                |            5 |                    27 |
+| EP02      | Gestión de espacios de estacionamiento                    |            5 |                    24 |
+| EP03      | Búsqueda y reserva de estacionamientos                    |            6 |                    31 |
+| EP04      | Gestión de reservas, acceso y sesiones de estacionamiento |            5 |                    28 |
+| EP05      | Pagos, ingresos, calificaciones y notificaciones          |            5 |                    27 |
+| EP06      | Landing Page y comunicación del servicio                  |            4 |                     8 |
+| **Total** |                                                           |       **30** |               **145** |
+
+### Criterios de priorización
+
+La priorización del Product Backlog responde al valor esperado de las funcionalidades para los segmentos objetivo y a los objetivos de negocio identificados durante el proceso Lean UX.
+
+Las historias relacionadas con la comunicación de la propuesta de valor mediante el Landing Page ocupan las primeras posiciones del backlog, seguidas de las funcionalidades principales de búsqueda, disponibilidad, publicación y reserva de estacionamientos.
+
+Las funcionalidades de identidad, gestión de sesiones, pagos, reputación y notificaciones complementan la experiencia de los usuarios y contribuyen a fortalecer la confianza y el control operativo de la plataforma.
+
+Los servicios RESTful proporcionan soporte transversal a las funcionalidades de las aplicaciones web y deben considerarse durante la planificación de los Sprints según las dependencias técnicas y funcionales de cada historia.
+
+La matriz de trazabilidad estratégica del apartado 3.2 permite relacionar las historias priorizadas con los objetivos de negocio de ParkShare, mientras que la matriz de escenarios críticos del apartado 3.1 establece las condiciones de aceptación que deberán verificarse durante la implementación y validación.
+
+El seguimiento del estado de implementación, las tareas asociadas, los responsables y las evidencias de aceptación se presenta en los Sprint Backlogs y las secciones de evidencias correspondientes del Capítulo V.
