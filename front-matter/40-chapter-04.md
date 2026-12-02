@@ -915,6 +915,89 @@ La existencia de una clase de evento o su registro dentro de un agregado no impl
 
 Las pruebas de ejecución correspondientes se presentan en las evidencias de implementación y validación del Capítulo V.
 
+##### Domain Invariants and Business Rules
+
+Las invariantes del dominio representan condiciones que deben mantenerse para preservar la consistencia de los objetos del negocio. Por otro lado, las reglas de negocio establecen restricciones, cálculos y comportamientos asociados a los procesos de la solución.
+
+En ParkShare, estas condiciones se implementan mediante validaciones en los Value Objects, comportamientos de los Aggregate Roots y mecanismos de control en los servicios de aplicación y Event Handlers.
+
+###### Invariantes y restricciones del dominio
+
+| ID   | Bounded Context            | Invariante o restricción                                                                                                                              | Evidencia de implementación                        |
+| ---- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| RN01 | Reputation & Notifications | Una puntuación debe ser un número entero comprendido entre 1 y 5.                                                                                     | Constructor de `RatingScore`.                      |
+| RN02 | Parking Space Management   | Los atributos de un periodo de disponibilidad no deben ser nulos ni estar vacíos.                                                                     | Constructor de `AvailabilityPeriod`.               |
+| RN03 | Booking                    | El coste de una reserva finalizada se calcula a partir de la tarifa por hora y la cantidad de horas contratadas.                                      | Método `finish()` de `Reservation`.                |
+| RN04 | Payments                   | El ingreso neto del propietario considera la comisión de la plataforma, cuyo valor predeterminado es del 10 %.                                        | Método `netOf()` de `OwnerPayout`.                 |
+| RN05 | Payments                   | El procesamiento de ingresos comprueba que no exista previamente una transacción asociada a la reserva.                                               | Método `handle()` de `PaymentsCommandServiceImpl`. |
+| RN06 | Payments                   | Una solicitud de transferencia requiere un saldo disponible mayor que cero.                                                                           | Método `requestTransfer()` de `OwnerPayout`.       |
+| RN07 | Reputation & Notifications | La reputación del usuario actualiza su puntuación promedio y cantidad de valoraciones cuando recibe una nueva calificación.                           | Método `addRating()` de `UserReputation`.          |
+| RN08 | Booking                    | La puntuación de una publicación se actualiza cuando el usuario calificado corresponde al propietario de la reserva y existe la publicación asociada. | Método `on()` de `ListingRatingEventHandler`.      |
+| RN09 | Incident Reporting         | La descripción de un incidente debe contener entre 10 y 500 caracteres después de eliminar los espacios en los extremos.                              | Método `create()` de `Incident`.                   |
+
+###### Evidencia de implementación: cálculo de ingresos
+
+El modelo de dominio `OwnerPayout` encapsula el cálculo del ingreso neto correspondiente al propietario mediante la aplicación de una comisión sobre el importe bruto de la reserva.
+
+```java
+public BigDecimal netOf(BigDecimal gross) {
+    var factor = BigDecimal.valueOf(100)
+            .subtract(commissionRate)
+            .divide(BigDecimal.valueOf(100));
+
+    return gross.multiply(factor)
+            .setScale(2, RoundingMode.HALF_UP);
+}
+```
+
+Por ejemplo, para una reserva cuyo importe bruto sea de S/ 20.00, considerando la comisión predeterminada del 10 %, el propietario obtiene un ingreso neto de S/ 18.00.
+
+###### Evidencia de implementación: validación de transferencias
+
+El método `requestTransfer()` verifica que exista saldo disponible antes de registrar una solicitud de transferencia.
+
+```java
+public void requestTransfer() {
+    if (availableBalance.signum() <= 0) {
+        throw new IllegalStateException(
+                "There is no available balance to transfer"
+        );
+    }
+
+    inTransitAmount = inTransitAmount.add(availableBalance);
+    availableBalance = BigDecimal.ZERO;
+}
+```
+
+Esta validación evita registrar solicitudes de transferencia cuando el propietario no dispone de saldo positivo.
+
+###### Trazabilidad con los requerimientos funcionales
+
+| Regla de negocio | User Stories relacionadas              | Contribución al requerimiento                                             |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------- |
+| RN01             | US24, US26                             | Validación del rango permitido de las calificaciones.                     |
+| RN02             | US08, US10                             | Validación básica de los datos de disponibilidad.                         |
+| RN03             | US20, US23                             | Determinación del coste de la sesión de estacionamiento.                  |
+| RN04             | US23, US26                             | Cálculo del ingreso neto del propietario.                                 |
+| RN05             | US23, US26                             | Prevención del procesamiento repetido de ingresos para una misma reserva. |
+| RN06             | US23, US26                             | Control del saldo disponible para solicitudes de transferencia.           |
+| RN07             | US24, US26                             | Actualización de la reputación del usuario.                               |
+| RN08             | US13, US24                             | Actualización de la información de reputación de los estacionamientos.    |
+| RN09             | Funcionalidad de reporte de incidentes | Validación de la descripción de los incidentes registrados.               |
+
+###### Evidencias de código fuente
+
+- [RatingScore](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/valueobjects/RatingScore.java).
+- [AvailabilityPeriod](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/valueobjects/AvailabilityPeriod.java).
+- [Reservation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/domain/model/aggregates/Reservation.java).
+- [OwnerPayout](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/domain/model/aggregates/OwnerPayout.java).
+- [PaymentsCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/application/internal/commandservices/PaymentsCommandServiceImpl.java).
+- [UserReputation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/UserReputation.java).
+- [ListingRatingEventHandler](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/application/internal/eventhandlers/ListingRatingEventHandler.java).
+- [Incident](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/incidentreporting/domain/model/aggregates/Incident.java).
+
+Las reglas presentadas corresponden a comportamientos y restricciones identificados en el código fuente. Su cumplimiento durante la ejecución del producto deberá acreditarse mediante pruebas funcionales, pruebas de servicios REST y pruebas de integración documentadas en el Capítulo V.
+
 ### 4.6.2. Software Architecture Context Diagram.
 
 ![ParkShare Context Diagram](../assets/chapter-04/SystemContext-dark.png)
