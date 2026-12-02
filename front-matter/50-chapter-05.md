@@ -593,14 +593,56 @@ Durante el Sprint 1, las actividades de despliegue se centraron exclusivamente e
 
 A continuación, se detalla el proceso de configuración y despliegue ejecutado:
 
+<div align="center">
+  <img src="../assets/chapter-05/Evidence-general-Sprint1.png"
+       alt="Configuración general del repositorio y rama base"
+       width="900">
+  <p>
+    <i><b>Figura 1 :</b> Configuración general del repositorio y rama base.</i>
+  </p>
+</div>
+
+ <br><br>
+
+<div align="center">
+  <img src="../assets/chapter-05/Evidence-Pages-Sprint1.png"
+       alt="Configuración de GitHub Pagese"
+       width="900">
+  <p>
+    <i><b>Figura 2 :</b> Configuración de GitHub Pages.</i>
+  </p>
+</div>
+ <br><br>
+
+<div align="center">
+  <img src="../assets/chapter-05/deployment-github-pages.png"
+       alt="Verificación de ejecuciones y estado del entorno en producción"
+       width="900">
+  <p>
+    <i><b>Figura 3 :</b> Verificación de ejecuciones y estado del entorno en producción.</i>
+  </p>
+</div>
 
 
 
+### 5.2.1.8. Team Collaboration Insights during Sprint 1.
+
+Durante el desarrollo del Sprint 1, el equipo ACME Industries mantuvo una dinámica de trabajo colaborativa y organizada para cumplir con la implementación y despliegue de la Landing Page de ParkShare. La coordinación diaria se gestionó mediante reuniones rápidas de sincronización a través de Discord y mensajería instantánea, mientras que el seguimiento del avance de tareas se centralizó en un tablero en Trello donde cada integrante actualizaba el estado de sus asignaciones (To Do, In Progress y Done).
 
 
 
+<div align="center">
+  <img src="../assets/chapter-05/colaboracion-sprint1.png"
+       alt="Evidencia de la colaboracion en equipo"
+       width="900">
+  <p>
+    <i><b>Figura 1 :</b> Evidencia de la colaboracion en equipo.</i>
+  </p>
+</div>
 
-### 5.2.2. Sprint 2
+
+
+## 5.2.2. Sprint 2
 
 En esta sección se presenta el avance del Sprint 2 en términos de desarrollo del producto y trabajo colaborativo del equipo.
 
