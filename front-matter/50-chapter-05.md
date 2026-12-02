@@ -1917,6 +1917,171 @@ La velocidad final del Sprint se determinará considerando las historias efectiv
 - [ParkShare-Project-Report – Project Documentation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report).
 - [ParkShare – Sprint Backlog 4](https://trello.com/b/bySQh4bX/parkshare-sprint-backlog-4).
 
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+Durante el Sprint 4, el equipo concentró sus esfuerzos de desarrollo en la consolidación de la versión final de ParkShare, priorizando la implementación e integración de las funcionalidades de autenticación, gestión de usuarios, vinculación de cuentas con perfiles y personalización de la experiencia de conductores y propietarios.
+
+A diferencia del Sprint 3, cuyo objetivo principal fue implementar los Web Services y establecer la comunicación con la Web Application, este último incremento se orientó hacia el fortalecimiento del sistema de Identity & Access Management y la utilización de información asociada a las cuentas autenticadas.
+
+Los principales repositorios involucrados durante este Sprint fueron:
+
+- **Web Services:** [ParkShare-Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+- **Web Application:** [ParkShare-frontend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend).
+
+A continuación, se presentan los commits correspondientes a los avances de implementación identificados durante el Sprint 4.
+
+| Repository           | Branch | Commit Id                                                                               | Commit Message                                                                                                   | Commit Message Body | Committed on |
+| -------------------- | ------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------- | ------------ |
+| `ParkShare-Platform` | `main` | [93f538a](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a) | `feat(iam): link accounts to profiles and return roles and profileId on sign-in`                                 | —                   | 2026-12-01   |
+| `ParkShare-Platform` | `main` | [99dcdfd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd) | `feat(iam): create a profile on sign-up and seed admin and demo accounts`                                        | —                   | 2026-12-01   |
+| `ParkShare-Platform` | `main` | [089bb71](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71) | `feat(iam): create identity documents for new and existing accounts`                                             | —                   | 2026-12-01   |
+| `ParkShare-frontend` | `main` | [9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e) | `feat(iam): add sign-in and sign-up with session store, interceptor and route guards`                            | —                   | 2026-12-01   |
+| `ParkShare-frontend` | `main` | [71d72da](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/71d72da) | `feat(layout): show signed-in account and sign-out in the sidebar and hide role switch for single-role accounts` | —                   | 2026-12-01   |
+| `ParkShare-frontend` | `main` | [86ca805](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805) | `refactor(iam): use the signed-in account profile instead of fixed demo ids`                                     | —                   | 2026-12-01   |
+
+##### Web Services Development
+
+Durante el Sprint 4 se incorporaron mejoras en el bounded context Identity & Access Management del backend de ParkShare, desarrollado mediante Spring Boot, con la finalidad de fortalecer la relación entre las cuentas de usuario, los roles y los perfiles utilizados por los demás módulos de la plataforma.
+
+###### Account and Profile Integration
+
+Se actualizó el modelo de dominio `User` para incorporar la asociación entre una cuenta de usuario y su perfil correspondiente mediante un identificador `profileId`.
+
+Asimismo, se modificaron las entidades de persistencia, los assemblers y los recursos REST relacionados con los usuarios, permitiendo que la respuesta del servicio de autenticación incluya información sobre los roles asignados y el identificador del perfil asociado a la cuenta.
+
+Entre los principales componentes modificados se encuentran:
+
+| Componente                                     | Responsabilidad                                                                  |
+| ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| `User`                                         | Representación de la cuenta de usuario y su asociación con un perfil.            |
+| `UserPersistenceEntity`                        | Persistencia de la información correspondiente a la cuenta y su perfil asociado. |
+| `UserPersistenceAssembler`                     | Transformación entre el modelo de dominio y el modelo de persistencia.           |
+| `AuthenticatedUserResource`                    | Representación de la información devuelta después de una autenticación exitosa.  |
+| `AuthenticatedUserResourceFromEntityAssembler` | Construcción del recurso REST correspondiente al usuario autenticado.            |
+
+Evidencia de implementación: [Commit 93f538a](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a).
+
+###### Automatic Profile Creation
+
+Se incorporó la creación automática de perfiles durante el proceso de registro de nuevos usuarios, permitiendo establecer una relación entre las cuentas gestionadas por IAM y los perfiles administrados por el bounded context Profile.
+
+Para ello, se actualizó el servicio de comandos `UserCommandServiceImpl` y se incorporó un servicio de comunicación mediante una Anti-Corruption Layer, representada por `ExternalProfileService` y su implementación.
+
+Esta integración permite que el bounded context IAM solicite operaciones relacionadas con perfiles sin depender directamente de los detalles internos de su implementación.
+
+También se incorporaron mecanismos para asociar perfiles a cuentas existentes que todavía no contaban con dicha vinculación y se actualizaron los componentes responsables de la inicialización de cuentas administrativas y de demostración.
+
+Evidencia de implementación: [Commit 99dcdfd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd).
+
+###### Identity Documents
+
+Como parte del fortalecimiento de la gestión de perfiles, se incorporaron operaciones destinadas a garantizar la existencia de documentos de identidad asociados a las cuentas nuevas y existentes.
+
+Para esta funcionalidad se modificaron los siguientes componentes:
+
+- `UserCommandServiceImpl`.
+- `ExternalProfileService`.
+- `ExternalProfileServiceImpl`.
+
+Esta mejora contribuye a la integración de los procesos de identidad y gestión de perfiles de ParkShare, proporcionando una base para las funcionalidades relacionadas con la verificación de usuarios.
+
+La creación de estos registros no representa por sí sola la aprobación o verificación efectiva de los documentos de identidad.
+
+Evidencia de implementación: [Commit 089bb71](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71).
+
+##### Web Application Development
+
+En la Web Application de ParkShare, desarrollada mediante Angular, se incorporaron las interfaces y componentes necesarios para consumir los servicios de autenticación y utilizar la información correspondiente a las cuentas autenticadas.
+
+###### Authentication and Session Management
+
+Se implementaron interfaces de registro e inicio de sesión, junto con los componentes de dominio, aplicación, infraestructura y presentación necesarios para gestionar la autenticación de usuarios.
+
+Entre los principales componentes incorporados se encuentran:
+
+| Componente       | Responsabilidad                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| `IamStore`       | Administración del estado de autenticación y de la sesión del usuario.                     |
+| `IamService`     | Comunicación con los servicios REST de autenticación.                                      |
+| `SignInCommand`  | Representación de los datos requeridos para iniciar sesión.                                |
+| `SignUpCommand`  | Representación de los datos requeridos para registrar una cuenta.                          |
+| `iamGuard`       | Control del acceso a rutas que requieren una sesión autenticada.                           |
+| `roleGuard`      | Restricción de navegación según los roles del usuario.                                     |
+| `iamInterceptor` | Incorporación de la información de autenticación en las solicitudes HTTP correspondientes. |
+| `SignInForm`     | Interfaz para el inicio de sesión.                                                         |
+| `SignUpForm`     | Interfaz para el registro de nuevos usuarios.                                              |
+
+También se actualizaron los archivos de configuración de rutas, los environments y los recursos de internacionalización en español e inglés.
+
+Los servicios REST utilizados para la autenticación corresponden a:
+
+- `POST /api/v1/users`: registro de usuarios.
+- `POST /api/v1/tokens`: autenticación y obtención del token correspondiente.
+
+Evidencia de implementación: [Commit 9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e).
+
+###### Account Information and Role Management
+
+Se actualizó el layout principal de la Web Application para incorporar la información correspondiente a la cuenta autenticada, incluyendo la visualización de sus datos y la posibilidad de cerrar sesión.
+
+Asimismo, se modificó el comportamiento del selector de roles, restringiendo su visualización cuando la cuenta dispone de un único rol.
+
+Estas modificaciones contribuyen a diferenciar la experiencia de navegación entre conductores y propietarios, según los roles asociados a cada cuenta.
+
+Los principales componentes modificados corresponden al layout de la aplicación, el componente de visualización del usuario y la estructura principal de Angular.
+
+Evidencia de implementación: [Commit 71d72da](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/71d72da).
+
+###### Authenticated Profile Integration
+
+Uno de los principales avances del Sprint 4 corresponde a la sustitución de los identificadores fijos de demostración utilizados en incrementos anteriores por el identificador del perfil asociado a la cuenta autenticada.
+
+Para ello, se actualizaron componentes correspondientes a diferentes módulos de la Web Application.
+
+| Módulo                   | Componente actualizado        | Propósito de la integración                                                                            |
+| ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Booking                  | `booking.store.ts`            | Utilizar la información del perfil autenticado en las operaciones relacionadas con reservas.           |
+| Emergency Alerts         | `emergency-alerts.store.ts`   | Asociar las operaciones de alertas de emergencia con el usuario correspondiente.                       |
+| Incident Reporting       | `incident-reporting.store.ts` | Relacionar los reportes de incidentes con el perfil correspondiente.                                   |
+| Parking Space Management | `parking-space.repository.ts` | Utilizar la información del propietario autenticado en las operaciones de espacios de estacionamiento. |
+| Payments                 | `owner-payouts.ts`            | Consultar información de ingresos y transferencias utilizando el perfil correspondiente.               |
+| Profile                  | `profile.store.ts`            | Recuperar la información del perfil asociado a la cuenta autenticada.                                  |
+| Report Analytics         | `report-analytics.store.ts`   | Consultar los indicadores correspondientes al propietario autenticado.                                 |
+
+Esta actualización permite avanzar desde una experiencia basada en perfiles de demostración predefinidos hacia una aplicación que utiliza información asociada a la cuenta que ha iniciado sesión.
+
+Evidencia de implementación: [Commit 86ca805](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805).
+
+##### Development Traceability Summary
+
+La siguiente tabla resume la relación entre los avances de implementación del Sprint 4 y las tareas establecidas en el Sprint Backlog.
+
+| Task ID | User Stories | Producto        | Implementación                                                            | Commit    |
+| ------- | ------------ | --------------- | ------------------------------------------------------------------------- | --------- |
+| TSK401  | US02, US05   | Web Services    | Vinculación de cuentas con perfiles y roles.                              | `93f538a` |
+| TSK402  | US01, US05   | Web Services    | Creación automática de perfiles.                                          | `99dcdfd` |
+| TSK403  | US03, US05   | Web Services    | Creación de documentos de identidad.                                      | `089bb71` |
+| TSK404  | US01, US02   | Web Application | Interfaces de registro e inicio de sesión.                                | `9d6694e` |
+| TSK405  | US02, US05   | Web Application | Gestión de sesiones, interceptor HTTP y protección de rutas.              | `9d6694e` |
+| TSK406  | US02, US05   | Web Application | Visualización de cuenta, cierre de sesión y selector de roles.            | `71d72da` |
+| TSK407  | US05         | Web Application | Sustitución de identificadores de demostración por perfiles autenticados. | `86ca805` |
+
+##### Landing Page Development
+
+Durante el periodo correspondiente al Sprint 4, no se identificaron nuevos commits en el repositorio de la Landing Page.
+
+Por ello, se mantiene la versión desarrollada durante los incrementos anteriores, quedando su funcionamiento y navegación hacia la Web Application como parte de las actividades de validación final del producto.
+
+Repositorio: [landing-page-ParkShare](https://github.com/1ASI0729-7793-ParkShare/landing-page-ParkShare).
+
+##### Development Summary
+
+Como resultado del desarrollo correspondiente al Sprint 4, se incorporaron mejoras en los componentes de autenticación y gestión de usuarios de ParkShare, incluyendo la vinculación de cuentas con perfiles, la integración de interfaces de registro e inicio de sesión y la utilización de información asociada al usuario autenticado en diferentes módulos de la Web Application.
+
+Estas mejoras contribuyen a consolidar la integración entre los Web Services y la Web Application, fortaleciendo la diferenciación funcional entre conductores y propietarios.
+
+Los commits identificados constituyen evidencias de implementación del incremento. La comprobación del comportamiento de las funcionalidades, el cumplimiento de los criterios de aceptación y la validación de los productos desplegados se desarrollarán en las siguientes secciones del Sprint 4.
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas
