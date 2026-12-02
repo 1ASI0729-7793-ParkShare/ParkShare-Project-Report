@@ -491,7 +491,6 @@ Pantallas:
 
 **User Goal:** El conductor actualiza la información de su vehículo y verifica su identidad para mantener su perfil vigente en ParkShare.
 
-
 <div align="center"><img src="../assets/app-web/perfil.png" alt="wireflow reserva">
   
 </div>
@@ -523,7 +522,7 @@ En esta sección se presentan los User Flow Diagrams de ParkShare, elaborados a 
 
 <br>
 
- ### User flow 1: Conductor reserva o busca cochera 
+### User flow 1: Conductor reserva o busca cochera
 
 <div style="text-align:center;"><img src="../assets/app-web/userflow1.png" alt="wireflow reservas"></div>
 
@@ -551,23 +550,23 @@ El conductor accede al historial de sus reservas anteriores. Desde el dashboard,
 
 <br>
 
- El conductor administra su información personal y los datos de su vehículo. Desde el dashboard, accede a "Mi perfil" y puede editar sus datos personales, actualizar los datos del vehículo o completar la verificación de identidad subiendo su DNI y licencia de conducir. Si los datos no son válidos, el sistema muestra un mensaje de error y permite corregirlos antes de guardar. Al final, el usuario recibe una confirmación de que los cambios se guardaron correctamente.
+El conductor administra su información personal y los datos de su vehículo. Desde el dashboard, accede a "Mi perfil" y puede editar sus datos personales, actualizar los datos del vehículo o completar la verificación de identidad subiendo su DNI y licencia de conducir. Si los datos no son válidos, el sistema muestra un mensaje de error y permite corregirlos antes de guardar. Al final, el usuario recibe una confirmación de que los cambios se guardaron correctamente.
 
  <br>
  <br>
 
- ### User flow 4: Propietario publica cochera
+### User flow 4: Propietario publica cochera
 
  <div style="text-align:center;"><img src="../assets/app-web/userflow4.png" alt="wireflow reservas"></div>
 
  <br>
 
- En este flujo se describe cómo el propietario registra una nueva cochera en la plataforma. Desde el dashboard, accede a "Mis cocheras" y selecciona la opción de publicar una nueva. Completa el formulario con la dirección, el precio, el horario y las fotos de la cochera. Si los datos están incompletos, el sistema muestra un error y solicita completar los campos faltantes. Al confirmar la publicación, la cochera aparece en el listado y queda disponible para los conductores.
+En este flujo se describe cómo el propietario registra una nueva cochera en la plataforma. Desde el dashboard, accede a "Mis cocheras" y selecciona la opción de publicar una nueva. Completa el formulario con la dirección, el precio, el horario y las fotos de la cochera. Si los datos están incompletos, el sistema muestra un error y solicita completar los campos faltantes. Al confirmar la publicación, la cochera aparece en el listado y queda disponible para los conductores.
 
  <br>
  <br>
 
- ### User flow 5: Propietario consulta ingresos
+### User flow 5: Propietario consulta ingresos
 
  <div style="text-align:center;"><img src="../assets/app-web/userflow5.png" alt="wireflow reservas"></div>
 
@@ -599,6 +598,7 @@ En esta sección se presentan los prototipos de UI desarrollados en Figma para l
 <div align="center"><img src="../assets/app-web/prototipo.png" alt="prototipo figma"></div>
 
 Para el usuario **Conductor**, el dashboard (pantalla inicial) se muestra luego del inicio de sesión exitoso.
+
 <div align="center"><img src="../assets/app-web/mobile_proto.png" alt="prototipo web">
   <p>
     <i><b>Fuente</b>: Elaboración propia.</i>
@@ -638,7 +638,7 @@ A continuación presentaremos los flujos de interacción cubiertos por los proto
 Este flujo corresponde al usuario que busca y reserva una cochera.
 
 1. **Login:** el conductor ingresa con sus credenciales.
-Dashboard Driver: visualiza el resumen de sus reservas y accesos rápidos.
+   Dashboard Driver: visualiza el resumen de sus reservas y accesos rápidos.
 
 2. **Búsqueda:** filtra cocheras por ubicación, fecha y hora.
 
@@ -718,6 +718,48 @@ El Landing Page tiene como objetivo presentar la propuesta de valor del producto
 
 Link landing page: https://1asi0729-7793-parkshare.github.io/landing-page-ParkShare/
 
+#### Tactical Domain-Driven Design
+
+Como parte de la implementación de ParkShare, se aplicaron patrones tácticos de Domain-Driven Design para representar los conceptos principales del dominio, encapsular comportamientos del negocio y gestionar la comunicación mediante eventos.
+
+Los elementos identificados durante el Design-Level Event Storming se materializan en las clases del backend desarrollado con Java y Spring Boot, organizadas en los paquetes correspondientes a los Bounded Contexts de la solución.
+
+La siguiente sección presenta evidencias de los Aggregate Roots, Value Objects, Domain Events y reglas de negocio identificados en la implementación.
+
+Repositorio de implementación: [ParkShare Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+
+##### Aggregate Roots
+
+Los Aggregate Roots representan los puntos de acceso a los agregados del dominio y encapsulan los comportamientos asociados a sus responsabilidades.
+
+ParkShare dispone de una clase abstracta denominada `AbstractDomainAggregateRoot`, ubicada en el paquete `shared.domain.aggregates`, que proporciona mecanismos reutilizables para registrar y recuperar eventos de dominio.
+
+A continuación, se presentan los principales agregados identificados en la implementación del backend.
+
+| Bounded Context            | Aggregate Root / Modelo de dominio | Responsabilidad                                                               | Comportamientos implementados                              |
+| -------------------------- | ---------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Parking Space Management   | `ParkingSpace`                     | Gestionar la información y publicación de los espacios de estacionamiento.    | `create()`, `publish()`, `pause()`, `addIncome()`          |
+| Booking                    | `ParkingListing`                   | Representar un espacio de estacionamiento disponible para consulta y reserva. | `create()`, `withNewReview()`                              |
+| Booking                    | `Reservation`                      | Gestionar el ciclo de vida de una reserva de estacionamiento.                 | `create()`, `confirm()`, `reject()`, `start()`, `finish()` |
+| Payments & Payouts         | `OwnerPayout`                      | Representar el saldo y los ingresos correspondientes a un propietario.        | `openFor()`, `netOf()`, `credit()`, `requestTransfer()`    |
+| Reputation & Notifications | `Rating`                           | Representar una valoración asociada a una reserva.                            | `create()`, `rehydrate()`                                  |
+| Reputation & Notifications | `UserReputation`                   | Gestionar la puntuación promedio y cantidad de valoraciones de un usuario.    | `create()`, `addRating()`                                  |
+| Incident Reporting         | `Incident`                         | Gestionar el registro, revisión y resolución de incidentes.                   | `create()`, `startReview()`, `resolve()`                   |
+| Emergency Alerts           | `EmergencyAlert`                   | Gestionar el registro y resolución de alertas de emergencia.                  | `create()`, `resolve()`                                    |
+
+La clase `OwnerPayout` constituye un modelo de dominio con identidad y comportamientos propios, aunque no hereda directamente de `AbstractDomainAggregateRoot`.
+
+La implementación de estos modelos permite concentrar operaciones del negocio en las clases de dominio, evitando que los controladores REST sean responsables directos de todos los cambios de estado y cálculos de la solución.
+
+Como evidencia representativa, el agregado `Reservation` contiene los comportamientos asociados a la confirmación, rechazo, inicio y finalización de una reserva, mientras que `UserReputation` encapsula el cálculo de la puntuación promedio a partir de las valoraciones recibidas.
+
+Evidencias de código fuente:
+
+- [AbstractDomainAggregateRoot](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/shared/domain/aggregates/AbstractDomainAggregateRoot.java).
+- [Reservation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/domain/model/aggregates/Reservation.java).
+- [ParkingSpace](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/aggregates/ParkingSpace.java).
+- [UserReputation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/UserReputation.java).
+
 ### 4.6.2. Software Architecture Context Diagram.
 
 ![ParkShare Context Diagram](../assets/chapter-04/SystemContext-dark.png)
@@ -727,18 +769,27 @@ Link landing page: https://1asi0729-7793-parkshare.github.io/landing-page-ParkSh
 ![ParkShare Container Diagram](../assets/chapter-04/Containers-dark.png)
 
 ### 4.6.4. Software Architecture Components Diagrams.
+
 #### Identity & Access
+
 ![Identity Component Diagram](../assets/chapter-04/IdentityComponents-dark.png)
-#### Parking Management 
+
+#### Parking Management
+
 ![Parking Component Diagram](../assets/chapter-04/ParkingComponents-dark.png)
+
 #### Payment & Billing
+
 ![Payment Component Diagram](../assets/chapter-04/PaymentComponents-dark.png)
+
 #### Reservation & Parking Session
+
 ![Reservation Component Diagram](../assets/chapter-04/ReservationComponents-dark.png)
 
 ### 4.7. Software Object-Oriented Design.
 
 ### 4.7.1. Class Diagrams.
+
 En esta sección se presenta el diseño orientado a la solución, desarrollado a partir de los requerimientos funcionales, User Stories, User Task Matrix, eventos identificados durante el proceso de análisis del dominio. El objetivo de este diseño es representar la estructura lógica del sistema mediante diagramas que describen las principales entidades, relaciones y comportamientos involucrados en ParkShare, la plataforma de búsqueda, reserva y gestión de espacios de estacionamiento.
 
 La solución fue modelada considerando un enfoque basado en bounded contexts, permitiendo organizar las responsabilidades del sistema en módulos funcionales relacionados con la gestión de usuarios, la administración de espacios de estacionamiento, la búsqueda y visualización en mapa interactivo, las reservas y disponibilidad, los pagos y facturación, y las notificaciones. Cada diagrama incluye clases, atributos, métodos, relaciones, multiplicidades y niveles de acceso. Para la elaboración de los diagramas se utilizará PlantUML.
@@ -748,6 +799,7 @@ La solución fue modelada considerando un enfoque basado en bounded contexts, pe
 ### 4.8. Database Design.
 
 ### 4.8.1. Database Diagrams.
+
 En esta sección se presenta el diseño de base de datos, desarrollado a partir de los requerimientos funcionales, entidades identificadas y funcionalidades relacionadas con la búsqueda, reserva y administración de espacios de estacionamiento.
 
 El objetivo es garantizar la integridad y organización de la información utilizada por la plataforma, permitiendo almacenar datos relacionados con usuarios, vehículos, espacios de estacionamiento, disponibilidad, reservas, pagos y notificaciones. Se contemplan relaciones entre entidades, restricciones y mecanismos que soporten operaciones de búsqueda en tiempo real y gestión confiable de reservas.
@@ -755,5 +807,3 @@ El objetivo es garantizar la integridad y organización de la información utili
 Para la elaboración de los diagramas de base de datos se utilizará PlantUML, empleando diagramas entidad-relación para representar tablas, columnas, claves primarias, claves foráneas y relaciones entre entidades.
 
 <div style="text-align:center;"><img src="../assets/parkShare-database-diagram.png" alt="texto"></div>
-
-
