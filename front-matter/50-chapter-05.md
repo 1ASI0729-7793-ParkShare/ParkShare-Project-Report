@@ -1734,48 +1734,353 @@ Backend:
 
 ![Evidencia de participacion Sprint 3](../assets/chapter-05/Backend-Sprint3.png)
 
-## 5.2.4. Sprint 4
+### 5.2.4. Sprint 4
 
-### 5.2.4.1. Sprint Planning 4.
+Durante el Sprint 4, el equipo orientó sus esfuerzos hacia la consolidación de la versión final de ParkShare, fortaleciendo la integración entre los Web Services y la Web Application, completando funcionalidades relacionadas con la autenticación y gestión de usuarios y preparando las evidencias correspondientes al cierre del proyecto.
 
+Uno de los principales avances de este incremento corresponde a la implementación del flujo de registro e inicio de sesión en la Web Application, la vinculación de cuentas con perfiles de usuario, la gestión de sesiones mediante tokens JWT y la protección de rutas según los roles asignados.
 
-#### 5.2.4.1. Sprint Planning 4.
+Asimismo, se incorporaron mejoras destinadas a reemplazar los identificadores de demostración utilizados en incrementos anteriores por información asociada a la cuenta autenticada, permitiendo avanzar hacia una experiencia personalizada para conductores y propietarios.
 
-#### 5.2.4.1. Sprint Planning 4.
+Como parte de la preparación de la entrega final, también se contempla la revisión de los artefactos previamente presentados, la incorporación de mejoras derivadas de la retroalimentación recibida y la documentación de los resultados del ciclo de vida del proyecto.
 
-#### 5.2.4.1. Sprint Planning 4.
+#### 5.2.4.1. Sprint Planning 4
 
-En esta sección se describen los principales acuerdos y definiciones realizados durante el Sprint Planning del Sprint 4, donde el equipo se enfocó en la consolidación del producto mínimo viable (MVP), la actualización integral del *Bounded Context* de **IAM (Identity and Access Management)** para los flujos de registro e inicio de sesión, el refinamiento de la transición desde la Landing Page y la búsqueda georreferenciada con filtrado de cocheras, así como en la reestructuración y depuración del informe técnico final.
+El Sprint 4 se orienta hacia la consolidación funcional de ParkShare y la preparación de la versión final del producto. Su alcance considera el fortalecimiento de las funcionalidades relacionadas con Identity & Access, la integración de perfiles de usuario y la validación de los principales procesos de negocio implementados durante los incrementos anteriores.
 
-| Campo | Detalle |
-| :--- | :--- |
-| **Sprint #** | Sprint 4 |
-| **Sprint Planning Background** | |
-| Date | 2026-11-28 |
-| Time | 17:00 |
-| Location | Reunión virtual (Discord) |
-| Prepared By | Palomino Vilcañaupa, Daril Johan |
-| Attendees (to planning meeting) | Palomino Vilcañaupa, Daril Johan - Tello Palacios, Fabrizio Rafael - Checa Burga, Oscar Diego - Yanac Flores, Gabriel Stefano - Urviola Condori, Mateo Sebastian |
-| **Sprint 4 – Review Summary** | En esta entrega se tomó como base el incremento funcional del Sprint 3 (integración completa entre Angular y Spring Boot, despliegue en Render y GitHub Pages) junto con las observaciones recogidas en las entrevistas de validación (sección 5.3) y las evaluaciones heurísticas. |
-| **Sprint 4 – Retrospective Summary** | Se consolidó la comunicación entre el frontend en Angular y los servicios RESTful en Spring Boot, logrando estabilidad en la persistencia de datos. Como oportunidad de mejora tras las pruebas con usuarios reales, se identificó la necesidad de actualizar el *Bounded Context* de IAM (Identity and Access Management) para optimizar el registro con selección de rol y el inicio de sesión, mejorar la visualización de resultados de búsqueda y filtros en el mapa interactivo, y estandarizar la estructura y trazabilidad de todos los capítulos del informe técnico. |
-| **Sprint Goal & User Stories** | |
-| **Sprint 4 Goal** | Nuestro objetivo es actualizar el *Bounded Context* de IAM (Identity and Access Management) y refinar la experiencia visual y funcional de los flujos clave de ParkShare —creación de cuenta con selección de rol, inicio de sesión, redirección rápida desde la Landing Page y búsqueda filtrada de cocheras en mapa interactivo— junto con la actualización integral de la documentación del proyecto. Confirmaremos el éxito de este objetivo cuando los usuarios puedan registrarse e iniciar sesión mediante el módulo IAM actualizado, explorar cocheras filtradas en mapa con disponibilidad y tarifas claras, y toda la evidencia esté reflejada de forma coherente en el informe final. |
-| **User Stories incluidas en el Sprint** | **US01**: Registro de usuario; **US02**: Inicio de sesión; **US05**: Servicio API de usuarios e identidad (IAM); **US11**: Búsqueda de estacionamientos por ubicación; **US12**: Filtrado de estacionamientos; **US30**: Redirección desde el Landing Page a la Web Application. |
-| **Sprint 4 Velocity** | 28 Story Points |
-| **Sum of Story Points** | 28 Story Points (US01: 5, US02: 3, US05: 8, US11: 5, US12: 5, US30: 2) |
+| Campo                                                       | Detalle                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sprint #**                                                | Sprint 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| **Sprint Planning Background**                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Date                                                        | Pendiente de confirmar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Time                                                        | Pendiente de confirmar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Location                                                    | Pendiente de confirmar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Prepared By                                                 | Pendiente de confirmar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Attendees (to planning meeting)                             | Pendiente de confirmar.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Sprint 3 – Review Summary**                               | Durante el Sprint 3 se implementó la primera versión de los Web Services de ParkShare utilizando Spring Boot y se realizó su integración con la Web Application desarrollada en Angular. Se incorporaron funcionalidades relacionadas con la gestión de espacios de estacionamiento, reservas, ingresos, indicadores del propietario, incidentes y alertas de emergencia. Asimismo, se documentaron los servicios REST mediante Swagger/OpenAPI y se establecieron los mecanismos de despliegue del producto.                                                                                                                                                                                                         |
+| **Sprint 3 – Retrospective Summary**                        | A partir de los resultados del Sprint anterior y de las observaciones recibidas durante la evaluación AV2, se identificaron oportunidades de mejora relacionadas con la trazabilidad entre requerimientos y evidencias, la validación de los criterios de aceptación, la documentación de DDD táctico y el fortalecimiento de la integración entre los componentes del producto.                                                                                                                                                                                                                                                                                                                                      |
+| **Sprint Goal & User Stories**                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Sprint 4 Goal**                                           | Nuestro objetivo es consolidar la versión final de ParkShare mediante el fortalecimiento del sistema de autenticación y gestión de usuarios, la vinculación de cuentas con sus respectivos perfiles y la integración de las funcionalidades del producto con la información del usuario autenticado. Consideramos que estas mejoras permitirán proporcionar una experiencia diferenciada para conductores y propietarios, manteniendo una comunicación consistente entre la Web Application y los Web Services. Confirmaremos el cumplimiento del objetivo mediante pruebas de registro, inicio y cierre de sesión, protección de rutas, recuperación de perfiles y ejecución de los principales flujos del producto. |
+| **User Stories incluidas en el Sprint (alcance propuesto)** | **US01:** Registro de usuario (5 pts); **US02:** Inicio de sesión (3 pts); **US03:** Verificación de identidad (8 pts); **US05:** Servicio API de usuarios e identidad (8 pts).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| **Sprint 4 Velocity**                                       | Pendiente de determinar según las historias aceptadas al cierre del Sprint.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Sum of Story Points**                                     | 24 Story Points (alcance propuesto).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
+Como parte del alcance transversal del Sprint 4, se considera la validación de los principales flujos de negocio, la revisión de las evidencias de implementación, la actualización de la documentación técnica y la preparación de los entregables correspondientes a la Release Review.
 
+#### 5.2.4.2. Aspect Leaders and Collaborators
 
-### 5.2.4.2. Aspect Leaders and Collaborators.
-### 5.2.4.3. Sprint Backlog 4.
-### 5.2.4.4. Development Evidence for Sprint Review.
-### 5.2.4.5. Execution Evidence for Sprint Review.
-### 5.2.4.6. Services Documentation Evidence for Sprint Review.
-### 5.2.4.7. Software Deployment Evidence for Sprint Review.
-### 5.2.4.8. Team Collaboration Insights during Sprint.
+Durante el Sprint 4, los frentes de trabajo se orientaron hacia la consolidación de la versión final de ParkShare, considerando el fortalecimiento de las funcionalidades de autenticación y gestión de perfiles, la integración de los componentes de software, la validación del producto y la actualización de los artefactos del informe.
 
+La distribución de responsabilidades considera tanto las actividades de implementación como las actividades de documentación, revisión y preparación de los entregables correspondientes a la Release Review.
 
+A continuación, se presenta la distribución propuesta de roles para los diferentes frentes de trabajo del Sprint 4.
 
+- **L:** Líder.
+- **C:** Colaborador.
+- **A:** Apoyo.
+- **X:** Sin participación directa.
+- **P:** Participación pendiente de confirmar.
+
+| Team Member (Last Name, First Name)  | GitHub Username | IAM & Profile | Frontend Integration | Requirements & Architecture | Validation & Deployment | Final Documentation |
+| ------------------------------------ | --------------- | :-----------: | :------------------: | :-------------------------: | :---------------------: | :-----------------: |
+| **Palomino Vilcañaupa, Daril Johan** | `Daroh19`       |      [P]      |         [P]          |             [C]             |           [P]           |         [L]         |
+| **Urviola Condori, Mateo Sebastian** | `BeyaminUv`     |      [P]      |         [P]          |             [P]             |           [P]           |         [P]         |
+| **Checa Burga, Oscar Diego**         | `OscarCheca`    |      [P]      |         [P]          |             [P]             |           [P]           |         [P]         |
+| **Tello Palacios, Fabrizio Rafael**  | `F4bris`        |      [L]      |         [L]          |             [P]             |           [P]           |         [P]         |
+| **Yanac Flores, Gabriel Stefano**    | `u20241d945`    |      [P]      |         [P]          |             [L]             |           [P]           |         [C]         |
+
+La distribución presentada toma como referencia las contribuciones identificadas en los repositorios oficiales del proyecto y deberá consolidarse considerando las responsabilidades acordadas por el equipo y las actividades realizadas durante el cierre del Sprint.
+
+Los frentes de trabajo comprenden las siguientes responsabilidades:
+
+- **IAM & Profile:** implementación y fortalecimiento del registro de usuarios, autenticación, gestión de roles, vinculación de cuentas con perfiles y documentos de identidad.
+
+- **Frontend Integration:** integración de los servicios de autenticación con la Web Application, gestión de sesiones, protección de rutas y utilización de información asociada al usuario autenticado.
+
+- **Requirements & Architecture:** actualización de las historias de usuario, matrices de trazabilidad, criterios de aceptación, documentación de DDD táctico y descripción de los Bounded Contexts.
+
+- **Validation & Deployment:** comprobación de los principales flujos funcionales, pruebas de integración entre frontend y backend, validación de servicios REST y revisión de los entornos de despliegue.
+
+- **Final Documentation:** consolidación de los capítulos del informe, actualización del registro de versiones, Student Outcome, evidencias de colaboración, conclusiones y demás artefactos correspondientes a la entrega final.
+
+#### 5.2.4.3. Sprint Backlog 4
+
+Durante el Sprint 4, el equipo orientó sus actividades hacia la consolidación de la versión final de ParkShare, priorizando el fortalecimiento del sistema de autenticación, la vinculación de cuentas con perfiles de usuario, la integración de los servicios REST con la Web Application y la preparación de las evidencias correspondientes al cierre del proyecto.
+
+El Sprint Backlog comprende tareas de implementación, integración, validación, documentación y preparación de los entregables finales. Las tareas técnicas se relacionan con las User Stories definidas en el Product Backlog y con las actividades transversales necesarias para la Release Review.
+
+El seguimiento de las actividades del Sprint 4 se realiza mediante Trello, utilizando un tablero organizado en las columnas To-Do, In Progress, To Review y Done. Esta organización permite visualizar el estado de las tareas, facilitar la coordinación entre los integrantes del equipo y realizar el seguimiento de los avances correspondientes a la entrega final.
+
+<div align="center">
+
+![Sprint Backlog 4 - Trello](../assets/chapter-05/sprint-4-backlog.png)
+
+_Tablero de seguimiento de las actividades correspondientes al Sprint 4. Fuente: elaboración propia._
+
+</div>
+
+**URL del tablero:** [ParkShare – Sprint Backlog 4](https://trello.com/b/bySQh4bX/parkshare-sprint-backlog-4)
+
+A continuación, se presentan las tareas técnicas y transversales correspondientes al Sprint 4, considerando los avances registrados en los repositorios del proyecto y las actividades necesarias para la entrega final.
+
+**Sprint #: Sprint 4**
+
+| Story ID    | Story Title                                                      | Task ID | Task Title                     | Task Description                                                                                                                                         | Estimation (Hours) | Assigned To            | Status      |
+| ----------- | ---------------------------------------------------------------- | ------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ | ---------------------- | ----------- |
+| US02, US05  | Inicio de sesión / Servicio API de usuarios e identidad          | TSK401  | Vinculación de cuentas         | Vincular las cuentas de usuario con sus respectivos perfiles e incluir los roles y el identificador del perfil en la respuesta de autenticación.         | Pendiente          | F4bris                 | To Review   |
+| US01, US05  | Registro de usuario / Servicio API de usuarios e identidad       | TSK402  | Creación de perfiles           | Implementar la creación automática de perfiles durante el registro y configurar cuentas administrativas y de demostración.                               | Pendiente          | F4bris                 | To Review   |
+| US03, US05  | Verificación de identidad / Servicio API de usuarios e identidad | TSK403  | Documentos de identidad        | Incorporar la creación de documentos de identidad asociados a cuentas nuevas y existentes.                                                               | Pendiente          | F4bris                 | To Review   |
+| US01, US02  | Registro de usuario / Inicio de sesión                           | TSK404  | Interfaces de autenticación    | Implementar las interfaces de registro e inicio de sesión en la Web Application.                                                                         | Pendiente          | F4bris                 | To Review   |
+| US02, US05  | Inicio de sesión / Servicio API de usuarios e identidad          | TSK405  | Sesiones y protección de rutas | Implementar la gestión de sesiones, interceptor HTTP y mecanismos de protección de rutas según los roles del usuario.                                    | Pendiente          | F4bris                 | To Review   |
+| US02, US05  | Inicio de sesión / Servicio API de usuarios e identidad          | TSK406  | Cuenta y cierre de sesión      | Integrar la visualización de la cuenta autenticada, el cierre de sesión y la restricción del selector de roles.                                          | Pendiente          | F4bris                 | To Review   |
+| US05        | Servicio API de usuarios e identidad                             | TSK407  | Identificadores de usuario     | Sustituir los identificadores fijos de demostración por los identificadores correspondientes al perfil autenticado en los módulos de la Web Application. | Pendiente          | F4bris                 | To Review   |
+| Transversal | Requirements & Architecture                                      | TSK408  | Corrección de artefactos       | Actualizar los artefactos de requerimientos, matrices de trazabilidad, documentación de DDD táctico y Bounded Contexts.                                  | Pendiente          | u20241d945             | In Progress |
+| Transversal | Final Documentation                                              | TSK409  | Documentación final            | Actualizar el Registro de Versiones, Project Report Collaboration Insights, Student Outcome y documentación del Sprint 4.                                | Pendiente          | Daroh19, u20241d945    | In Progress |
+| Transversal | Product Validation                                               | TSK410  | Pruebas funcionales            | Ejecutar pruebas funcionales, pruebas de servicios REST y pruebas de integración de los principales flujos de ParkShare.                                 | Pendiente          | Pendiente de confirmar | To-Do       |
+| Transversal | Software Deployment                                              | TSK411  | Verificación del despliegue    | Verificar el funcionamiento de la Landing Page, Web Application y Web Services correspondientes a la versión final desplegada.                           | Pendiente          | Pendiente de confirmar | To-Do       |
+| Transversal | Release Review                                                   | TSK412  | Entregables TB2                | Consolidar el informe final, conclusiones, bibliografía, anexos, presentación y materiales audiovisuales de la Release Review.                           | Pendiente          | Equipo                 | In Progress |
+
+Los identificadores y estados de las tareas corresponden a los registrados en el tablero de seguimiento del Sprint 4. Las estimaciones en horas y las asignaciones pendientes deberán consolidarse con los integrantes responsables.
+
+##### Sprint 4 Traceability Matrix
+
+Con la finalidad de fortalecer la trazabilidad entre los requerimientos funcionales, las tareas de desarrollo y las evidencias de aceptación, se presenta una matriz que relaciona las User Stories del Product Backlog con las actividades del Sprint 4 y los commits representativos de su implementación.
+
+Esta matriz complementa el seguimiento de las tareas realizado mediante Trello y facilita la identificación de las evidencias necesarias para verificar el cumplimiento de los criterios de aceptación.
+
+Se utilizan las siguientes abreviaturas para identificar los repositorios:
+
+- **BE:** ParkShare-Platform.
+- **FE:** ParkShare-frontend.
+- **DOC:** ParkShare-Project-Report.
+
+| Task ID | User Stories | Story Points por US | Commit de referencia                                                                                                                                                                                                                                                                                                                                                                                           | Criterio de aceptación o verificación                                                                           | Estado de aceptación         |
+| ------- | ------------ | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| TSK401  | US02, US05   | 3, 8                | [BE: 93f538a](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a)                                                                                                                                                                                                                                                                                                                    | La respuesta de autenticación proporciona los roles y el identificador del perfil asociado a la cuenta.         | Pendiente de acreditar       |
+| TSK402  | US01, US05   | 5, 8                | [BE: 99dcdfd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd)                                                                                                                                                                                                                                                                                                                    | El registro de una cuenta válida permite crear y vincular su perfil correspondiente.                            | Pendiente de acreditar       |
+| TSK403  | US03, US05   | 8, 8                | [BE: 089bb71](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71)                                                                                                                                                                                                                                                                                                                    | Los documentos de identidad requeridos se encuentran asociados al perfil del usuario.                           | Pendiente de acreditar       |
+| TSK404  | US01, US02   | 5, 3                | [FE: 9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e)                                                                                                                                                                                                                                                                                                                    | El usuario puede registrarse e iniciar sesión mediante las interfaces de autenticación.                         | Pendiente de acreditar       |
+| TSK405  | US02, US05   | 3, 8                | [FE: 9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e)                                                                                                                                                                                                                                                                                                                    | La aplicación restringe la navegación hacia rutas protegidas según la sesión y los roles del usuario.           | Pendiente de acreditar       |
+| TSK406  | US02, US05   | 3, 8                | [FE: 71d72da](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/71d72da)                                                                                                                                                                                                                                                                                                                    | La aplicación muestra la cuenta autenticada y permite finalizar la sesión correctamente.                        | Pendiente de acreditar       |
+| TSK407  | US05         | 8                   | [FE: 86ca805](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805)                                                                                                                                                                                                                                                                                                                    | Los módulos utilizan el identificador del perfil autenticado en lugar de identificadores fijos de demostración. | Pendiente de acreditar       |
+| TSK408  | Transversal  | No aplica           | [DOC: e5cfa77](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/e5cfa77), [DOC: da58156](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/da58156)                                                                                                                                                                                                         | Los artefactos presentan una mayor trazabilidad entre requerimientos, arquitectura e implementación.            | Evidencia documental parcial |
+| TSK409  | Transversal  | No aplica           | [DOC: 0098aa9](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/0098aa9), [DOC: f5d2304](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/f5d2304), [DOC: c60a96e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/c60a96e), [DOC: 49a78ff](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/49a78ff) | Las secciones correspondientes a la TB2 se encuentran actualizadas.                                             | Evidencia documental parcial |
+| TSK410  | Transversal  | No aplica           | Pendiente de incorporar                                                                                                                                                                                                                                                                                                                                                                                        | Los principales flujos de negocio cuentan con evidencias de ejecución y resultados verificables.                | Pendiente de acreditar       |
+| TSK411  | Transversal  | No aplica           | Pendiente de incorporar                                                                                                                                                                                                                                                                                                                                                                                        | Los productos desplegados se encuentran accesibles y permiten ejecutar los flujos funcionales correspondientes. | Pendiente de acreditar       |
+| TSK412  | Transversal  | No aplica           | Pendiente de incorporar                                                                                                                                                                                                                                                                                                                                                                                        | Los entregables finales cumplen las instrucciones y convenciones establecidas en el Final Project Statement.    | Pendiente de acreditar       |
+
+La existencia de commits asociados a una tarea permite identificar evidencias de su implementación, pero no implica necesariamente el cumplimiento de todos los criterios de aceptación de las historias relacionadas. Los resultados de las pruebas se documentarán en las secciones de Execution Evidence for Sprint Review y Services Documentation Evidence for Sprint Review.
+
+Asimismo, la creación de documentos de identidad constituye una contribución a la US03, sin representar por sí sola la finalización del proceso completo de verificación de identidad.
+
+##### Task Status Distribution
+
+Para el seguimiento de las actividades del Sprint 4 se utilizan los siguientes estados:
+
+- **To-Do:** tareas pendientes de iniciar.
+- **In Progress:** tareas que se encuentran en desarrollo o actualización.
+- **To Review:** tareas cuya implementación requiere revisión y validación.
+- **Done:** tareas que han completado las actividades y verificaciones correspondientes a su alcance.
+
+La distribución de tareas registrada en el tablero de Trello al momento de elaborar esta sección es la siguiente:
+
+| Estado      | Cantidad de tareas |  Porcentaje |
+| ----------- | -----------------: | ----------: |
+| To-Do       |                  2 |      16.67% |
+| In Progress |                  3 |      25.00% |
+| To Review   |                  7 |      58.33% |
+| Done        |                  0 |       0.00% |
+| **Total**   |             **12** | **100.00%** |
+
+Las tareas correspondientes a las funcionalidades de autenticación, vinculación de perfiles y gestión de sesiones se encuentran en estado To Review, debido a que cuentan con evidencias de implementación en los repositorios, pero requieren completar la verificación de sus resultados.
+
+##### Sprint Backlog Summary
+
+| Indicador                                          | Cantidad |
+| -------------------------------------------------- | -------: |
+| User Stories relacionadas con el alcance propuesto |        4 |
+| Story Points asociados a historias únicas          |       24 |
+| Tareas técnicas y transversales identificadas      |       12 |
+| Tareas con implementación de software identificada |        7 |
+| Tareas de documentación, validación y cierre       |        5 |
+
+Las estimaciones en Story Points corresponden a los valores establecidos en el Product Backlog del Capítulo III. Estos valores se contabilizan por historia de usuario única, evitando duplicar las estimaciones cuando una misma historia se encuentra relacionada con diferentes tareas técnicas.
+
+Las historias retomadas de incrementos anteriores no deben contabilizarse como nuevas historias completadas sin verificar sus respectivos criterios de aceptación.
+
+La velocidad final del Sprint se determinará considerando las historias efectivamente aceptadas durante el cierre del proyecto.
+
+##### Reference Repositories
+
+- [ParkShare-Platform – Web Services](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+- [ParkShare-frontend – Web Application](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend).
+- [ParkShare-Project-Report – Project Documentation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report).
+- [ParkShare – Sprint Backlog 4](https://trello.com/b/bySQh4bX/parkshare-sprint-backlog-4).
+
+#### 5.2.4.4. Development Evidence for Sprint Review
+
+Durante el Sprint 4, el equipo concentró sus esfuerzos de desarrollo en la consolidación de la versión final de ParkShare, priorizando la implementación e integración de las funcionalidades de autenticación, gestión de usuarios, vinculación de cuentas con perfiles y personalización de la experiencia de conductores y propietarios.
+
+A diferencia del Sprint 3, cuyo objetivo principal fue implementar los Web Services y establecer la comunicación con la Web Application, este último incremento se orientó hacia el fortalecimiento del sistema de Identity & Access Management y la utilización de información asociada a las cuentas autenticadas.
+
+Los principales repositorios involucrados durante este Sprint fueron:
+
+- **Web Services:** [ParkShare-Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+- **Web Application:** [ParkShare-frontend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend).
+
+A continuación, se presentan los commits correspondientes a los avances de implementación identificados durante el Sprint 4.
+
+| Repository           | Branch | Commit Id                                                                               | Commit Message                                                                                                   | Commit Message Body | Committed on |
+| -------------------- | ------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------- | ------------ |
+| `ParkShare-Platform` | `main` | [93f538a](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a) | `feat(iam): link accounts to profiles and return roles and profileId on sign-in`                                 | —                   | 2026-12-01   |
+| `ParkShare-Platform` | `main` | [99dcdfd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd) | `feat(iam): create a profile on sign-up and seed admin and demo accounts`                                        | —                   | 2026-12-01   |
+| `ParkShare-Platform` | `main` | [089bb71](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71) | `feat(iam): create identity documents for new and existing accounts`                                             | —                   | 2026-12-01   |
+| `ParkShare-frontend` | `main` | [9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e) | `feat(iam): add sign-in and sign-up with session store, interceptor and route guards`                            | —                   | 2026-12-01   |
+| `ParkShare-frontend` | `main` | [71d72da](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/71d72da) | `feat(layout): show signed-in account and sign-out in the sidebar and hide role switch for single-role accounts` | —                   | 2026-12-01   |
+| `ParkShare-frontend` | `main` | [86ca805](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805) | `refactor(iam): use the signed-in account profile instead of fixed demo ids`                                     | —                   | 2026-12-01   |
+
+##### Web Services Development
+
+Durante el Sprint 4 se incorporaron mejoras en el bounded context Identity & Access Management del backend de ParkShare, desarrollado mediante Spring Boot, con la finalidad de fortalecer la relación entre las cuentas de usuario, los roles y los perfiles utilizados por los demás módulos de la plataforma.
+
+###### Account and Profile Integration
+
+Se actualizó el modelo de dominio `User` para incorporar la asociación entre una cuenta de usuario y su perfil correspondiente mediante un identificador `profileId`.
+
+Asimismo, se modificaron las entidades de persistencia, los assemblers y los recursos REST relacionados con los usuarios, permitiendo que la respuesta del servicio de autenticación incluya información sobre los roles asignados y el identificador del perfil asociado a la cuenta.
+
+Entre los principales componentes modificados se encuentran:
+
+| Componente                                     | Responsabilidad                                                                  |
+| ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| `User`                                         | Representación de la cuenta de usuario y su asociación con un perfil.            |
+| `UserPersistenceEntity`                        | Persistencia de la información correspondiente a la cuenta y su perfil asociado. |
+| `UserPersistenceAssembler`                     | Transformación entre el modelo de dominio y el modelo de persistencia.           |
+| `AuthenticatedUserResource`                    | Representación de la información devuelta después de una autenticación exitosa.  |
+| `AuthenticatedUserResourceFromEntityAssembler` | Construcción del recurso REST correspondiente al usuario autenticado.            |
+
+Evidencia de implementación: [Commit 93f538a](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a).
+
+###### Automatic Profile Creation
+
+Se incorporó la creación automática de perfiles durante el proceso de registro de nuevos usuarios, permitiendo establecer una relación entre las cuentas gestionadas por IAM y los perfiles administrados por el bounded context Profile.
+
+Para ello, se actualizó el servicio de comandos `UserCommandServiceImpl` y se incorporó un servicio de comunicación mediante una Anti-Corruption Layer, representada por `ExternalProfileService` y su implementación.
+
+Esta integración permite que el bounded context IAM solicite operaciones relacionadas con perfiles sin depender directamente de los detalles internos de su implementación.
+
+También se incorporaron mecanismos para asociar perfiles a cuentas existentes que todavía no contaban con dicha vinculación y se actualizaron los componentes responsables de la inicialización de cuentas administrativas y de demostración.
+
+Evidencia de implementación: [Commit 99dcdfd](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd).
+
+###### Identity Documents
+
+Como parte del fortalecimiento de la gestión de perfiles, se incorporaron operaciones destinadas a garantizar la existencia de documentos de identidad asociados a las cuentas nuevas y existentes.
+
+Para esta funcionalidad se modificaron los siguientes componentes:
+
+- `UserCommandServiceImpl`.
+- `ExternalProfileService`.
+- `ExternalProfileServiceImpl`.
+
+Esta mejora contribuye a la integración de los procesos de identidad y gestión de perfiles de ParkShare, proporcionando una base para las funcionalidades relacionadas con la verificación de usuarios.
+
+La creación de estos registros no representa por sí sola la aprobación o verificación efectiva de los documentos de identidad.
+
+Evidencia de implementación: [Commit 089bb71](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71).
+
+##### Web Application Development
+
+En la Web Application de ParkShare, desarrollada mediante Angular, se incorporaron las interfaces y componentes necesarios para consumir los servicios de autenticación y utilizar la información correspondiente a las cuentas autenticadas.
+
+###### Authentication and Session Management
+
+Se implementaron interfaces de registro e inicio de sesión, junto con los componentes de dominio, aplicación, infraestructura y presentación necesarios para gestionar la autenticación de usuarios.
+
+Entre los principales componentes incorporados se encuentran:
+
+| Componente       | Responsabilidad                                                                            |
+| ---------------- | ------------------------------------------------------------------------------------------ |
+| `IamStore`       | Administración del estado de autenticación y de la sesión del usuario.                     |
+| `IamService`     | Comunicación con los servicios REST de autenticación.                                      |
+| `SignInCommand`  | Representación de los datos requeridos para iniciar sesión.                                |
+| `SignUpCommand`  | Representación de los datos requeridos para registrar una cuenta.                          |
+| `iamGuard`       | Control del acceso a rutas que requieren una sesión autenticada.                           |
+| `roleGuard`      | Restricción de navegación según los roles del usuario.                                     |
+| `iamInterceptor` | Incorporación de la información de autenticación en las solicitudes HTTP correspondientes. |
+| `SignInForm`     | Interfaz para el inicio de sesión.                                                         |
+| `SignUpForm`     | Interfaz para el registro de nuevos usuarios.                                              |
+
+También se actualizaron los archivos de configuración de rutas, los environments y los recursos de internacionalización en español e inglés.
+
+Los servicios REST utilizados para la autenticación corresponden a:
+
+- `POST /api/v1/users`: registro de usuarios.
+- `POST /api/v1/tokens`: autenticación y obtención del token correspondiente.
+
+Evidencia de implementación: [Commit 9d6694e](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/9d6694e).
+
+###### Account Information and Role Management
+
+Se actualizó el layout principal de la Web Application para incorporar la información correspondiente a la cuenta autenticada, incluyendo la visualización de sus datos y la posibilidad de cerrar sesión.
+
+Asimismo, se modificó el comportamiento del selector de roles, restringiendo su visualización cuando la cuenta dispone de un único rol.
+
+Estas modificaciones contribuyen a diferenciar la experiencia de navegación entre conductores y propietarios, según los roles asociados a cada cuenta.
+
+Los principales componentes modificados corresponden al layout de la aplicación, el componente de visualización del usuario y la estructura principal de Angular.
+
+Evidencia de implementación: [Commit 71d72da](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/71d72da).
+
+###### Authenticated Profile Integration
+
+Uno de los principales avances del Sprint 4 corresponde a la sustitución de los identificadores fijos de demostración utilizados en incrementos anteriores por el identificador del perfil asociado a la cuenta autenticada.
+
+Para ello, se actualizaron componentes correspondientes a diferentes módulos de la Web Application.
+
+| Módulo                   | Componente actualizado        | Propósito de la integración                                                                            |
+| ------------------------ | ----------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Booking                  | `booking.store.ts`            | Utilizar la información del perfil autenticado en las operaciones relacionadas con reservas.           |
+| Emergency Alerts         | `emergency-alerts.store.ts`   | Asociar las operaciones de alertas de emergencia con el usuario correspondiente.                       |
+| Incident Reporting       | `incident-reporting.store.ts` | Relacionar los reportes de incidentes con el perfil correspondiente.                                   |
+| Parking Space Management | `parking-space.repository.ts` | Utilizar la información del propietario autenticado en las operaciones de espacios de estacionamiento. |
+| Payments                 | `owner-payouts.ts`            | Consultar información de ingresos y transferencias utilizando el perfil correspondiente.               |
+| Profile                  | `profile.store.ts`            | Recuperar la información del perfil asociado a la cuenta autenticada.                                  |
+| Report Analytics         | `report-analytics.store.ts`   | Consultar los indicadores correspondientes al propietario autenticado.                                 |
+
+Esta actualización permite avanzar desde una experiencia basada en perfiles de demostración predefinidos hacia una aplicación que utiliza información asociada a la cuenta que ha iniciado sesión.
+
+Evidencia de implementación: [Commit 86ca805](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805).
+
+##### Development Traceability Summary
+
+La siguiente tabla resume la relación entre los avances de implementación del Sprint 4 y las tareas establecidas en el Sprint Backlog.
+
+| Task ID | User Stories | Producto        | Implementación                                                            | Commit    |
+| ------- | ------------ | --------------- | ------------------------------------------------------------------------- | --------- |
+| TSK401  | US02, US05   | Web Services    | Vinculación de cuentas con perfiles y roles.                              | `93f538a` |
+| TSK402  | US01, US05   | Web Services    | Creación automática de perfiles.                                          | `99dcdfd` |
+| TSK403  | US03, US05   | Web Services    | Creación de documentos de identidad.                                      | `089bb71` |
+| TSK404  | US01, US02   | Web Application | Interfaces de registro e inicio de sesión.                                | `9d6694e` |
+| TSK405  | US02, US05   | Web Application | Gestión de sesiones, interceptor HTTP y protección de rutas.              | `9d6694e` |
+| TSK406  | US02, US05   | Web Application | Visualización de cuenta, cierre de sesión y selector de roles.            | `71d72da` |
+| TSK407  | US05         | Web Application | Sustitución de identificadores de demostración por perfiles autenticados. | `86ca805` |
+
+##### Landing Page Development
+
+Durante el periodo correspondiente al Sprint 4, no se identificaron nuevos commits en el repositorio de la Landing Page.
+
+Por ello, se mantiene la versión desarrollada durante los incrementos anteriores, quedando su funcionamiento y navegación hacia la Web Application como parte de las actividades de validación final del producto.
+
+Repositorio: [landing-page-ParkShare](https://github.com/1ASI0729-7793-ParkShare/landing-page-ParkShare).
+
+##### Development Summary
+
+Como resultado del desarrollo correspondiente al Sprint 4, se incorporaron mejoras en los componentes de autenticación y gestión de usuarios de ParkShare, incluyendo la vinculación de cuentas con perfiles, la integración de interfaces de registro e inicio de sesión y la utilización de información asociada al usuario autenticado en diferentes módulos de la Web Application.
+
+Estas mejoras contribuyen a consolidar la integración entre los Web Services y la Web Application, fortaleciendo la diferenciación funcional entre conductores y propietarios.
+
+Los commits identificados constituyen evidencias de implementación del incremento. La comprobación del comportamiento de las funcionalidades, el cumplimiento de los criterios de aceptación y la validación de los productos desplegados se desarrollarán en las siguientes secciones del Sprint 4.
 
 ## 5.3. Validation Interviews
 
