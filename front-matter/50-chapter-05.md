@@ -2901,6 +2901,231 @@ Finalmente, calificó la facilidad de administración de una cochera con 4 de 5 
 
 ---
 
+#### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+Durante el Sprint 4 se realizaron actividades orientadas a la consolidación del despliegue de los productos digitales de ParkShare, manteniendo la infraestructura establecida durante los incrementos anteriores e incorporando las nuevas funcionalidades correspondientes al sistema de autenticación, gestión de usuarios y vinculación de perfiles.
+
+La arquitectura de despliegue mantiene una separación entre el Landing Page, la Web Application y los Web Services, permitiendo que cada producto sea administrado desde su respectivo repositorio y entorno de ejecución.
+
+La configuración de despliegue correspondiente a ParkShare se presenta a continuación:
+
+| Product              | Technology             | Deployment Platform            | Status                               |
+| -------------------- | ---------------------- | ------------------------------ | ------------------------------------ |
+| Landing Page         | HTML, CSS y JavaScript | GitHub Pages                   | Desplegado en incrementos anteriores |
+| Web Application      | Angular                | GitHub Pages y GitHub Actions  | Despliegue actualizado               |
+| RESTful Web Services | Spring Boot y Java 21  | Render                         | Servicios accesibles                 |
+| Database             | PostgreSQL             | Integrada con los Web Services | Configurada                          |
+
+##### Landing Page Deployment
+
+El Landing Page de ParkShare mantiene el despliegue realizado durante los incrementos anteriores mediante GitHub Pages.
+
+Este producto constituye el punto de presentación de la propuesta de valor de ParkShare, proporcionando información relacionada con las funcionalidades disponibles para conductores y propietarios de espacios de estacionamiento.
+
+Repositorio:
+
+[landing-page-ParkShare](https://github.com/1ASI0729-7793-ParkShare/landing-page-ParkShare)
+
+Producto desplegado:
+
+[ParkShare Landing Page](https://1asi0729-7793-parkshare.github.io/landing-page-ParkShare/)
+
+<div align="center">
+
+![Landing Page Deployment](../assets/chapter-05/deployment-landing-page.png)
+
+_Evidencia del Landing Page desplegado mediante GitHub Pages, correspondiente al incremento anterior. Fuente: elaboración propia._
+
+</div>
+
+Durante el Sprint 4 no se identificaron modificaciones adicionales en el código fuente del Landing Page, por lo que se mantiene la versión publicada durante los incrementos anteriores.
+
+##### Web Application Deployment
+
+La Web Application de ParkShare se encuentra desplegada mediante GitHub Pages, utilizando un proceso automatizado de construcción y publicación mediante GitHub Actions.
+
+Repositorio:
+
+[ParkShare-frontend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend)
+
+Producto desplegado:
+
+[ParkShare Web Application](https://1asi0729-7793-parkshare.github.io/ParkShare-frontend/)
+
+Durante el Sprint 4 se incorporaron funcionalidades relacionadas con el registro de usuarios, inicio de sesión, gestión de sesiones, visualización de la cuenta autenticada y utilización de los perfiles asociados a cada usuario.
+
+Estas modificaciones fueron incorporadas en la rama main del repositorio, activando el proceso automatizado de construcción y despliegue de la aplicación.
+
+##### Continuous Integration and Deployment
+
+El proceso automatizado de despliegue se encuentra definido en el archivo `.github/workflows/deploy.yml` del repositorio ParkShare-frontend.
+
+[Deployment Workflow Configuration](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/blob/main/.github/workflows/deploy.yml)
+
+El workflow denominado Deploy to GitHub Pages se ejecuta automáticamente ante cambios en la rama main y contempla las siguientes actividades:
+
+1. Obtención del código fuente mediante actions/checkout.
+2. Configuración del entorno de Node.js 22.
+3. Instalación de las dependencias mediante npm ci.
+4. Construcción de la aplicación Angular utilizando la configuración de producción.
+5. Configuración del mecanismo de navegación SPA para GitHub Pages.
+6. Generación y publicación del artefacto de despliegue.
+7. Despliegue de la aplicación en el environment github-pages.
+
+El comando utilizado para generar la versión de producción es:
+
+```bash
+npx ng build --configuration production --base-href /ParkShare-frontend/
+```
+
+Asimismo, se utiliza un archivo 404.html generado a partir del archivo index.html para facilitar la navegación mediante las rutas definidas en Angular.
+
+```bash
+cp dist/parkshare/browser/index.html dist/parkshare/browser/404.html
+```
+
+La publicación del artefacto generado se realiza mediante actions/deploy-pages@v4.
+
+##### Sprint 4 Deployment Result
+
+Como evidencia del despliegue correspondiente al Sprint 4, se identificó una ejecución satisfactoria del workflow Deploy to GitHub Pages realizada el 1 de diciembre de 2026.
+
+| Attribute              | Value                  |
+| ---------------------- | ---------------------- |
+| Repository             | ParkShare-frontend     |
+| Workflow               | Deploy to GitHub Pages |
+| Branch                 | main                   |
+| Commit ID              | 86ca805                |
+| Workflow Run ID        | 46707002673            |
+| Execution Date         | 01/12/2026             |
+| Status                 | Completed              |
+| Conclusion             | Success                |
+| Deployment Environment | github-pages           |
+
+La ejecución corresponde al commit:
+
+[86ca805 - Use the signed-in account profile instead of fixed demo ids](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commit/86ca805)
+
+El registro del proceso automatizado se encuentra disponible en:
+
+[GitHub Actions - Sprint 4 Deployment Run](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/actions/runs/46707002673)
+
+El resultado satisfactorio del workflow constituye evidencia de la construcción y publicación del frontend correspondiente a las modificaciones de autenticación y gestión de usuarios incorporadas durante este incremento.
+
+Como evidencia complementaria de la ejecución de la Web Application, se presentan las interfaces de autenticación incorporadas durante el Sprint 4.
+
+<div align="center">
+
+![Deployed Web Application Authentication](../assets/chapter-05/sprint-4/sign-in.png)
+
+_Interfaz de autenticación correspondiente al incremento del Sprint 4. Fuente: elaboración propia._
+
+</div>
+
+<div align="center">
+
+![Deployed Driver Application](../assets/chapter-05/sprint-4/driver-home.png)
+
+_Interfaz de la Web Application correspondiente a una cuenta autenticada con rol de conductor. Fuente: elaboración propia._
+
+</div>
+
+##### RESTful Web Services Deployment
+
+Los Web Services de ParkShare mantienen la infraestructura de despliegue establecida durante el Sprint 3, utilizando Spring Boot, Java 21, Docker y Render.
+
+Repositorio:
+
+[ParkShare-Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform)
+
+URL base de los Web Services:
+
+`https://parkshare-platform.onrender.com/api/v1`
+
+Documentación de los servicios desplegados:
+
+[ParkShare Platform API - Swagger UI](https://parkshare-platform.onrender.com/swagger-ui/index.html)
+
+La configuración de construcción mediante Docker se encuentra disponible en:
+
+[ParkShare Platform - Dockerfile](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/Dockerfile)
+
+La infraestructura establecida permite construir la aplicación mediante Maven y ejecutar el archivo JAR generado utilizando un entorno Java 21.
+
+Durante el Sprint 4 se incorporaron modificaciones en el backend relacionadas con los siguientes aspectos:
+
+- Vinculación de las cuentas de usuario con sus respectivos perfiles.
+- Incorporación de roles y profileId en las respuestas de autenticación.
+- Creación automática de perfiles durante el registro de usuarios.
+- Creación de registros de documentos de identidad asociados a las cuentas.
+
+La disponibilidad de los servicios actualizados se encuentra respaldada por las pruebas realizadas mediante Swagger UI, documentadas en el apartado 5.2.4.6.
+
+En particular, las respuestas obtenidas durante las operaciones de registro y autenticación permiten identificar la disponibilidad de los servicios REST correspondientes a los avances del Sprint 4.
+
+| HTTP Method | Endpoint         | Observed HTTP Status |
+| ----------- | ---------------- | -------------------- |
+| POST        | `/api/v1/users`  | 201 Created          |
+| POST        | `/api/v1/users`  | 409 Conflict         |
+| POST        | `/api/v1/tokens` | 200 OK               |
+| POST        | `/api/v1/tokens` | 401 Unauthorized     |
+
+Estos resultados corresponden a solicitudes realizadas contra el backend desplegado mediante Render, incluyendo escenarios satisfactorios y respuestas de validación ante datos incorrectos.
+
+<div align="center">
+
+![Deployed Web Services Execution](../assets/chapter-05/sprint-4/swagger-sign-up-1.png)
+
+_Respuesta HTTP 201 obtenida mediante la ejecución del servicio de registro de usuarios desplegado en Render. Fuente: elaboración propia._
+
+</div>
+
+##### Database Configuration
+
+Los Web Services mantienen la configuración de persistencia mediante PostgreSQL establecida durante los incrementos anteriores.
+
+La configuración de conexión contempla el uso de variables de entorno para administrar los parámetros correspondientes a la base de datos y las credenciales de conexión.
+
+Esta separación permite gestionar los parámetros de infraestructura sin incorporar directamente los valores sensibles dentro del código fuente de la aplicación.
+
+La ejecución satisfactoria del registro de usuarios y su posterior autenticación proporciona evidencia funcional de la conservación de la información correspondiente a la cuenta creada.
+
+##### Deployment Architecture
+
+La arquitectura de despliegue de ParkShare mantiene los siguientes componentes:
+
+- Landing Page publicado mediante GitHub Pages.
+- Web Application Angular publicada mediante GitHub Pages.
+- GitHub Actions para la construcción y despliegue automatizado del frontend.
+- RESTful Web Services desarrollados con Spring Boot y desplegados mediante Render.
+- PostgreSQL como sistema de persistencia configurado para los Web Services.
+- Comunicación entre la Web Application y el backend mediante solicitudes HTTPS.
+
+La separación de los componentes permite mantener ciclos de desarrollo y actualización independientes, facilitando la evolución de los diferentes productos digitales de ParkShare.
+
+##### Final Deployment URLs
+
+A continuación, se presentan los enlaces correspondientes a los productos digitales y las principales evidencias de despliegue del proyecto.
+
+| Resource                     | URL                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Landing Page                 | [ParkShare Landing Page](https://1asi0729-7793-parkshare.github.io/landing-page-ParkShare/)                  |
+| Web Application              | [ParkShare Web Application](https://1asi0729-7793-parkshare.github.io/ParkShare-frontend/)                   |
+| Web Services Base URL        | [ParkShare Platform API](https://parkshare-platform.onrender.com/api/v1)                                     |
+| OpenAPI Documentation        | [Swagger UI](https://parkshare-platform.onrender.com/swagger-ui/index.html)                                  |
+| Frontend Deployment Evidence | [GitHub Actions Run](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/actions/runs/46707002673) |
+| GitHub Organization          | [ParkShare Repositories](https://github.com/orgs/1ASI0729-7793-ParkShare/repositories)                       |
+
+##### Deployment Summary
+
+Como resultado del Sprint 4, se dispone de evidencias de actualización del despliegue de la Web Application y de ejecución de los servicios REST correspondientes al registro y autenticación de usuarios.
+
+El proceso automatizado de GitHub Actions permitió construir y publicar el incremento del frontend, mientras que la ejecución de solicitudes HTTP mediante Swagger UI permitió documentar la disponibilidad de los servicios de autenticación y gestión de usuarios en el backend desplegado.
+
+La infraestructura utilizada proporciona una base para mantener la disponibilidad de los productos digitales de ParkShare y facilitar la incorporación de futuras actualizaciones.
+
+Las evidencias presentadas corresponden al alcance funcional verificado durante el Sprint 4 y complementan las actividades de desarrollo, ejecución y documentación de servicios realizadas para la Release Review.
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 **Escala utilizada (criterio de evaluación):**
