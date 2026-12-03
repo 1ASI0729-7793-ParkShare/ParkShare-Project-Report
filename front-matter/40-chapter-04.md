@@ -20,7 +20,7 @@ Se prioriza una interfaz limpia e intuitiva, fácil de usar tanto para jóvenes 
 
 La combinación de colores transmite seguridad, transparencia y dinamismo urbano:
 
-![PaletadeColores](/report/assets/paletadecolores.png)
+![PaletadeColores](../report/assets/paletadecolores.png)
 
 ### Tipografía:
 
@@ -381,7 +381,7 @@ La barra de navegación ajusta su distribución según la pantalla (desktop, tab
 
 **4.3.1 Landing Page Wireframe**
 
-La _landing page_ de Proyect-Park-Share presenta una estructura clara y orientada a la conversión, iniciando con una sección principal (_Hero Section_) que introduce la solución para la reserva de estacionamientos seguros y el alquiler de cocheras privadas en Lima, resaltando beneficios como el ahorro de tiempo, la transparencia en tarifas y la conexión con propietarios verificados[cite: 5].
+La _landing page_ de Proyect-Park-Share presenta una estructura clara y orientada a la conversión, iniciando con una sección principal (_Hero Section_) que introduce la solución para la reserva de estacionamientos seguros y el alquiler de cocheras privadas en Lima, resaltando beneficios como el ahorro de tiempo, la transparencia en tarifas y la conexión con propietarios verificados.
 
 ### Estructura y Secciones del Wireframe
 
@@ -491,9 +491,7 @@ Pantallas:
 <br>
 <br>
 
-**User Goal:** El conductor actualiza la información de su vehículo y verifica su identidad para mantener su perfil vigente en SafeStep.
-
-
+**User Goal:** El conductor actualiza la información de su vehículo y verifica su identidad para mantener su perfil vigente en ParkShare.
 
 <div align="center"><img src="../assets/app-web/perfil.png" alt="wireflow reserva">
   
@@ -522,17 +520,17 @@ Pantallas:
 
 ### 4.4.3. Web Applications User Flow Diagrams.
 
-En esta sección se presentan los User Flow Diagrams de SafeStep, elaborados a partir de los User Personas y sus objetivos principales. Cada diagrama representa el camino que sigue un usuario para completar una tarea específica dentro de la aplicación, mostrando los pasos, las decisiones y las rutas alternativas que puede tomar.
+En esta sección se presentan los User Flow Diagrams de ParkShare, elaborados a partir de los User Personas y sus objetivos principales. Cada diagrama representa el camino que sigue un usuario para completar una tarea específica dentro de la aplicación, mostrando los pasos, las decisiones y las rutas alternativas que puede tomar.
 
 <br>
 
- ### User flow 1: Conductor reserva o busca cochera 
+### User flow 1: Conductor reserva o busca cochera
 
 <div style="text-align:center;"><img src="../assets/app-web/userflow1.png" alt="wireflow reservas"></div>
 
 <br>
 
-Este flujo describe el camino que sigue el conductor desde que ingresa a SafeStep hasta que completa una reserva. Comienza con el login, continúa con la búsqueda de cocheras mediante filtros de ubicación, fecha y hora, y avanza hacia la selección de una cochera y la confirmación del pago. Incluye rutas alternativas para el caso en que no haya resultados disponibles o el pago falle, lo que permite al usuario corregir su búsqueda o reintentar la operación sin perder el contexto.
+Este flujo describe el camino que sigue el conductor desde que ingresa a ParkShare hasta que completa una reserva. Comienza con el login, continúa con la búsqueda de cocheras mediante filtros de ubicación, fecha y hora, y avanza hacia la selección de una cochera y la confirmación del pago. Incluye rutas alternativas para el caso en que no haya resultados disponibles o el pago falle, lo que permite al usuario corregir su búsqueda o reintentar la operación sin perder el contexto.
 
 <br>
 <br>
@@ -554,23 +552,23 @@ El conductor accede al historial de sus reservas anteriores. Desde el dashboard,
 
 <br>
 
- El conductor administra su información personal y los datos de su vehículo. Desde el dashboard, accede a "Mi perfil" y puede editar sus datos personales, actualizar los datos del vehículo o completar la verificación de identidad subiendo su DNI y licencia de conducir. Si los datos no son válidos, el sistema muestra un mensaje de error y permite corregirlos antes de guardar. Al final, el usuario recibe una confirmación de que los cambios se guardaron correctamente.
+El conductor administra su información personal y los datos de su vehículo. Desde el dashboard, accede a "Mi perfil" y puede editar sus datos personales, actualizar los datos del vehículo o completar la verificación de identidad subiendo su DNI y licencia de conducir. Si los datos no son válidos, el sistema muestra un mensaje de error y permite corregirlos antes de guardar. Al final, el usuario recibe una confirmación de que los cambios se guardaron correctamente.
 
  <br>
  <br>
 
- ### User flow 4: Propietario publica cochera
+### User flow 4: Propietario publica cochera
 
  <div style="text-align:center;"><img src="../assets/app-web/userflow4.png" alt="wireflow reservas"></div>
 
  <br>
 
- En este flujo se describe cómo el propietario registra una nueva cochera en la plataforma. Desde el dashboard, accede a "Mis cocheras" y selecciona la opción de publicar una nueva. Completa el formulario con la dirección, el precio, el horario y las fotos de la cochera. Si los datos están incompletos, el sistema muestra un error y solicita completar los campos faltantes. Al confirmar la publicación, la cochera aparece en el listado y queda disponible para los conductores.
+En este flujo se describe cómo el propietario registra una nueva cochera en la plataforma. Desde el dashboard, accede a "Mis cocheras" y selecciona la opción de publicar una nueva. Completa el formulario con la dirección, el precio, el horario y las fotos de la cochera. Si los datos están incompletos, el sistema muestra un error y solicita completar los campos faltantes. Al confirmar la publicación, la cochera aparece en el listado y queda disponible para los conductores.
 
  <br>
  <br>
 
- ### User flow 5: Propietario consulta ingresos
+### User flow 5: Propietario consulta ingresos
 
  <div style="text-align:center;"><img src="../assets/app-web/userflow5.png" alt="wireflow reservas"></div>
 
@@ -583,7 +581,7 @@ Este flujo describe cómo el propietario revisa los ingresos generados por sus c
 
 ### 4.5. Web Applications Prototyping.
 
-En esta sección se presentan los prototipos de UI desarrollados en Figma para la aplicación web de SafeStep, tanto en su versión Desktop como Mobile. Los prototipos incluyen simulación de interacción y navegación, alineados con los User Flow Diagrams definidos previamente. El objetivo es demostrar cómo los usuarios pueden completar sus tareas principales a través de los flujos diseñados.
+En esta sección se presentan los prototipos de UI desarrollados en Figma para la aplicación web de ParkShare, tanto en su versión Desktop como Mobile. Los prototipos incluyen simulación de interacción y navegación, alineados con los User Flow Diagrams definidos previamente. El objetivo es demostrar cómo los usuarios pueden completar sus tareas principales a través de los flujos diseñados.
 
 <div align="center"><img src="../assets/app-web/video_prototipo.png" alt="prototipo web">
   <p>
@@ -602,6 +600,7 @@ En esta sección se presentan los prototipos de UI desarrollados en Figma para l
 <div align="center"><img src="../assets/app-web/prototipo.png" alt="prototipo figma"></div>
 
 Para el usuario **Conductor**, el dashboard (pantalla inicial) se muestra luego del inicio de sesión exitoso.
+
 <div align="center"><img src="../assets/app-web/mobile_proto.png" alt="prototipo web">
   <p>
     <i><b>Fuente</b>: Elaboración propia.</i>
@@ -641,7 +640,7 @@ A continuación presentaremos los flujos de interacción cubiertos por los proto
 Este flujo corresponde al usuario que busca y reserva una cochera.
 
 1. **Login:** el conductor ingresa con sus credenciales.
-Dashboard Driver: visualiza el resumen de sus reservas y accesos rápidos.
+   Dashboard Driver: visualiza el resumen de sus reservas y accesos rápidos.
 
 2. **Búsqueda:** filtra cocheras por ubicación, fecha y hora.
 
@@ -702,22 +701,352 @@ El siguiente diagrama fue elaborado en Miro y representa el resultado del proces
 
 #### Bounded Contexts identificados
 
-Como resultado del proceso se identificaron seis Bounded Contexts. Estos fueron clasificados como **Core** o **Supporting** de acuerdo con el nivel de importancia que poseen dentro de la propuesta de valor y funcionamiento de ParkShare.
+Durante el proceso inicial de Design-Level Event Storming se identificaron seis Bounded Contexts, clasificados como Core o Supporting según su contribución a la propuesta de valor de ParkShare.
 
-| Bounded Context            | Tipo       | Responsabilidad                                                                                                                                        | User Stories     |
-| -------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| Identity & Access          | Supporting | Gestiona el registro de usuarios, selección de roles, perfiles, verificación de identidad y vehículos asociados a los conductores.                     | US01–US05        |
-| Parking Space Management   | Core       | Gestiona la creación, publicación, actualización, disponibilidad y tarifas de los espacios de estacionamiento ofrecidos por los propietarios.          | US06–US10        |
-| Booking                    | Core       | Gestiona la búsqueda de espacios, consulta de disponibilidad, solicitudes de reserva, confirmaciones, rechazos y cancelaciones.                        | US11–US18        |
-| Parking Operations         | Core       | Gestiona el pase de estacionamiento, validación de acceso e inicio y finalización de la sesión de uso del espacio reservado.                           | US19–US21        |
-| Payments & Payouts         | Supporting | Gestiona los pagos asociados a las reservas, cálculo de cargos, registro de ingresos y transferencias correspondientes a los propietarios.             | US22, US23, US26 |
-| Reputation & Notifications | Supporting | Gestiona las calificaciones, reputación de los usuarios y notificaciones relacionadas con reservas, pagos y otras operaciones relevantes del servicio. | US24–US26        |
+Como resultado de la evolución de la solución durante su implementación, algunas responsabilidades fueron reorganizadas y se incorporaron módulos funcionales adicionales relacionados con la gestión de incidentes, alertas de emergencia y análisis de información.
+
+La siguiente tabla presenta la organización funcional actual del backend y su correspondencia con los Bounded Contexts de la solución.
+
+| Bounded Context            | Tipo       | Paquete de implementación | Responsabilidad                                                                                                                                                      | User Stories relacionadas    |
+| -------------------------- | ---------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| Identity & Access          | Supporting | `iam`                     | Gestiona el registro de usuarios, autenticación y roles de acceso a la plataforma.                                                                                   | US01, US02, US05             |
+| Profile                    | Supporting | `profile`                 | Gestiona los perfiles de usuario, información de vehículos y documentos de verificación de identidad.                                                                | US03, US04, US05             |
+| Parking Space Management   | Core       | `parkingspacemanagement`  | Gestiona el registro, actualización, publicación, disponibilidad y tarifas de los espacios de estacionamiento.                                                       | US06–US10                    |
+| Booking                    | Core       | `booking`                 | Gestiona las publicaciones consultadas por los conductores, solicitudes de reserva, confirmaciones, rechazos e inicio y finalización de sesiones de estacionamiento. | US11–US21                    |
+| Payments & Payouts         | Supporting | `payments`                | Gestiona el registro de ingresos asociados a reservas completadas, cálculo de comisiones, consulta de transacciones y solicitudes de transferencia.                  | US22, US23, US26             |
+| Reputation & Notifications | Supporting | `reputationnotifications` | Gestiona las valoraciones, reputación de los usuarios y registro y consulta de notificaciones.                                                                       | US24–US26                    |
+| Incident Reporting         | Supporting | `incidentreporting`       | Gestiona el registro, revisión y resolución de incidentes relacionados con los estacionamientos.                                                                     | Funcionalidad complementaria |
+| Emergency Alerts           | Supporting | `emergencyalerts`         | Gestiona el registro, consulta y resolución de alertas de emergencia reportadas por los propietarios.                                                                | Funcionalidad complementaria |
+| Report Analytics           | Supporting | `reportanalytics`         | Proporciona información consolidada e indicadores para el panel de control de los propietarios.                                                                      | Relacionado con US23         |
+
+La relación con las User Stories representa la trazabilidad funcional de los módulos respecto al alcance del producto y no implica que todos los criterios de aceptación asociados hayan sido completados.
+
+##### Evolución del diseño de dominio
+
+Durante la implementación se realizaron los siguientes ajustes respecto al modelo inicial:
+
+- Las responsabilidades de Identity & Access se distribuyeron entre los módulos `iam` y `profile`, diferenciando la autenticación y gestión de roles de la administración de información personal.
+- Las principales operaciones relacionadas con el ciclo de vida de las sesiones de estacionamiento, inicialmente contempladas en Parking Operations, se incorporaron al módulo `booking`.
+- Se incorporó Incident Reporting para gestionar los incidentes reportados por los usuarios.
+- Se incorporó Emergency Alerts para registrar y gestionar situaciones de emergencia.
+- Se incorporó Report Analytics para proporcionar información consolidada sobre la actividad de los propietarios.
+
+Estos ajustes reflejan la evolución del diseño de dominio durante el proceso de desarrollo y permiten establecer una correspondencia entre las responsabilidades funcionales y la estructura del código fuente.
+
+##### Shared Module
+
+Adicionalmente, el backend dispone del paquete `shared`, que contiene componentes transversales reutilizados por los diferentes módulos de la plataforma.
+
+Entre estos componentes se encuentran:
+
+- `AbstractDomainAggregateRoot`: clase base para el registro y recuperación de eventos de dominio.
+- `DomainEvent`: interfaz común para representar acontecimientos del dominio.
+- `Result`: mecanismo para representar resultados exitosos y fallidos de operaciones de aplicación.
+- Componentes compartidos de infraestructura y servicios.
+
+El módulo `shared` no se considera un Bounded Context funcional independiente, debido a que proporciona soporte técnico y elementos reutilizables para los demás contextos.
+
+##### Evidencias de implementación
+
+La organización de los módulos puede verificarse en el código fuente del backend de ParkShare.
+
+- [Estructura de paquetes del backend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform).
+- [Identity & Access](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/iam).
+- [Profile](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/profile).
+- [Booking](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/booking).
+- [Incident Reporting](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/incidentreporting).
+- [Emergency Alerts](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/emergencyalerts).
+- [Report Analytics](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/tree/main/src/main/java/com/acme/parkshare/platform/reportanalytics).
+
+La documentación de los Aggregate Roots, Value Objects, Domain Events y reglas de negocio complementa esta descripción mediante evidencias específicas de la implementación de DDD táctico.
 
 #### Landing Page
 
 Las User Stories **US27–US30** corresponden al Landing Page de ParkShare y no fueron consideradas como parte de un Bounded Context.
 
 El Landing Page tiene como objetivo presentar la propuesta de valor del producto, explicar su funcionamiento para conductores y propietarios y dirigir a los visitantes hacia la Web Application. Por ello, funciona como un medio de presentación y captación de usuarios, pero no representa un área independiente del dominio de negocio.
+
+Link landing page: https://1asi0729-7793-parkshare.github.io/landing-page-ParkShare/
+
+#### Tactical Domain-Driven Design
+
+Como parte de la implementación de ParkShare, se aplicaron patrones tácticos de Domain-Driven Design para representar los conceptos principales del dominio, encapsular comportamientos del negocio y gestionar la comunicación mediante eventos.
+
+Los elementos identificados durante el Design-Level Event Storming se materializan en las clases del backend desarrollado con Java y Spring Boot, organizadas en los paquetes correspondientes a los Bounded Contexts de la solución.
+
+La siguiente sección presenta evidencias de los Aggregate Roots, Value Objects, Domain Events y reglas de negocio identificados en la implementación.
+
+Repositorio de implementación: [ParkShare Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform).
+
+##### Aggregate Roots
+
+Los Aggregate Roots representan los puntos de acceso a los agregados del dominio y encapsulan los comportamientos asociados a sus responsabilidades.
+
+ParkShare dispone de una clase abstracta denominada `AbstractDomainAggregateRoot`, ubicada en el paquete `shared.domain.aggregates`, que proporciona mecanismos reutilizables para registrar y recuperar eventos de dominio.
+
+A continuación, se presentan los principales agregados identificados en la implementación del backend.
+
+| Bounded Context            | Aggregate Root / Modelo de dominio | Responsabilidad                                                               | Comportamientos implementados                              |
+| -------------------------- | ---------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Parking Space Management   | `ParkingSpace`                     | Gestionar la información y publicación de los espacios de estacionamiento.    | `create()`, `publish()`, `pause()`, `addIncome()`          |
+| Booking                    | `ParkingListing`                   | Representar un espacio de estacionamiento disponible para consulta y reserva. | `create()`, `withNewReview()`                              |
+| Booking                    | `Reservation`                      | Gestionar el ciclo de vida de una reserva de estacionamiento.                 | `create()`, `confirm()`, `reject()`, `start()`, `finish()` |
+| Payments & Payouts         | `OwnerPayout`                      | Representar el saldo y los ingresos correspondientes a un propietario.        | `openFor()`, `netOf()`, `credit()`, `requestTransfer()`    |
+| Reputation & Notifications | `Rating`                           | Representar una valoración asociada a una reserva.                            | `create()`, `rehydrate()`                                  |
+| Reputation & Notifications | `UserReputation`                   | Gestionar la puntuación promedio y cantidad de valoraciones de un usuario.    | `create()`, `addRating()`                                  |
+| Incident Reporting         | `Incident`                         | Gestionar el registro, revisión y resolución de incidentes.                   | `create()`, `startReview()`, `resolve()`                   |
+| Emergency Alerts           | `EmergencyAlert`                   | Gestionar el registro y resolución de alertas de emergencia.                  | `create()`, `resolve()`                                    |
+
+La clase `OwnerPayout` constituye un modelo de dominio con identidad y comportamientos propios, aunque no hereda directamente de `AbstractDomainAggregateRoot`.
+
+La implementación de estos modelos permite concentrar operaciones del negocio en las clases de dominio, evitando que los controladores REST sean responsables directos de todos los cambios de estado y cálculos de la solución.
+
+Como evidencia representativa, el agregado `Reservation` contiene los comportamientos asociados a la confirmación, rechazo, inicio y finalización de una reserva, mientras que `UserReputation` encapsula el cálculo de la puntuación promedio a partir de las valoraciones recibidas.
+
+Evidencias de código fuente:
+
+- [AbstractDomainAggregateRoot](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/shared/domain/aggregates/AbstractDomainAggregateRoot.java).
+- [Reservation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/domain/model/aggregates/Reservation.java).
+- [ParkingSpace](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/aggregates/ParkingSpace.java).
+- [UserReputation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/UserReputation.java).
+
+#### Value Objects
+
+Los Value Objects representan conceptos del dominio definidos por sus valores y características, en lugar de poseer una identidad independiente. Su utilización permite encapsular información relacionada, representar restricciones del negocio y favorecer la consistencia del modelo de dominio.
+
+En ParkShare se utilizan Java Records para representar Value Objects inmutables, proporcionando igualdad basada en sus componentes y mecanismos de validación durante su construcción.
+
+| Bounded Context            | Value Object         | Atributos                           | Responsabilidad                                                 | Validaciones implementadas                                       |
+| -------------------------- | -------------------- | ----------------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Parking Space Management   | `AvailabilityPeriod` | `dayOfWeek`, `startTime`, `endTime` | Representar un periodo de disponibilidad de un estacionamiento. | Los tres atributos deben contener valores no nulos y no vacíos.  |
+| Reputation & Notifications | `RatingScore`        | `value`                             | Representar la puntuación asignada durante una valoración.      | La puntuación debe ser un número entero comprendido entre 1 y 5. |
+
+El Value Object `AvailabilityPeriod` forma parte del agregado `ParkingSpace`, permitiendo representar los periodos de disponibilidad mediante una colección de objetos de valor.
+
+Por otro lado, `RatingScore` forma parte del agregado `Rating` y encapsula la restricción correspondiente al rango permitido de las puntuaciones.
+
+###### Evidencia de implementación: RatingScore
+
+El siguiente fragmento de código representa la validación de una regla de negocio dentro de un Value Object:
+
+```java
+public record RatingScore(int value) {
+    public RatingScore {
+        if (value < 1 || value > 5) {
+            throw new IllegalArgumentException(
+                "Rating score must be an integer between 1 and 5."
+            );
+        }
+    }
+}
+```
+
+Esta implementación evita la construcción de objetos `RatingScore` con puntuaciones fuera del rango permitido, contribuyendo a preservar la consistencia del agregado `Rating`.
+
+###### Valores enumerados del dominio
+
+Adicionalmente, el Bounded Context Identity & Access dispone de la enumeración `Roles`, que representa los roles contemplados dentro de la plataforma.
+
+| Valor         | Descripción                                            |
+| ------------- | ------------------------------------------------------ |
+| `ROLE_DRIVER` | Conductor que busca y reserva estacionamientos.        |
+| `ROLE_OWNER`  | Propietario que publica y administra estacionamientos. |
+| `ROLE_ADMIN`  | Administrador de la plataforma.                        |
+
+La enumeración permite representar los roles mediante un conjunto de valores predefinidos, evitando el uso de cadenas arbitrarias para este concepto del dominio.
+
+###### Trazabilidad con los requerimientos
+
+| Elemento del dominio | User Stories relacionadas | Contribución                                                           |
+| -------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| `AvailabilityPeriod` | US08, US10, US14          | Representación estructurada de los periodos de disponibilidad.         |
+| `RatingScore`        | US24, US26                | Validación del rango permitido de las calificaciones.                  |
+| `Roles`              | US01, US02, US05          | Representación de los roles de usuario contemplados por la plataforma. |
+
+Evidencias de código fuente:
+
+- [AvailabilityPeriod](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/valueobjects/AvailabilityPeriod.java).
+- [RatingScore](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/valueobjects/RatingScore.java).
+- [Roles](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/iam/domain/model/valueobjects/Roles.java).
+- [Rating](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/Rating.java).
+
+Las validaciones descritas corresponden a las restricciones identificadas en el código fuente. Su comprobación mediante pruebas de ejecución y escenarios de aceptación se documenta en las evidencias correspondientes del Capítulo V.
+
+##### Domain Events
+
+Los Domain Events representan acontecimientos relevantes que ocurren dentro del dominio de negocio. Su utilización permite comunicar cambios de estado y facilitar la ejecución de comportamientos asociados a dichos acontecimientos.
+
+En ParkShare, los eventos de dominio implementan la interfaz `DomainEvent`, definida en el paquete `shared.domain.events`. Asimismo, la clase `AbstractDomainAggregateRoot` proporciona los métodos `registerEvent()` y `pullDomainEvents()` para gestionar los eventos registrados por los agregados.
+
+Los siguientes eventos fueron identificados en la implementación del backend.
+
+| Bounded Context            | Domain Event                       | Acontecimiento representado                     |
+| -------------------------- | ---------------------------------- | ----------------------------------------------- |
+| Booking                    | `ParkingListingCreatedEvent`       | Creación de una publicación de estacionamiento. |
+| Booking                    | `ReservationCreatedEvent`          | Registro de una nueva reserva.                  |
+| Booking                    | `ReservationCompletedEvent`        | Finalización de una reserva de estacionamiento. |
+| Parking Space Management   | `ParkingSpaceCreatedEvent`         | Registro de un espacio de estacionamiento.      |
+| Profile                    | `ProfileCreatedEvent`              | Creación de un perfil de usuario.               |
+| Profile                    | `VerificationDocumentCreatedEvent` | Registro de un documento de verificación.       |
+| Reputation & Notifications | `NotificationCreatedEvent`         | Creación de una notificación.                   |
+| Reputation & Notifications | `RatingCreatedEvent`               | Creación de una valoración.                     |
+| Reputation & Notifications | `RatingSubmittedEvent`             | Registro persistido de una valoración.          |
+| Incident Reporting         | `IncidentCreatedEvent`             | Registro de un incidente.                       |
+| Emergency Alerts           | `EmergencyAlertCreatedEvent`       | Creación de una alerta de emergencia.           |
+
+###### Publicación y procesamiento de eventos
+
+La implementación utiliza `ApplicationEventPublisher` de Spring Framework para publicar determinados eventos desde los servicios de aplicación. Los componentes interesados pueden reaccionar mediante métodos anotados con `@EventListener`.
+
+Este mecanismo permite que un Bounded Context ejecute comportamientos como consecuencia de acontecimientos producidos en otro contexto.
+
+| Domain Event                | Publicador                      | Event Handler                      | Bounded Context receptor | Resultado esperado                                                                                |
+| --------------------------- | ------------------------------- | ---------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------- |
+| `ReservationCompletedEvent` | `ReservationCommandServiceImpl` | `ReservationCompletedEventHandler` | Payments                 | Cálculo de comisión, actualización de ingresos y registro de una transacción.                     |
+| `RatingSubmittedEvent`      | `RatingCommandServiceImpl`      | `ListingRatingEventHandler`        | Booking                  | Actualización de la puntuación y cantidad de valoraciones del estacionamiento cuando corresponde. |
+
+###### Event Flow 1: Generación automática de ingresos
+
+Este flujo representa una iniciativa de automatización orientada a facilitar la gestión económica de los propietarios.
+
+Cuando una reserva cambia al estado `completed`, el servicio `ReservationCommandServiceImpl` publica un evento `ReservationCompletedEvent`.
+
+El Bounded Context Payments recibe el evento mediante `ReservationCompletedEventHandler`, que delega su procesamiento a `PaymentsCommandServiceImpl`.
+
+El servicio comprueba que exista un importe asociado y que no se haya registrado previamente una transacción para la reserva. Posteriormente, calcula el ingreso neto del propietario, actualiza su saldo y registra la transacción correspondiente.
+
+| Elemento                  | Descripción                                                                              |
+| ------------------------- | ---------------------------------------------------------------------------------------- |
+| Actor                     | Conductor.                                                                               |
+| Command                   | `UpdateReservationStatusCommand`.                                                        |
+| Aggregate                 | `Reservation`.                                                                           |
+| Domain Event              | `ReservationCompletedEvent`.                                                             |
+| Event Handler             | `ReservationCompletedEventHandler`.                                                      |
+| Regla de negocio          | Aplicar la comisión de la plataforma y comprobar la existencia de transacciones previas. |
+| Modelos afectados         | `OwnerPayout`, `PaymentTransaction`.                                                     |
+| Resultado                 | Registro automático de ingresos para el propietario.                                     |
+| User Stories relacionadas | US20, US23, US26.                                                                        |
+| Iniciativa de innovación  | Automatización.                                                                          |
+
+###### Event Flow 2: Actualización automática de reputación
+
+Este flujo permite mantener actualizada la información de reputación de los estacionamientos a partir de las valoraciones registradas por los usuarios.
+
+Cuando `RatingCommandServiceImpl` registra una valoración válida, actualiza la reputación del usuario calificado y publica el evento `RatingSubmittedEvent`.
+
+El Bounded Context Booking recibe dicho evento mediante `ListingRatingEventHandler`. El componente consulta la reserva asociada y comprueba que el usuario calificado corresponda al propietario.
+
+Cuando se cumple esta condición y existe la publicación correspondiente, se actualiza la puntuación promedio y la cantidad de valoraciones del estacionamiento.
+
+| Elemento                  | Descripción                                                                                                |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Actor                     | Usuario que registra una valoración.                                                                       |
+| Command                   | `CreateRatingCommand`.                                                                                     |
+| Aggregate                 | `Rating`.                                                                                                  |
+| Domain Event              | `RatingSubmittedEvent`.                                                                                    |
+| Event Handler             | `ListingRatingEventHandler`.                                                                               |
+| Regla de negocio          | Actualizar la puntuación del estacionamiento únicamente cuando la valoración corresponde a su propietario. |
+| Aggregate afectado        | `ParkingListing`.                                                                                          |
+| Resultado                 | Actualización automática de la información de reputación del estacionamiento.                              |
+| User Stories relacionadas | US13, US24, US26.                                                                                          |
+| Iniciativa de innovación  | Automatización y adaptación de la información.                                                             |
+
+###### Evidencias de implementación
+
+- [ReservationCompletedEvent](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/domain/model/events/ReservationCompletedEvent.java).
+- [ReservationCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/application/internal/commandservices/ReservationCommandServiceImpl.java).
+- [ReservationCompletedEventHandler](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/application/internal/eventhandlers/ReservationCompletedEventHandler.java).
+- [PaymentsCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/application/internal/commandservices/PaymentsCommandServiceImpl.java).
+- [RatingSubmittedEvent](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/events/RatingSubmittedEvent.java).
+- [RatingCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/application/internal/commandservices/RatingCommandServiceImpl.java).
+- [ListingRatingEventHandler](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/application/internal/eventhandlers/ListingRatingEventHandler.java).
+
+La existencia de una clase de evento o su registro dentro de un agregado no implica necesariamente su publicación y procesamiento por otros componentes. Los flujos descritos corresponden a los mecanismos de publicación y consumo explícitamente identificados en el código fuente.
+
+Las pruebas de ejecución correspondientes se presentan en las evidencias de implementación y validación del Capítulo V.
+
+##### Domain Invariants and Business Rules
+
+Las invariantes del dominio representan condiciones que deben mantenerse para preservar la consistencia de los objetos del negocio. Por otro lado, las reglas de negocio establecen restricciones, cálculos y comportamientos asociados a los procesos de la solución.
+
+En ParkShare, estas condiciones se implementan mediante validaciones en los Value Objects, comportamientos de los Aggregate Roots y mecanismos de control en los servicios de aplicación y Event Handlers.
+
+###### Invariantes y restricciones del dominio
+
+| ID   | Bounded Context            | Invariante o restricción                                                                                                                              | Evidencia de implementación                        |
+| ---- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| RN01 | Reputation & Notifications | Una puntuación debe ser un número entero comprendido entre 1 y 5.                                                                                     | Constructor de `RatingScore`.                      |
+| RN02 | Parking Space Management   | Los atributos de un periodo de disponibilidad no deben ser nulos ni estar vacíos.                                                                     | Constructor de `AvailabilityPeriod`.               |
+| RN03 | Booking                    | El coste de una reserva finalizada se calcula a partir de la tarifa por hora y la cantidad de horas contratadas.                                      | Método `finish()` de `Reservation`.                |
+| RN04 | Payments                   | El ingreso neto del propietario considera la comisión de la plataforma, cuyo valor predeterminado es del 10 %.                                        | Método `netOf()` de `OwnerPayout`.                 |
+| RN05 | Payments                   | El procesamiento de ingresos comprueba que no exista previamente una transacción asociada a la reserva.                                               | Método `handle()` de `PaymentsCommandServiceImpl`. |
+| RN06 | Payments                   | Una solicitud de transferencia requiere un saldo disponible mayor que cero.                                                                           | Método `requestTransfer()` de `OwnerPayout`.       |
+| RN07 | Reputation & Notifications | La reputación del usuario actualiza su puntuación promedio y cantidad de valoraciones cuando recibe una nueva calificación.                           | Método `addRating()` de `UserReputation`.          |
+| RN08 | Booking                    | La puntuación de una publicación se actualiza cuando el usuario calificado corresponde al propietario de la reserva y existe la publicación asociada. | Método `on()` de `ListingRatingEventHandler`.      |
+| RN09 | Incident Reporting         | La descripción de un incidente debe contener entre 10 y 500 caracteres después de eliminar los espacios en los extremos.                              | Método `create()` de `Incident`.                   |
+
+###### Evidencia de implementación: cálculo de ingresos
+
+El modelo de dominio `OwnerPayout` encapsula el cálculo del ingreso neto correspondiente al propietario mediante la aplicación de una comisión sobre el importe bruto de la reserva.
+
+```java
+public BigDecimal netOf(BigDecimal gross) {
+    var factor = BigDecimal.valueOf(100)
+            .subtract(commissionRate)
+            .divide(BigDecimal.valueOf(100));
+
+    return gross.multiply(factor)
+            .setScale(2, RoundingMode.HALF_UP);
+}
+```
+
+Por ejemplo, para una reserva cuyo importe bruto sea de S/ 20.00, considerando la comisión predeterminada del 10 %, el propietario obtiene un ingreso neto de S/ 18.00.
+
+###### Evidencia de implementación: validación de transferencias
+
+El método `requestTransfer()` verifica que exista saldo disponible antes de registrar una solicitud de transferencia.
+
+```java
+public void requestTransfer() {
+    if (availableBalance.signum() <= 0) {
+        throw new IllegalStateException(
+                "There is no available balance to transfer"
+        );
+    }
+
+    inTransitAmount = inTransitAmount.add(availableBalance);
+    availableBalance = BigDecimal.ZERO;
+}
+```
+
+Esta validación evita registrar solicitudes de transferencia cuando el propietario no dispone de saldo positivo.
+
+###### Trazabilidad con los requerimientos funcionales
+
+| Regla de negocio | User Stories relacionadas              | Contribución al requerimiento                                             |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------- |
+| RN01             | US24, US26                             | Validación del rango permitido de las calificaciones.                     |
+| RN02             | US08, US10                             | Validación básica de los datos de disponibilidad.                         |
+| RN03             | US20, US23                             | Determinación del coste de la sesión de estacionamiento.                  |
+| RN04             | US23, US26                             | Cálculo del ingreso neto del propietario.                                 |
+| RN05             | US23, US26                             | Prevención del procesamiento repetido de ingresos para una misma reserva. |
+| RN06             | US23, US26                             | Control del saldo disponible para solicitudes de transferencia.           |
+| RN07             | US24, US26                             | Actualización de la reputación del usuario.                               |
+| RN08             | US13, US24                             | Actualización de la información de reputación de los estacionamientos.    |
+| RN09             | Funcionalidad de reporte de incidentes | Validación de la descripción de los incidentes registrados.               |
+
+###### Evidencias de código fuente
+
+- [RatingScore](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/valueobjects/RatingScore.java).
+- [AvailabilityPeriod](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/parkingspacemanagement/domain/model/valueobjects/AvailabilityPeriod.java).
+- [Reservation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/domain/model/aggregates/Reservation.java).
+- [OwnerPayout](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/domain/model/aggregates/OwnerPayout.java).
+- [PaymentsCommandServiceImpl](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/payments/application/internal/commandservices/PaymentsCommandServiceImpl.java).
+- [UserReputation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/reputationnotifications/domain/model/aggregates/UserReputation.java).
+- [ListingRatingEventHandler](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/booking/application/internal/eventhandlers/ListingRatingEventHandler.java).
+- [Incident](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/blob/main/src/main/java/com/acme/parkshare/platform/incidentreporting/domain/model/aggregates/Incident.java).
+
+Las reglas presentadas corresponden a comportamientos y restricciones identificados en el código fuente. Su cumplimiento durante la ejecución del producto deberá acreditarse mediante pruebas funcionales, pruebas de servicios REST y pruebas de integración documentadas en el Capítulo V.
 
 ### 4.6.2. Software Architecture Context Diagram.
 
@@ -728,33 +1057,41 @@ El Landing Page tiene como objetivo presentar la propuesta de valor del producto
 ![ParkShare Container Diagram](../assets/chapter-04/Containers-dark.png)
 
 ### 4.6.4. Software Architecture Components Diagrams.
+
 #### Identity & Access
+
 ![Identity Component Diagram](../assets/chapter-04/IdentityComponents-dark.png)
-#### Parking Management 
+
+#### Parking Management
+
 ![Parking Component Diagram](../assets/chapter-04/ParkingComponents-dark.png)
+
 #### Payment & Billing
+
 ![Payment Component Diagram](../assets/chapter-04/PaymentComponents-dark.png)
+
 #### Reservation & Parking Session
+
 ![Reservation Component Diagram](../assets/chapter-04/ReservationComponents-dark.png)
 
 ### 4.7. Software Object-Oriented Design.
 
 ### 4.7.1. Class Diagrams.
+
 En esta sección se presenta el diseño orientado a la solución, desarrollado a partir de los requerimientos funcionales, User Stories, User Task Matrix, eventos identificados durante el proceso de análisis del dominio. El objetivo de este diseño es representar la estructura lógica del sistema mediante diagramas que describen las principales entidades, relaciones y comportamientos involucrados en ParkShare, la plataforma de búsqueda, reserva y gestión de espacios de estacionamiento.
 
 La solución fue modelada considerando un enfoque basado en bounded contexts, permitiendo organizar las responsabilidades del sistema en módulos funcionales relacionados con la gestión de usuarios, la administración de espacios de estacionamiento, la búsqueda y visualización en mapa interactivo, las reservas y disponibilidad, los pagos y facturación, y las notificaciones. Cada diagrama incluye clases, atributos, métodos, relaciones, multiplicidades y niveles de acceso. Para la elaboración de los diagramas se utilizará PlantUML.
 
-<div style="text-align:center;"><img src="../assets/class_diagram.png" alt="texto"></div>
+<div style="text-align:center;"><img src="../assets/parkShare-class_diagram.png" alt="texto"></div>
 
 ### 4.8. Database Design.
 
 ### 4.8.1. Database Diagrams.
+
 En esta sección se presenta el diseño de base de datos, desarrollado a partir de los requerimientos funcionales, entidades identificadas y funcionalidades relacionadas con la búsqueda, reserva y administración de espacios de estacionamiento.
 
 El objetivo es garantizar la integridad y organización de la información utilizada por la plataforma, permitiendo almacenar datos relacionados con usuarios, vehículos, espacios de estacionamiento, disponibilidad, reservas, pagos y notificaciones. Se contemplan relaciones entre entidades, restricciones y mecanismos que soporten operaciones de búsqueda en tiempo real y gestión confiable de reservas.
 
-Para la elaboración de los diagramas de base de datos se utilizará PlantUML, empleando diagramas entidad-relación para representar tablas, columnas, claves primarias, claves foráneas y relaciones entre entidades.
+Para la elaboración de los diagramas de base de datos se utilizará dbdiagram.io, empleando diagramas entidad-relación para representar tablas, columnas, claves primarias, claves foráneas y relaciones entre entidades.
 
-<div style="text-align:center;"><img src="../assets/database_diagram.png" alt="texto"></div>
-
-
+<div style="text-align:center;"><img src="../assets/parkShare-database-diagram.png" alt="texto"></div>

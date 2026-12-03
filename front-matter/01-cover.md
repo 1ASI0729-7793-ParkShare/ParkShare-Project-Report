@@ -60,6 +60,6 @@
 
 <br>
 
-**Septiembre 2026**
+**Diciembre 2026**
 
 </div>
