@@ -3126,6 +3126,176 @@ La infraestructura utilizada proporciona una base para mantener la disponibilida
 
 Las evidencias presentadas corresponden al alcance funcional verificado durante el Sprint 4 y complementan las actividades de desarrollo, ejecución y documentación de servicios realizadas para la Release Review.
 
+#### 5.2.4.8. Team Collaboration Insights during Sprint
+
+Durante el Sprint 4, el equipo orientó sus actividades colaborativas hacia la consolidación de la versión final de ParkShare, considerando la implementación de nuevas funcionalidades, la revisión de los artefactos del proyecto, la validación de los productos digitales y la preparación de los entregables correspondientes a la Release Review.
+
+Para el seguimiento de las actividades se utilizaron los repositorios oficiales de GitHub y el tablero de gestión de tareas establecido en Trello. Asimismo, la planificación del Sprint contempló la coordinación de los integrantes mediante reuniones virtuales en Discord.
+
+La organización del trabajo consideró los diferentes frentes establecidos en la sección Aspect Leaders and Collaborators, incluyendo IAM & Profile, Frontend Integration, Requirements & Architecture, Validation & Deployment y Final Documentation.
+
+##### Source Code Management and Collaboration
+
+Durante este incremento se mantuvo el uso de GitHub como plataforma de gestión del código fuente y documentación del proyecto.
+
+Los principales repositorios utilizados fueron:
+
+- [ParkShare-Platform](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform): implementación de los Web Services.
+- [ParkShare-frontend](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend): implementación de la Web Application.
+- [landing-page-ParkShare](https://github.com/1ASI0729-7793-ParkShare/landing-page-ParkShare): implementación y actualización del Landing Page.
+- [ParkShare-Project-Report](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report): documentación técnica y académica del proyecto.
+
+Las contribuciones de implementación identificadas durante el Sprint 4 se encuentran registradas en las ramas main de los repositorios de software, mientras que las actualizaciones correspondientes al informe se consolidaron en la rama develop.
+
+Para facilitar la identificación de las modificaciones realizadas se utilizaron mensajes descriptivos de commits, incluyendo convenciones como feat, refactor, fix y docs.
+
+##### Collaborative Integration Evidence
+
+Como parte de las actividades de integración del informe, se identificó una operación de merge destinada a resolver conflictos generados durante la actualización simultánea del Capítulo V.
+
+La evidencia correspondiente se encuentra registrada en el commit:
+
+[6e78536 - Resolve Conflict in Chapter 05 and Add Sprint 4 Backlog Image](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commit/6e78536).
+
+Esta actividad permitió consolidar las modificaciones realizadas por diferentes integrantes del equipo en el mismo documento, manteniendo las secciones del Sprint 4 y sus respectivas evidencias.
+
+Asimismo, las contribuciones realizadas en el repositorio de la Web Application activaron el proceso automatizado de construcción y despliegue mediante GitHub Actions.
+
+La ejecución satisfactoria correspondiente al Sprint 4 se encuentra disponible en:
+
+[Deploy to GitHub Pages - Workflow Run 46707002673](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/actions/runs/46707002673).
+
+##### Collaboration Traceability
+
+| Work Area                           | Contributors identified | Main Evidence                                                | Result                                                                         |
+| ----------------------------------- | ----------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| IAM & Profile                       | F4bris                  | Commits 93f538a, 99dcdfd y 089bb71                           | Actualización de los Web Services de autenticación y perfiles.                 |
+| Frontend Integration                | F4bris                  | Commits 9d6694e, 71d72da y 86ca805                           | Integración de las funcionalidades de autenticación en la Web Application.     |
+| Requirements & Architecture         | u20241d945              | Commits e5cfa77, 0dc9207, 0ba9ce9 y da58156                  | Actualización de requerimientos, trazabilidad y documentación de arquitectura. |
+| Validation & Deployment             | u20241d945, F4bris      | Commits 7d9a440, 7f724a4 y 11e1ee0; Workflow Run 46707002673 | Documentación de evidencias de ejecución, servicios REST y despliegue.         |
+| Final Documentation                 | Daroh19, u20241d945     | Historial de commits del Project Report                      | Consolidación de los apartados correspondientes al Sprint 4.                   |
+| Landing Page & Audiovisual Material | OscarCheca              | Commit 058954b                                               | Incorporación del video About-the-Team en el Landing Page.                     |
+
+La matriz presenta las contribuciones que cuentan con referencias identificables en los repositorios consultados.
+
+##### Task Management Evidence
+
+Para el seguimiento de las actividades correspondientes al Sprint 4 se utilizó el tablero de Trello denominado ParkShare – Sprint Backlog 4.
+
+El tablero permite organizar las tareas de acuerdo con los estados To-Do, In Progress, To Review y Done, facilitando la identificación de las actividades de implementación, documentación, validación y preparación de los entregables finales.
+
+[ParkShare – Sprint Backlog 4](https://trello.com/b/bySQh4bX/parkshare-sprint-backlog-4)
+
+La evidencia gráfica del tablero y la matriz de trazabilidad de las tareas se encuentran documentadas en el apartado 5.2.4.3 Sprint Backlog 4.
+
+##### GitHub Collaboration Evidence
+
+Como complemento de las métricas específicas del Sprint 4, se recopilaron evidencias gráficas mediante la sección Contributors de GitHub Insights.
+
+Esta herramienta permite visualizar la distribución de las contribuciones de los integrantes, los commits registrados y su evolución durante el periodo seleccionado.
+
+Las siguientes evidencias corresponden a las estadísticas acumuladas de las ramas main de los repositorios oficiales, excluyendo los commits de merge.
+
+###### Web Services Collaboration Evidence
+
+<div align="center">
+
+![Backend Contributors](../assets/chapter-05/sprint-4/backend-contributors.png)
+
+_Estadísticas de contribución de los integrantes en el repositorio ParkShare-Platform mediante GitHub Insights. Fuente: elaboración propia._
+
+</div>
+
+En el repositorio correspondiente a los Web Services se identifican contribuciones de los cinco integrantes del equipo, con un total de 57 commits reflejados en la evidencia recopilada.
+
+Las contribuciones corresponden al desarrollo de los servicios REST, la implementación de los bounded contexts, la integración de funcionalidades y las actualizaciones realizadas durante el ciclo de vida del backend.
+
+###### Web Application Collaboration Evidence
+
+<div align="center">
+
+![Frontend Contributors](../assets/chapter-05/sprint-4/frontend-contributors.png)
+
+_Estadísticas de contribución de los integrantes en el repositorio ParkShare-frontend mediante GitHub Insights. Fuente: elaboración propia._
+
+</div>
+
+En el repositorio correspondiente a la Web Application se identifican 134 commits acumulados, distribuidos entre los cinco integrantes del equipo.
+
+Estas contribuciones corresponden al desarrollo de las interfaces de usuario, implementación de los bounded contexts del frontend, integración con los Web Services y mejoras funcionales realizadas durante los diferentes incrementos.
+
+###### Landing Page Collaboration Evidence
+
+<div align="center">
+
+![Landing Page Contributors](../assets/chapter-05/sprint-4/landing-contributors.png)
+
+_Estadísticas de contribución de los integrantes en el repositorio landing-page-ParkShare mediante GitHub Insights. Fuente: elaboración propia._
+
+</div>
+
+La evidencia correspondiente al Landing Page presenta un total de 28 commits acumulados entre los integrantes del equipo.
+
+Estas contribuciones se relacionan con la implementación de la estructura del sitio, estilos visuales, secciones informativas, internacionalización y materiales audiovisuales destinados a comunicar la propuesta de valor de ParkShare.
+
+###### Project Report Collaboration Evidence
+
+<div align="center">
+
+![Project Report Contributors](../assets/chapter-05/sprint-4/report-contributors.png)
+
+_Estadísticas de contribución de los integrantes en el repositorio ParkShare-Project-Report mediante GitHub Insights. Fuente: elaboración propia._
+
+</div>
+
+Las estadísticas correspondientes al informe presentan 75 commits acumulados en la rama main, de acuerdo con la evidencia recopilada.
+
+Debido a que las actualizaciones correspondientes a la TB2 se encuentran registradas principalmente en la rama develop, estas contribuciones recientes se documentan de manera complementaria mediante el historial de commits presentado en la sección Team Contribution Metrics.
+
+###### Accumulated Contribution Metrics
+
+A continuación, se presentan las contribuciones acumuladas de los integrantes según las estadísticas visualizadas mediante GitHub Insights.
+
+| GitHub Username | Web Services | Web Application | Landing Page | Project Report |   Total |
+| --------------- | -----------: | --------------: | -----------: | -------------: | ------: |
+| F4bris          |           17 |              37 |            2 |             14 |      70 |
+| OscarCheca      |           20 |              34 |            7 |             19 |      80 |
+| u20241d945      |            4 |              10 |            1 |             12 |      27 |
+| Daroh19         |            7 |               3 |            1 |             20 |      31 |
+| BeyaminUv       |            9 |              50 |           17 |             10 |      86 |
+| **Total**       |       **57** |         **134** |       **28** |         **75** | **294** |
+
+Las estadísticas presentadas corresponden al periodo seleccionado en GitHub Insights y consideran las contribuciones incorporadas en las ramas main de los repositorios, excluyendo los commits de merge.
+
+Estas métricas complementan las estadísticas específicas del Sprint 4, proporcionando una perspectiva acumulada de las contribuciones realizadas durante el desarrollo del proyecto.
+
+Debido a las diferencias entre las ramas y los periodos analizados, los valores correspondientes a GitHub Insights y al historial específico del Sprint 4 no deben sumarse directamente.
+
+##### Collaboration Reference Links
+
+Los historiales de contribuciones correspondientes a los repositorios del proyecto se encuentran disponibles en los siguientes enlaces:
+
+| Repository               | Commit History                                                                                  | Contributors                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ParkShare-Platform       | [Commits](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commits/main/)          | [Contributors](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/graphs/contributors)       |
+| ParkShare-frontend       | [Commits](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/commits/main/)          | [Contributors](https://github.com/1ASI0729-7793-ParkShare/ParkShare-frontend/graphs/contributors)       |
+| landing-page-ParkShare   | [Commits](https://github.com/1ASI0729-7793-ParkShare/landing-page-ParkShare/commits/main/)      | [Contributors](https://github.com/1ASI0729-7793-ParkShare/landing-page-ParkShare/graphs/contributors)   |
+| ParkShare-Project-Report | [Commits](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/commits/develop/) | [Contributors](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Project-Report/graphs/contributors) |
+
+Las estadísticas acumuladas de GitHub complementan la información correspondiente al historial de commits, permitiendo visualizar las contribuciones realizadas durante el ciclo de vida del proyecto.
+
+##### Team Collaboration Summary
+
+Durante el Sprint 4, las actividades registradas se concentraron en la consolidación funcional de ParkShare y la preparación de la documentación correspondiente a la entrega final.
+
+La implementación de las funcionalidades de autenticación y gestión de usuarios, junto con la actualización de los artefactos técnicos y las evidencias de validación, permitió documentar la evolución del producto y establecer una mayor relación entre los requerimientos, las decisiones de arquitectura y los resultados de implementación.
+
+El uso de GitHub, Trello y los mecanismos de coordinación del equipo facilitó el seguimiento de las actividades y la integración de las contribuciones realizadas durante este incremento.
+
+Asimismo, las estadísticas acumuladas permiten identificar la participación de los integrantes en los diferentes productos digitales desarrollados durante el ciclo de vida de ParkShare.
+
+Finalmente, las evidencias de colaboración obtenidas complementan el registro de participación individual de los integrantes y proporcionan información verificable para la evaluación correspondiente a la Release Review.
+
 ### 5.3.3. Evaluaciones según heurísticas
 
 **Escala utilizada (criterio de evaluación):**
