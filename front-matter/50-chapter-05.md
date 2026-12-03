@@ -1752,11 +1752,11 @@ El Sprint 4 se orienta hacia la consolidación funcional de ParkShare y la prepa
 | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Sprint #**                                                | Sprint 4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | **Sprint Planning Background**                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Date                                                        | 01/12/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Time                                                        | 19:00 PM                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| Location                                                    | Reunión virtual (Discord)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| Prepared By                                                 | Yanac Flores, Gabriel Stefano                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| Attendees (to planning meeting)                             | Palomino Vilcañaupa, Daril Johan - Tello Palacios, Fabrizio Rafael - Checa Burga, Oscar Diego - Yanac Flores, Gabriel Stefano - Urviola Condori, Mateo Sebastian                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Date                                                        | 01/12/2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Time                                                        | 19:00 PM                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Location                                                    | Reunión virtual (Discord)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Prepared By                                                 | Yanac Flores, Gabriel Stefano                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Attendees (to planning meeting)                             | Palomino Vilcañaupa, Daril Johan - Tello Palacios, Fabrizio Rafael - Checa Burga, Oscar Diego - Yanac Flores, Gabriel Stefano - Urviola Condori, Mateo Sebastian                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | **Sprint 4 – Review Summary**                               | Durante el Sprint 4 se implementó la primera versión de los Web Services de ParkShare utilizando Spring Boot y se realizó su integración con la Web Application desarrollada en Angular. Se incorporaron funcionalidades relacionadas con la gestión de espacios de estacionamiento, reservas, ingresos, indicadores del propietario, incidentes y alertas de emergencia. Asimismo, se documentaron los servicios REST mediante Swagger/OpenAPI y se establecieron los mecanismos de despliegue del producto.                                                                                                                                                                                                         |
 | **Sprint 4 – Retrospective Summary**                        | A partir de los resultados del Sprint anterior y de las observaciones recibidas durante la evaluación AV2, se identificaron oportunidades de mejora relacionadas con la trazabilidad entre requerimientos y evidencias, la validación de los criterios de aceptación, la documentación de DDD táctico y el fortalecimiento de la integración entre los componentes del producto.                                                                                                                                                                                                                                                                                                                                      |
 | **Sprint Goal & User Stories**                              |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -2081,6 +2081,306 @@ Como resultado del desarrollo correspondiente al Sprint 4, se incorporaron mejor
 Estas mejoras contribuyen a consolidar la integración entre los Web Services y la Web Application, fortaleciendo la diferenciación funcional entre conductores y propietarios.
 
 Los commits identificados constituyen evidencias de implementación del incremento. La comprobación del comportamiento de las funcionalidades, el cumplimiento de los criterios de aceptación y la validación de los productos desplegados se desarrollarán en las siguientes secciones del Sprint 4.
+
+#### 5.2.4.5. Execution Evidence for Sprint Review
+
+Durante el Sprint 4 se realizaron actividades de ejecución y validación funcional de la Web Application de ParkShare, orientadas principalmente a comprobar las funcionalidades incorporadas en el sistema de autenticación, gestión de usuarios, vinculación de perfiles y diferenciación de las interfaces correspondientes a conductores y propietarios.
+
+Asimismo, se obtuvieron evidencias relacionadas con la publicación de espacios de estacionamiento, la solicitud de reservas y su confirmación, con la finalidad de documentar el comportamiento de los principales procesos de negocio dentro del nuevo contexto de usuarios autenticados.
+
+Las evidencias corresponden a la Web Application de ParkShare:
+
+[ParkShare Web Application](https://1asi0729-7793-parkshare.github.io/ParkShare-frontend/)
+
+##### User Registration
+
+Como parte de las mejoras incorporadas durante el Sprint 4, se implementó una interfaz destinada al registro de nuevas cuentas dentro de la plataforma.
+
+El formulario permite ingresar un nombre de usuario, una contraseña y seleccionar el tipo de cuenta correspondiente, diferenciando entre los roles de conductor y propietario.
+
+La ruta correspondiente a esta funcionalidad es:
+
+`/iam/sign-up`
+
+<div align="center">
+
+![User Registration](../assets/chapter-05/sprint-4/sign-up.png)
+
+_Formulario de registro de usuarios con selección del tipo de cuenta. Fuente: elaboración propia._
+
+</div>
+
+La selección del tipo de cuenta permite establecer el rol bajo el cual el usuario accederá a las funcionalidades de ParkShare.
+
+Esta evidencia se relaciona con la User Story US01 y la tarea TSK404 del Sprint Backlog 4.
+
+##### User Authentication
+
+La Web Application incorpora una interfaz de inicio de sesión mediante la cual los usuarios pueden proporcionar sus credenciales para acceder a la plataforma.
+
+El formulario se encuentra integrado con los servicios de autenticación desarrollados en Spring Boot, los cuales permiten gestionar el acceso mediante tokens JWT.
+
+La ruta correspondiente es:
+
+`/iam/sign-in`
+
+<div align="center">
+
+![User Authentication](../assets/chapter-05/sprint-4/sign-in.png)
+
+_Interfaz de inicio de sesión de ParkShare. Fuente: elaboración propia._
+
+</div>
+
+Esta funcionalidad representa el punto de acceso a los módulos de la aplicación que requieren una sesión autenticada.
+
+##### Invalid Credentials Validation
+
+Como parte de la validación de los escenarios alternativos del sistema de autenticación, se obtuvo evidencia del comportamiento de la aplicación ante el ingreso de credenciales incorrectas.
+
+El resultado observado corresponde a la presentación del mensaje de error "Usuario o contraseña incorrectos", manteniendo al usuario dentro de la interfaz de inicio de sesión.
+
+<div align="center">
+
+![Invalid Credentials Validation](../assets/chapter-05/sprint-4/sign-in-error.png)
+
+_Mensaje de error presentado ante credenciales incorrectas. Fuente: elaboración propia._
+
+</div>
+
+Esta evidencia permite acreditar el escenario negativo de autenticación EC02, definido en la matriz de escenarios críticos del Capítulo III.
+
+Asimismo, se relaciona con la US02 y las tareas TSK404 y TSK405 del Sprint Backlog 4.
+
+##### Driver Authentication and Navigation
+
+Una vez autenticado con una cuenta correspondiente al rol de conductor, la aplicación presenta las funcionalidades orientadas a la búsqueda y reserva de espacios de estacionamiento.
+
+La interfaz muestra las opciones de navegación correspondientes al conductor:
+
+- Búsqueda de cocheras.
+- Consulta de la reserva activa.
+- Reporte de incidentes.
+- Historial de reservas.
+- Gestión del perfil.
+
+En la parte inferior de la barra lateral se presenta el nombre de la cuenta autenticada, su rol y la opción para cerrar sesión.
+
+<div align="center">
+
+![Driver Home](../assets/chapter-05/sprint-4/driver-home.png)
+
+_Vista principal de ParkShare correspondiente a una cuenta con rol de conductor. Fuente: elaboración propia._
+
+</div>
+
+La evidencia muestra una experiencia diferenciada según el rol del usuario, incluyendo la visualización de resultados de búsqueda, tarifas, disponibilidad y ubicación de los espacios de estacionamiento.
+
+##### Authenticated Driver Profile
+
+Como parte de la integración entre los bounded contexts IAM y Profile, la aplicación permite acceder a la información del perfil asociado a la cuenta autenticada.
+
+La sección Mi perfil presenta los datos relacionados con el vehículo del conductor y sus documentos de verificación.
+
+<div align="center">
+
+![Driver Profile](../assets/chapter-05/sprint-4/driver-profile.png)
+
+_Vista del perfil del conductor y sus documentos de verificación. Fuente: elaboración propia._
+
+</div>
+
+En la evidencia se observan los siguientes documentos:
+
+- Documento Nacional de Identidad (DNI).
+- Licencia de conducir.
+- Tarjeta de propiedad vehicular.
+
+Los documentos presentan el estado En revisión, lo cual permite identificar que existen registros de documentos asociados al perfil del conductor, aunque todavía no han sido aprobados.
+
+Asimismo, se observan mensajes de validación correspondientes a los campos obligatorios de placa y modelo del vehículo.
+
+Esta evidencia se relaciona con las historias US03, US04 y US05, así como con las tareas TSK402, TSK403 y TSK407 del Sprint Backlog 4.
+
+##### Driver Reservation
+
+La Web Application permite al conductor consultar los espacios disponibles y visualizar el estado de sus solicitudes de reserva.
+
+En la sección Mi reserva se presenta la información correspondiente al estacionamiento seleccionado, el identificador de la reserva, los datos del vehículo y el progreso del servicio.
+
+<div align="center">
+
+![Driver Reservation](../assets/chapter-05/sprint-4/driver-reservation.png)
+
+_Vista de una solicitud de reserva registrada por el conductor. Fuente: elaboración propia._
+
+</div>
+
+En la evidencia presentada se observa la reserva R-13 correspondiente al espacio Estacionamiento Seguro Diagonal, cuyo estado es Solicitada.
+
+La aplicación informa al conductor que se encuentra esperando la respuesta del propietario.
+
+Este resultado evidencia la visualización de una solicitud de reserva dentro de la experiencia del usuario autenticado y permite relacionar las funcionalidades de IAM con los procesos correspondientes al bounded context Booking.
+
+Esta evidencia complementa la validación de la US15, implementada durante los incrementos anteriores.
+
+##### Owner Authentication and Dashboard
+
+Para el segmento de propietarios, la aplicación presenta una interfaz diferenciada que permite administrar los espacios de estacionamiento y consultar indicadores relacionados con su actividad.
+
+Al acceder mediante una cuenta con rol de propietario, se presenta el dashboard correspondiente.
+
+<div align="center">
+
+![Owner Dashboard](../assets/chapter-05/sprint-4/owner-dashboard.png)
+
+_Dashboard correspondiente a una cuenta autenticada con rol de propietario. Fuente: elaboración propia._
+
+</div>
+
+La interfaz presenta información relacionada con:
+
+- Ingresos del mes.
+- Solicitudes pendientes.
+- Reservas en curso.
+- Porcentaje de ocupación.
+- Ingresos de la semana.
+- Actividad reciente.
+
+En la evidencia se observa un dashboard sin actividad registrada, con indicadores iniciales en cero.
+
+Asimismo, la barra lateral muestra el nombre de la cuenta autenticada y su rol de propietario, junto con las opciones de navegación correspondientes.
+
+Esta evidencia permite documentar la diferenciación de interfaces según el rol y la integración del contexto de autenticación con Report Analytics.
+
+##### Parking Space Publication
+
+Como parte de la validación de las funcionalidades correspondientes al propietario, se documentó el acceso al formulario de publicación de espacios de estacionamiento.
+
+La interfaz permite ingresar información relacionada con el espacio, incluyendo su título, dirección, fotografías, características y tarifa por hora.
+
+<div align="center">
+
+![Parking Space Publication](../assets/chapter-05/sprint-4/owner-create-parking.png)
+
+_Formulario de publicación de una cochera desde una cuenta de propietario. Fuente: elaboración propia._
+
+</div>
+
+Después de realizar la publicación, el espacio puede visualizarse dentro de la sección Mis cocheras.
+
+<div align="center">
+
+![Published Parking Space](../assets/chapter-05/sprint-4/owner-parking-created.png)
+
+_Visualización de una cochera publicada dentro del módulo de administración del propietario. Fuente: elaboración propia._
+
+</div>
+
+En la evidencia se observa una cochera denominada Hogar, con una tarifa de S/ 12.00 por hora, características asociadas y un horario de disponibilidad establecido.
+
+El espacio presenta el estado Publicada y dispone de opciones para editar sus datos, modificar su horario, actualizar su tarifa y pausar la publicación.
+
+Estas evidencias complementan la validación de la US06 y la integración del bounded context Parking Space Management con la cuenta autenticada del propietario.
+
+##### Owner Reservation Request
+
+El propietario dispone de una sección destinada a gestionar las solicitudes de reserva realizadas por los conductores.
+
+La interfaz presenta la información correspondiente al conductor, vehículo, cochera solicitada, horario de entrada, duración prevista y tarifa asociada.
+
+<div align="center">
+
+![Owner Reservation Request](../assets/chapter-05/sprint-4/owner-reservation-request.png)
+
+_Solicitud de reserva disponible para su gestión por parte del propietario. Fuente: elaboración propia._
+
+</div>
+
+En la evidencia se observa la reserva R-14, correspondiente a la cochera Hogar 2, con una duración prevista de una hora y una tarifa de S/ 5.00 por hora.
+
+La solicitud presenta el estado Solicitada y permite al propietario seleccionar entre las opciones de aceptar o rechazar la reserva.
+
+##### Owner Reservation Confirmation
+
+Como parte de la ejecución del flujo de gestión de reservas, se documentó el resultado de aceptar una solicitud desde la cuenta del propietario.
+
+<div align="center">
+
+![Owner Reservation Confirmation](../assets/chapter-05/sprint-4/owner-reservation-confirmed.png)
+
+_Solicitud de reserva después de su confirmación por parte del propietario. Fuente: elaboración propia._
+
+</div>
+
+En esta evidencia se observa que la reserva R-14 presenta el estado Confirmada. Asimismo, las opciones de aceptación y rechazo son reemplazadas por un mensaje que indica que no se requiere una acción adicional.
+
+La comparación entre ambas capturas permite identificar la transición de estado de la misma reserva, desde Solicitada hasta Confirmada.
+
+Esta evidencia complementa la validación de la US17 y el escenario de aceptación EC07 respecto a la confirmación de solicitudes, sin acreditar todavía el bloqueo de periodos de disponibilidad ante reservas simultáneas.
+
+##### Role-Based User Experience
+
+Las evidencias obtenidas permiten identificar las diferencias existentes entre las interfaces correspondientes a los roles de conductor y propietario.
+
+| Aspecto                  | Conductor                                 | Propietario                              |
+| ------------------------ | ----------------------------------------- | ---------------------------------------- |
+| Interfaz principal       | Buscar cochera                            | Panel del propietario                    |
+| Gestión de reservas      | Consulta de su reserva activa e historial | Gestión de solicitudes recibidas         |
+| Gestión de espacios      | Búsqueda y consulta de publicaciones      | Publicación y administración de cocheras |
+| Información de usuario   | Perfil, vehículo y documentos             | Cuenta e indicadores del propietario     |
+| Identificación de sesión | Nombre de usuario y rol Conductor         | Nombre de usuario y rol Propietario      |
+| Cierre de sesión         | Opción disponible                         | Opción disponible                        |
+
+En ambas interfaces se observa la información correspondiente a la cuenta autenticada y la ausencia del selector de roles para las cuentas presentadas.
+
+Estas evidencias permiten documentar la diferenciación visual y funcional de la aplicación según el tipo de usuario. La comprobación de restricciones mediante el acceso directo a rutas de otros roles y la autorización de solicitudes REST requieren pruebas adicionales.
+
+##### Functional Validation Results
+
+A continuación, se presentan los principales resultados identificados a partir de las evidencias de ejecución obtenidas durante el Sprint 4.
+
+| Test ID | User Story | Escenario de verificación                                         | Resultado observado                                                           | Evidencia                                               | Estado                 |
+| ------- | ---------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------- |
+| PE401   | US01       | Visualización del formulario de registro y selección del rol.     | Se presentan los campos de registro y las opciones Conductor y Propietario.   | `sign-up.png`                                           | Evidenciado            |
+| PE402   | US02       | Acceso mediante una cuenta de conductor.                          | Se visualiza la interfaz del conductor y su cuenta autenticada.               | `driver-home.png`                                       | Evidenciado            |
+| PE403   | US02       | Acceso mediante una cuenta de propietario.                        | Se visualiza el dashboard y la identificación del propietario.                | `owner-dashboard.png`                                   | Evidenciado            |
+| PE404   | US02       | Ingreso de credenciales incorrectas.                              | La aplicación presenta un mensaje de error de autenticación.                  | `sign-in-error.png`                                     | Evidenciado            |
+| PE405   | US03, US05 | Consulta de documentos asociados al perfil.                       | Se visualizan tres documentos con estado En revisión.                         | `driver-profile.png`                                    | Evidenciado            |
+| PE406   | US04       | Validación de campos obligatorios del vehículo.                   | Se presentan mensajes de obligatoriedad en los campos placa y modelo.         | `driver-profile.png`                                    | Evidenciado            |
+| PE407   | US06       | Publicación de un espacio de estacionamiento.                     | Se visualiza una cochera con estado Publicada y sus datos asociados.          | `owner-create-parking.png`, `owner-parking-created.png` | Evidenciado            |
+| PE408   | US15       | Consulta de una solicitud de reserva del conductor.               | La reserva R-13 presenta el estado Solicitada.                                | `driver-reservation.png`                                | Evidenciado            |
+| PE409   | US17       | Recepción de una solicitud por parte del propietario.             | La reserva R-14 se visualiza con opciones de aceptación y rechazo.            | `owner-reservation-request.png`                         | Evidenciado            |
+| PE410   | US17       | Confirmación de una solicitud de reserva.                         | La reserva R-14 cambia del estado Solicitada al estado Confirmada.            | `owner-reservation-confirmed.png`                       | Evidenciado            |
+| PE411   | US02, US05 | Diferenciación de interfaces según el rol.                        | Se visualizan opciones de navegación diferentes para conductor y propietario. | `driver-home.png`, `owner-dashboard.png`                | Evidenciado            |
+| PE412   | US01       | Rechazo de nombres de usuario duplicados.                         | Pendiente de documentar.                                                      | —                                                       | Pendiente de acreditar |
+| PE413   | US02, US05 | Restricción de acceso directo a rutas de otros roles.             | Pendiente de documentar.                                                      | —                                                       | Pendiente de acreditar |
+| PE414   | US02       | Cierre de sesión y restricción del acceso posterior.              | Se observa la opción de cierre de sesión, pero falta documentar su resultado. | `driver-home.png`, `owner-dashboard.png`                | Evidencia parcial      |
+| PE415   | US02, US05 | Persistencia de sesión y datos después de recargar la aplicación. | Pendiente de documentar.                                                      | —                                                       | Pendiente de acreditar |
+
+Los escenarios de verificación correspondientes a la publicación y gestión de reservas complementan la validación funcional de historias implementadas durante Sprints anteriores, sin modificar las estimaciones en Story Points establecidas para el Sprint 4.
+
+El estado Evidenciado indica que existe una captura que sustenta el resultado observado para el escenario específico, sin representar necesariamente la aceptación completa de la User Story relacionada.
+
+##### Execution Summary
+
+Las evidencias obtenidas durante el Sprint 4 permiten documentar los principales avances funcionales correspondientes al sistema de autenticación y gestión de usuarios de ParkShare.
+
+Entre los resultados observados se encuentran:
+
+- Disponibilidad de las interfaces de registro e inicio de sesión.
+- Presentación de mensajes de error ante credenciales incorrectas.
+- Diferenciación de las interfaces correspondientes a conductores y propietarios.
+- Visualización del perfil y documentos de identidad del conductor.
+- Consulta de espacios de estacionamiento publicados.
+- Visualización de solicitudes de reserva.
+- Confirmación de solicitudes desde la interfaz del propietario.
+
+Estos resultados contribuyen a demostrar la evolución de ParkShare hacia una aplicación que incorpora la identificación de usuarios y experiencias diferenciadas según sus roles.
+
+Las evidencias de publicación, solicitud y confirmación corresponden a diferentes registros de prueba. Por tanto, permiten documentar operaciones funcionales del producto, aunque no constituyen una única prueba de extremo a extremo sobre la misma cochera y reserva.
+
+La verificación de los servicios REST, las respuestas HTTP, los mecanismos de autorización y los resultados del despliegue se complementará en los siguientes apartados del Sprint 4.
 
 ## 5.3. Validation Interviews
 
