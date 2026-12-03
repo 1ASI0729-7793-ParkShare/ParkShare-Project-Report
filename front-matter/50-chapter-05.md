@@ -2674,233 +2674,6 @@ Estos resultados contribuyen a fortalecer la integración entre los Web Services
 
 La documentación de los servicios facilita su comprensión, mantenimiento e integración por parte del equipo de desarrollo, permitiendo identificar los contratos REST y los resultados observados durante su ejecución.
 
-## 5.3. Validation Interviews
-
-### 5.3.1. Diseño de Entrevistas
-
-Las entrevistas de validación de ParkShare tienen como objetivo conocer la opinión de los usuarios pertenecientes a los segmentos objetivo respecto al Landing Page y a las principales funcionalidades propuestas en la Web Application.
-
-A diferencia de las entrevistas realizadas durante la etapa de Needfinding, en esta etapa los participantes podrán observar directamente la solución desarrollada. Durante cada sesión, el entrevistador realizará un recorrido por las principales secciones de ParkShare, explicando brevemente las opciones disponibles y mostrando los flujos relacionados con el segmento al que pertenece el participante.
-
-Posteriormente, el entrevistado podrá explorar la interfaz y responder una serie de preguntas orientadas a evaluar la claridad de la información, facilidad de uso, organización de las opciones, percepción de seguridad y utilidad de las funcionalidades presentadas.
-
-Para la validación se consideran los dos segmentos objetivo definidos para ParkShare:
-
-- **Segmento 1: Conductores en Zonas Urbanas.**
-- **Segmento 2: Propietarios de Espacios y Negocios.**
-
-#### Segmento 1: Conductores en Zonas Urbanas
-
-Para los participantes pertenecientes al segmento de conductores se presentará inicialmente el Landing Page de ParkShare, explicando su propuesta de valor y las principales secciones disponibles.
-
-Posteriormente se mostrarán las principales funcionalidades de la Web Application relacionadas con un conductor.
-
-Después de mostrar la solución, se realizarán las siguientes preguntas:
-
-1. Luego de revisar ParkShare, ¿te queda claro cuál es el objetivo de la plataforma?
-
-2. ¿Qué opinas de la forma en la que está organizada la página?
-
-3. ¿Te resultaría fácil encontrar una cochera disponible utilizando esta plataforma?
-
-4. ¿La información mostrada sobre cada cochera te parece suficiente para decidir si utilizarla?
-
-5. ¿Qué información consideras más importante antes de reservar un estacionamiento?
-
-6. ¿El proceso de reserva te parece fácil de comprender?
-
-7. ¿Te resulta clara la sección donde puedes consultar tus reservas?
-
-8. ¿Te parece sencillo encontrar y modificar la información de tu perfil y vehículo?
-
-9. ¿Qué opinas de las opciones de verificación de identidad?
-
-10. ¿Hay alguna sección, botón u opción que te haya resultado confusa?
-
-11. ¿Hay alguna información que consideres que falta en la plataforma?
-
-12. ¿Qué funcionalidad presentada te parece más útil?
-
-13. ¿Qué cambiarías o mejorarías de la aplicación?
-
-14. En una escala del 1 al 5, ¿qué tan fácil consideras que sería utilizar ParkShare?
-
-15. ¿Utilizarías ParkShare si necesitaras encontrar estacionamiento? ¿Por qué?
-
-#### Segmento 2: Propietarios de Espacios y Negocios
-
-Para los participantes pertenecientes al segmento de propietarios se realizará inicialmente un recorrido por el Landing Page, mostrando cómo ParkShare presenta la posibilidad de aprovechar espacios de estacionamiento disponibles para generar ingresos.
-
-Posteriormente se mostrarán las principales opciones de la Web Application relacionadas con la administración de espacios de estacionamiento.
-
-Después del recorrido se realizarán las siguientes preguntas:
-
-1. Luego de revisar ParkShare, ¿te queda claro qué beneficios ofrece la plataforma a un propietario?
-
-2. ¿Qué opinas de la organización de las opciones para administrar una cochera?
-
-3. ¿Te parece fácil identificar dónde publicar un nuevo espacio?
-
-4. ¿Los datos solicitados para registrar una cochera te parecen adecuados?
-
-5. ¿Te parece claro cómo establecer el precio del estacionamiento?
-
-6. ¿Te resulta comprensible cómo indicar los horarios o periodos en los que la cochera estará disponible?
-
-7. ¿Te parece sencillo modificar posteriormente los datos de una cochera?
-
-8. ¿La información mostrada sobre las cocheras publicadas te parece suficiente?
-
-9. ¿La sección de ingresos resulta fácil de comprender?
-
-10. ¿Qué información te gustaría conocer sobre los conductores antes de aceptar una reserva?
-
-11. ¿Las medidas de seguridad y verificación mostradas te generarían confianza para ofrecer tu espacio?
-
-12. ¿Hay alguna opción o sección que te haya resultado confusa?
-
-13. ¿Qué funcionalidad presentada te parece más útil como propietario?
-
-14. ¿Qué elemento añadirías o mejorarías?
-
-15. En una escala del 1 al 5, ¿qué tan fácil consideras que sería administrar una cochera mediante ParkShare?
-
-16. ¿Utilizarías ParkShare para ofrecer un espacio de estacionamiento disponible? ¿Por qué?
-
-### 5.3.2. Registro de Entrevistas
-
-#### Entrevista de Validación 1 — Segmento 1: Conductores en Zonas Urbanas
-
-**Datos del entrevistado**
-
-- **Nombres y apellidos:** Richard Palomino
-- **Edad:** 20 años
-- **Distrito:** SJL
-- **Segmento:** Conductores en Zonas Urbanas
-- **Inicio de la entrevista:** 00:00
-- **Duración aproximada:** 9 minutos 16 segundos
-- **URL del video:** https://youtu.be/ZxhUMCFCTQE?si=ejNBluJLtlklTBX5
-
-<div align="center">
-  <img src="../assets/chapter-05/interview-richard.png" alt="Entrevista de validación a Daniel Pinedo Gonzalez">
-  <p>
-    <i><b>Figura X.</b> Entrevista de validación realizada a Richard Palomino, participante del segmento Conductores en Zonas Urbanas</i>
-  </p>
-</div>
-
-##### Resumen de la entrevista
-
-Durante la sesión con el segmento de conductores, se presentó el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Richard Palomino, de 20 años y residente en San Juan de Lurigancho— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
-
-El participante manifestó comprender rápidamente la propuesta de valor de ParkShare y consideró que la navegación resulta ordenada e intuitiva, destacando la búsqueda y reserva en tiempo real mediante mapa o lista como su función más útil.
-
-Respecto a la información de las cocheras, consideró adecuados los datos básicos mostrados (ubicación, precio, horarios y fotos), aunque sugirió detallar el tamaño del espacio (para camionetas), si es techado, las medidas de seguridad (cámaras, vigilancia, rejas) y las valoraciones de otros usuarios.
-
-En cuanto al proceso de reserva y gestión de cuenta, encontró los pasos claros y valoró poder registrar los datos de su vehículo. No obstante, recomendó mostrar un resumen del costo total antes de pagar, separar las reservas por estado (activas, próximas y pasadas), explicar mejor la verificación de identidad y las políticas de cancelación, y añadir secciones de soporte, métodos de pago y preguntas frecuentes.
-
-Como principales oportunidades de mejora, propuso incorporar filtros avanzados (por precio, horario y distancia), un sistema de reseñas, notificaciones de recordatorio, navegación hacia la cochera y la opción de guardar espacios favoritos.
-
-Finalmente, calificó la facilidad de uso con **4.5 de 5** y afirmó que utilizaría ParkShare en zonas congestionadas como Miraflores o San Isidro para ahorrar tiempo, siempre que cuente con buenas reseñas y precios competitivos.
-
-#### Entrevista de Validación 2 — Segmento 1: Conductores en Zonas Urbanas
-
-**Datos del entrevistado**
-
-- **Nombres y apellidos:** Wilson Zapata
-- **Edad:** 46 años
-- **Distrito:** Breña
-- **Segmento:** Conductores en Zonas Urbanas
-- **Inicio de la entrevista:** 00:00
-- **Duración aproximada:** 24 minutos 52 segundos
-- **URL del video:** https://youtu.be/fpRhEHXe7mE
-
-<div align="center">
-  <img src="../assets/chapter-05/validation-interview-wilson.png" alt="Entrevista de validación a Wilson Zapata">
-  <p>
-    <i><b>Figura X.</b> Entrevista de validación realizada a Wilson Zapata, participante del segmento Conductores en Zonas Urbanas</i>
-  </p>
-</div>
-
-##### Resumen de la entrevista
-
-Durante la sesión con el segmento de conductores, se presentó el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Wilson Zapata, de 46 años y residente en Breña— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
-
-El participante realizo la observación en ajustar la lista de opciones para seleccionar en tipo de vehículo, ya que no se encuentra la opción de camioneta. Además, sugirió que se pueda visualizar el tamaño del espacio de estacionamiento para poder reservarlo según el tipo de vehículo. Además en la seccion de registrar o actualizar su vehiculo de su perfil recomienda establecer un formato en el campo de la placa de vehiculo con el guion fijado y un límite de caracteres para una placa de vehiculo de acuerdo a las normas del MTC, y que las mayusculas al introducir la placa del vehiculo se encuentren en mayúsculas. Además, en el campo de modelos de vehiculo deberia haber una tabla estándar para los modelos de vehiculos. También recomendó que se pueda visualizar la cantidad de cocheras disponibles en el mapa sin necesidad de reservarlas, para poder elegir la mejor opción según su ubicación y precio. Además que en el mapa digital se muestren los precios diferenciados de las cocheras con un juego de colores para poder diferenciar los precios más económicos de los más caros.
-
-En cuanto al proceso de reserva y gestión de cuenta, encontró los pasos claros y valoró poder registrar los datos de su vehículo. No obstante, recomendó mostrar un resumen del costo total antes de pagar, separar las reservas por estado (activas, próximas y pasadas), explicar mejor la verificación de identidad y las políticas de cancelación, y añadir secciones de soporte, métodos de pago y preguntas frecuentes.
-
-Finalmente, calificó la facilidad de uso con **4 de 5** y afirmó que utilizaría y recomendaria ParkShare diariamente porque frecuentemente usa este tipo de servicios si levantamos las observaciones clave como mostrar en el mapa la cantidad de cocheras disponibles sin reservar en una posicion del mapa.
-
----
-
-#### Entrevista de Validación 1 — Segmento 2: Propietarios de Espacios y Negocios
-
-**Datos del entrevistado**
-
-- **Nombres y apellidos:** Daniel Pinedo Gonzalez
-- **Edad:** 21 años
-- **Distrito:** Ventanilla
-- **Segmento:** Propietarios de Espacios y Negocios
-- **Inicio de la entrevista:** 00:00
-- **Duración aproximada:** 8 minutos 30 segundos
-- **URL del video:** https://www.youtube.com/watch?v=lqYY3AHs86Y
-
-<div align="center">
-  <img src="../assets/chapter-05/interview-daniel.png" alt="Entrevista de validación a Daniel Pinedo Gonzalez">
-  <p>
-    <i><b>Figura X.</b> Entrevista de validación realizada a Daniel Pinedo Gonzalez, participante del segmento Propietarios de Espacios y Negocios.</i>
-  </p>
-</div>
-
-##### Resumen de la entrevista
-
-Durante la sesión se presentó inicialmente el Landing Page de ParkShare, explicando la propuesta de valor de la plataforma para conductores y propietarios. Posteriormente se realizó un recorrido por la Web Application desde la perspectiva del propietario, mostrando el dashboard, la administración de cocheras, el formulario para publicar un nuevo espacio y la sección destinada a ingresos y transferencias.
-
-El entrevistado manifestó comprender con facilidad la propuesta de ParkShare y consideró útil la posibilidad de publicar espacios disponibles para generar ingresos adicionales. Asimismo, indicó que la organización de las opciones dentro de la plataforma resulta ordenada y que las principales funcionalidades pueden identificarse con relativa facilidad después de un breve recorrido.
-
-Respecto al proceso de publicación de una cochera, consideró adecuados los datos solicitados, especialmente la dirección, tarifa, características, horarios y fotografías. También señaló que la configuración de la tarifa y de los periodos de disponibilidad resulta sencilla de comprender.
-
-En relación con la administración de los espacios publicados, el participante consideró que la información disponible es suficiente, aunque sugirió mostrar de manera más visible la cantidad de reservas realizadas en cada cochera.
-
-La sección de ingresos también fue percibida positivamente debido a la separación entre balance y transacciones, así como a la posibilidad de solicitar transferencias desde la misma plataforma.
-
-En cuanto a seguridad, el entrevistado manifestó que sería importante conocer información del conductor como su nombre, estado de verificación, calificación y datos básicos del vehículo. Asimismo, señaló que los mecanismos de verificación tanto para conductores como para propietarios incrementarían su confianza al momento de ofrecer un espacio.
-
-Como principal oportunidad de mejora, propuso incorporar estadísticas más detalladas para cada cochera, como los horarios con mayor cantidad de reservas y los ingresos generados individualmente por cada espacio.
-
-Finalmente, calificó la facilidad de administración de una cochera con **4 de 5** y afirmó que utilizaría ParkShare para ofrecer un espacio disponible, especialmente como una alternativa para aprovechar una cochera que permanece vacía durante determinadas horas y generar ingresos adicionales.
-
-#### Entrevista de Validación 2 — Segmento 2: Propietarios de Espacios y Negocios
-
-**Datos del entrevistado**
-
-- **Nombres y apellidos:** Jilbert Rivera
-- **Edad:** 50 años
-- **Distrito:** Jesús María
-- **Segmento:** Propietarios de Espacios y Negocios
-- **Inicio de la entrevista:** 00:00
-- **Duración aproximada:** 14 minutos 10 segundos
-- **URL del video:** https://youtu.be/kjyZiVDKnZY
-
-<div align="center">
-  <img src="../assets/chapter-05/validation-interview-jilbert.png" alt="Entrevista de validación a Jilbert Rivera">
-  <p>
-    <i><b>Figura X.</b> Entrevista de validación realizada a Jilbert Rivera, participante del segmento Propietarios de Espacios y Negocios.</i>
-  </p>
-</div>
-
-##### Resumen de la entrevista
-
-Durante la sesión se presentó inicialmente el Landing Page de ParkShare, explicando la propuesta de valor de la plataforma para conductores y propietarios. Posteriormente se realizó un recorrido por la Web Application desde la perspectiva del propietario, mostrando el dashboard, la administración de cocheras, el formulario para publicar un nuevo espacio y la sección destinada a ingresos y transferencias.
-
-Entre sus observaciones el entrevistado indicó que la información mostrada en el dashboard es clara pero que en la organización de las opciones para administrar una cochera consideremos realizar mayor contraste entre las opciones para editar la tarifa del uso de la cochera por hora y cambiar de horarios o asignarle a un solo boton de editar el poder modificar todos los campos del registro de una cochera. Asimismo, consideró adecuado el proceso de publicación de un nuevo espacio, destacando la importancia de incluir fotografías y detalles sobre las características del estacionamiento.
-
-La sección de ingresos también fue percibida positivamente debido a la separación entre balance y transacciones, así como a la posibilidad de solicitar transferencias desde la misma plataforma.
-
-Finalmente, calificó la facilidad de administración de una cochera con 4 de 5 y afirmó que utilizaría ParkShare como una alternativa para aprovechar una cochera que permanece vacía durante determinadas horas y generar ingresos adicionales.
-
----
-
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
 Durante el Sprint 4 se realizaron actividades orientadas a la consolidación del despliegue de los productos digitales de ParkShare, manteniendo la infraestructura establecida durante los incrementos anteriores e incorporando las nuevas funcionalidades correspondientes al sistema de autenticación, gestión de usuarios y vinculación de perfiles.
@@ -3295,6 +3068,233 @@ El uso de GitHub, Trello y los mecanismos de coordinación del equipo facilitó 
 Asimismo, las estadísticas acumuladas permiten identificar la participación de los integrantes en los diferentes productos digitales desarrollados durante el ciclo de vida de ParkShare.
 
 Finalmente, las evidencias de colaboración obtenidas complementan el registro de participación individual de los integrantes y proporcionan información verificable para la evaluación correspondiente a la Release Review.
+
+## 5.3. Validation Interviews
+
+### 5.3.1. Diseño de Entrevistas
+
+Las entrevistas de validación de ParkShare tienen como objetivo conocer la opinión de los usuarios pertenecientes a los segmentos objetivo respecto al Landing Page y a las principales funcionalidades propuestas en la Web Application.
+
+A diferencia de las entrevistas realizadas durante la etapa de Needfinding, en esta etapa los participantes podrán observar directamente la solución desarrollada. Durante cada sesión, el entrevistador realizará un recorrido por las principales secciones de ParkShare, explicando brevemente las opciones disponibles y mostrando los flujos relacionados con el segmento al que pertenece el participante.
+
+Posteriormente, el entrevistado podrá explorar la interfaz y responder una serie de preguntas orientadas a evaluar la claridad de la información, facilidad de uso, organización de las opciones, percepción de seguridad y utilidad de las funcionalidades presentadas.
+
+Para la validación se consideran los dos segmentos objetivo definidos para ParkShare:
+
+- **Segmento 1: Conductores en Zonas Urbanas.**
+- **Segmento 2: Propietarios de Espacios y Negocios.**
+
+#### Segmento 1: Conductores en Zonas Urbanas
+
+Para los participantes pertenecientes al segmento de conductores se presentará inicialmente el Landing Page de ParkShare, explicando su propuesta de valor y las principales secciones disponibles.
+
+Posteriormente se mostrarán las principales funcionalidades de la Web Application relacionadas con un conductor.
+
+Después de mostrar la solución, se realizarán las siguientes preguntas:
+
+1. Luego de revisar ParkShare, ¿te queda claro cuál es el objetivo de la plataforma?
+
+2. ¿Qué opinas de la forma en la que está organizada la página?
+
+3. ¿Te resultaría fácil encontrar una cochera disponible utilizando esta plataforma?
+
+4. ¿La información mostrada sobre cada cochera te parece suficiente para decidir si utilizarla?
+
+5. ¿Qué información consideras más importante antes de reservar un estacionamiento?
+
+6. ¿El proceso de reserva te parece fácil de comprender?
+
+7. ¿Te resulta clara la sección donde puedes consultar tus reservas?
+
+8. ¿Te parece sencillo encontrar y modificar la información de tu perfil y vehículo?
+
+9. ¿Qué opinas de las opciones de verificación de identidad?
+
+10. ¿Hay alguna sección, botón u opción que te haya resultado confusa?
+
+11. ¿Hay alguna información que consideres que falta en la plataforma?
+
+12. ¿Qué funcionalidad presentada te parece más útil?
+
+13. ¿Qué cambiarías o mejorarías de la aplicación?
+
+14. En una escala del 1 al 5, ¿qué tan fácil consideras que sería utilizar ParkShare?
+
+15. ¿Utilizarías ParkShare si necesitaras encontrar estacionamiento? ¿Por qué?
+
+#### Segmento 2: Propietarios de Espacios y Negocios
+
+Para los participantes pertenecientes al segmento de propietarios se realizará inicialmente un recorrido por el Landing Page, mostrando cómo ParkShare presenta la posibilidad de aprovechar espacios de estacionamiento disponibles para generar ingresos.
+
+Posteriormente se mostrarán las principales opciones de la Web Application relacionadas con la administración de espacios de estacionamiento.
+
+Después del recorrido se realizarán las siguientes preguntas:
+
+1. Luego de revisar ParkShare, ¿te queda claro qué beneficios ofrece la plataforma a un propietario?
+
+2. ¿Qué opinas de la organización de las opciones para administrar una cochera?
+
+3. ¿Te parece fácil identificar dónde publicar un nuevo espacio?
+
+4. ¿Los datos solicitados para registrar una cochera te parecen adecuados?
+
+5. ¿Te parece claro cómo establecer el precio del estacionamiento?
+
+6. ¿Te resulta comprensible cómo indicar los horarios o periodos en los que la cochera estará disponible?
+
+7. ¿Te parece sencillo modificar posteriormente los datos de una cochera?
+
+8. ¿La información mostrada sobre las cocheras publicadas te parece suficiente?
+
+9. ¿La sección de ingresos resulta fácil de comprender?
+
+10. ¿Qué información te gustaría conocer sobre los conductores antes de aceptar una reserva?
+
+11. ¿Las medidas de seguridad y verificación mostradas te generarían confianza para ofrecer tu espacio?
+
+12. ¿Hay alguna opción o sección que te haya resultado confusa?
+
+13. ¿Qué funcionalidad presentada te parece más útil como propietario?
+
+14. ¿Qué elemento añadirías o mejorarías?
+
+15. En una escala del 1 al 5, ¿qué tan fácil consideras que sería administrar una cochera mediante ParkShare?
+
+16. ¿Utilizarías ParkShare para ofrecer un espacio de estacionamiento disponible? ¿Por qué?
+
+### 5.3.2. Registro de Entrevistas
+
+#### Entrevista de Validación 1 — Segmento 1: Conductores en Zonas Urbanas
+
+**Datos del entrevistado**
+
+- **Nombres y apellidos:** Richard Palomino
+- **Edad:** 20 años
+- **Distrito:** SJL
+- **Segmento:** Conductores en Zonas Urbanas
+- **Inicio de la entrevista:** 00:00
+- **Duración aproximada:** 9 minutos 16 segundos
+- **URL del video:** https://youtu.be/ZxhUMCFCTQE?si=ejNBluJLtlklTBX5
+
+<div align="center">
+  <img src="../assets/chapter-05/interview-richard.png" alt="Entrevista de validación a Daniel Pinedo Gonzalez">
+  <p>
+    <i><b>Figura X.</b> Entrevista de validación realizada a Richard Palomino, participante del segmento Conductores en Zonas Urbanas</i>
+  </p>
+</div>
+
+##### Resumen de la entrevista
+
+Durante la sesión con el segmento de conductores, se presentó el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Richard Palomino, de 20 años y residente en San Juan de Lurigancho— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
+
+El participante manifestó comprender rápidamente la propuesta de valor de ParkShare y consideró que la navegación resulta ordenada e intuitiva, destacando la búsqueda y reserva en tiempo real mediante mapa o lista como su función más útil.
+
+Respecto a la información de las cocheras, consideró adecuados los datos básicos mostrados (ubicación, precio, horarios y fotos), aunque sugirió detallar el tamaño del espacio (para camionetas), si es techado, las medidas de seguridad (cámaras, vigilancia, rejas) y las valoraciones de otros usuarios.
+
+En cuanto al proceso de reserva y gestión de cuenta, encontró los pasos claros y valoró poder registrar los datos de su vehículo. No obstante, recomendó mostrar un resumen del costo total antes de pagar, separar las reservas por estado (activas, próximas y pasadas), explicar mejor la verificación de identidad y las políticas de cancelación, y añadir secciones de soporte, métodos de pago y preguntas frecuentes.
+
+Como principales oportunidades de mejora, propuso incorporar filtros avanzados (por precio, horario y distancia), un sistema de reseñas, notificaciones de recordatorio, navegación hacia la cochera y la opción de guardar espacios favoritos.
+
+Finalmente, calificó la facilidad de uso con **4.5 de 5** y afirmó que utilizaría ParkShare en zonas congestionadas como Miraflores o San Isidro para ahorrar tiempo, siempre que cuente con buenas reseñas y precios competitivos.
+
+#### Entrevista de Validación 2 — Segmento 1: Conductores en Zonas Urbanas
+
+**Datos del entrevistado**
+
+- **Nombres y apellidos:** Wilson Zapata
+- **Edad:** 46 años
+- **Distrito:** Breña
+- **Segmento:** Conductores en Zonas Urbanas
+- **Inicio de la entrevista:** 00:00
+- **Duración aproximada:** 24 minutos 52 segundos
+- **URL del video:** https://youtu.be/fpRhEHXe7mE
+
+<div align="center">
+  <img src="../assets/chapter-05/validation-interview-wilson.png" alt="Entrevista de validación a Wilson Zapata">
+  <p>
+    <i><b>Figura X.</b> Entrevista de validación realizada a Wilson Zapata, participante del segmento Conductores en Zonas Urbanas</i>
+  </p>
+</div>
+
+##### Resumen de la entrevista
+
+Durante la sesión con el segmento de conductores, se presentó el Landing Page de ParkShare, explicando el funcionamiento del proyecto y su calculadora de tarifas. Posteriormente, el entrevistado —Wilson Zapata, de 46 años y residente en Breña— interactuó con la plataforma revisando el proceso de búsqueda, registro de vehículo y reserva de espacios.
+
+El participante realizo la observación en ajustar la lista de opciones para seleccionar en tipo de vehículo, ya que no se encuentra la opción de camioneta. Además, sugirió que se pueda visualizar el tamaño del espacio de estacionamiento para poder reservarlo según el tipo de vehículo. Además en la seccion de registrar o actualizar su vehiculo de su perfil recomienda establecer un formato en el campo de la placa de vehiculo con el guion fijado y un límite de caracteres para una placa de vehiculo de acuerdo a las normas del MTC, y que las mayusculas al introducir la placa del vehiculo se encuentren en mayúsculas. Además, en el campo de modelos de vehiculo deberia haber una tabla estándar para los modelos de vehiculos. También recomendó que se pueda visualizar la cantidad de cocheras disponibles en el mapa sin necesidad de reservarlas, para poder elegir la mejor opción según su ubicación y precio. Además que en el mapa digital se muestren los precios diferenciados de las cocheras con un juego de colores para poder diferenciar los precios más económicos de los más caros.
+
+En cuanto al proceso de reserva y gestión de cuenta, encontró los pasos claros y valoró poder registrar los datos de su vehículo. No obstante, recomendó mostrar un resumen del costo total antes de pagar, separar las reservas por estado (activas, próximas y pasadas), explicar mejor la verificación de identidad y las políticas de cancelación, y añadir secciones de soporte, métodos de pago y preguntas frecuentes.
+
+Finalmente, calificó la facilidad de uso con **4 de 5** y afirmó que utilizaría y recomendaria ParkShare diariamente porque frecuentemente usa este tipo de servicios si levantamos las observaciones clave como mostrar en el mapa la cantidad de cocheras disponibles sin reservar en una posicion del mapa.
+
+---
+
+#### Entrevista de Validación 1 — Segmento 2: Propietarios de Espacios y Negocios
+
+**Datos del entrevistado**
+
+- **Nombres y apellidos:** Daniel Pinedo Gonzalez
+- **Edad:** 21 años
+- **Distrito:** Ventanilla
+- **Segmento:** Propietarios de Espacios y Negocios
+- **Inicio de la entrevista:** 00:00
+- **Duración aproximada:** 8 minutos 30 segundos
+- **URL del video:** https://www.youtube.com/watch?v=lqYY3AHs86Y
+
+<div align="center">
+  <img src="../assets/chapter-05/interview-daniel.png" alt="Entrevista de validación a Daniel Pinedo Gonzalez">
+  <p>
+    <i><b>Figura X.</b> Entrevista de validación realizada a Daniel Pinedo Gonzalez, participante del segmento Propietarios de Espacios y Negocios.</i>
+  </p>
+</div>
+
+##### Resumen de la entrevista
+
+Durante la sesión se presentó inicialmente el Landing Page de ParkShare, explicando la propuesta de valor de la plataforma para conductores y propietarios. Posteriormente se realizó un recorrido por la Web Application desde la perspectiva del propietario, mostrando el dashboard, la administración de cocheras, el formulario para publicar un nuevo espacio y la sección destinada a ingresos y transferencias.
+
+El entrevistado manifestó comprender con facilidad la propuesta de ParkShare y consideró útil la posibilidad de publicar espacios disponibles para generar ingresos adicionales. Asimismo, indicó que la organización de las opciones dentro de la plataforma resulta ordenada y que las principales funcionalidades pueden identificarse con relativa facilidad después de un breve recorrido.
+
+Respecto al proceso de publicación de una cochera, consideró adecuados los datos solicitados, especialmente la dirección, tarifa, características, horarios y fotografías. También señaló que la configuración de la tarifa y de los periodos de disponibilidad resulta sencilla de comprender.
+
+En relación con la administración de los espacios publicados, el participante consideró que la información disponible es suficiente, aunque sugirió mostrar de manera más visible la cantidad de reservas realizadas en cada cochera.
+
+La sección de ingresos también fue percibida positivamente debido a la separación entre balance y transacciones, así como a la posibilidad de solicitar transferencias desde la misma plataforma.
+
+En cuanto a seguridad, el entrevistado manifestó que sería importante conocer información del conductor como su nombre, estado de verificación, calificación y datos básicos del vehículo. Asimismo, señaló que los mecanismos de verificación tanto para conductores como para propietarios incrementarían su confianza al momento de ofrecer un espacio.
+
+Como principal oportunidad de mejora, propuso incorporar estadísticas más detalladas para cada cochera, como los horarios con mayor cantidad de reservas y los ingresos generados individualmente por cada espacio.
+
+Finalmente, calificó la facilidad de administración de una cochera con **4 de 5** y afirmó que utilizaría ParkShare para ofrecer un espacio disponible, especialmente como una alternativa para aprovechar una cochera que permanece vacía durante determinadas horas y generar ingresos adicionales.
+
+#### Entrevista de Validación 2 — Segmento 2: Propietarios de Espacios y Negocios
+
+**Datos del entrevistado**
+
+- **Nombres y apellidos:** Jilbert Rivera
+- **Edad:** 50 años
+- **Distrito:** Jesús María
+- **Segmento:** Propietarios de Espacios y Negocios
+- **Inicio de la entrevista:** 00:00
+- **Duración aproximada:** 14 minutos 10 segundos
+- **URL del video:** https://youtu.be/kjyZiVDKnZY
+
+<div align="center">
+  <img src="../assets/chapter-05/validation-interview-jilbert.png" alt="Entrevista de validación a Jilbert Rivera">
+  <p>
+    <i><b>Figura X.</b> Entrevista de validación realizada a Jilbert Rivera, participante del segmento Propietarios de Espacios y Negocios.</i>
+  </p>
+</div>
+
+##### Resumen de la entrevista
+
+Durante la sesión se presentó inicialmente el Landing Page de ParkShare, explicando la propuesta de valor de la plataforma para conductores y propietarios. Posteriormente se realizó un recorrido por la Web Application desde la perspectiva del propietario, mostrando el dashboard, la administración de cocheras, el formulario para publicar un nuevo espacio y la sección destinada a ingresos y transferencias.
+
+Entre sus observaciones el entrevistado indicó que la información mostrada en el dashboard es clara pero que en la organización de las opciones para administrar una cochera consideremos realizar mayor contraste entre las opciones para editar la tarifa del uso de la cochera por hora y cambiar de horarios o asignarle a un solo boton de editar el poder modificar todos los campos del registro de una cochera. Asimismo, consideró adecuado el proceso de publicación de un nuevo espacio, destacando la importancia de incluir fotografías y detalles sobre las características del estacionamiento.
+
+La sección de ingresos también fue percibida positivamente debido a la separación entre balance y transacciones, así como a la posibilidad de solicitar transferencias desde la misma plataforma.
+
+Finalmente, calificó la facilidad de administración de una cochera con 4 de 5 y afirmó que utilizaría ParkShare como una alternativa para aprovechar una cochera que permanece vacía durante determinadas horas y generar ingresos adicionales.
+
+---
 
 ### 5.3.3. Evaluaciones según heurísticas
 
