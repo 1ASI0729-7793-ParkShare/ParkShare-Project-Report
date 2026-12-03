@@ -2382,6 +2382,298 @@ Las evidencias de publicación, solicitud y confirmación corresponden a diferen
 
 La verificación de los servicios REST, las respuestas HTTP, los mecanismos de autorización y los resultados del despliegue se complementará en los siguientes apartados del Sprint 4.
 
+#### 5.2.4.6. Services Documentation Evidence for Sprint Review
+
+Durante el Sprint 4 se fortalecieron los Web Services de ParkShare mediante la actualización de las funcionalidades correspondientes al bounded context Identity & Access Management, incluyendo el registro de usuarios, la autenticación mediante tokens JWT, la asignación de roles y la vinculación de cuentas con sus respectivos perfiles.
+
+Para la documentación de los servicios REST se mantuvo el uso de OpenAPI Specification mediante Springdoc OpenAPI y Swagger UI, permitiendo consultar los contratos de los servicios, identificar los parámetros requeridos y ejecutar solicitudes HTTP directamente contra el backend desplegado.
+
+La documentación de los Web Services se encuentra disponible en:
+
+[ParkShare Platform API - Swagger UI](https://parkshare-platform.onrender.com/swagger-ui/index.html)
+
+El código fuente de los servicios se encuentra disponible en:
+
+[ParkShare-Platform - GitHub Repository](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform)
+
+La URL base de los servicios REST utilizados por la Web Application es:
+
+`https://parkshare-platform.onrender.com/api/v1`
+
+##### Services Scope
+
+Durante este incremento se priorizó el fortalecimiento de los servicios relacionados con la autenticación, gestión de usuarios y vinculación de perfiles.
+
+| Resource               | HTTP Method | Endpoint                         | Description                                                      |
+| ---------------------- | ----------- | -------------------------------- | ---------------------------------------------------------------- |
+| Users                  | POST        | `/api/v1/users`                  | Registra una cuenta de usuario con el rol seleccionado.          |
+| Users                  | GET         | `/api/v1/users`                  | Recupera las cuentas registradas y sus roles asociados.          |
+| Users                  | GET         | `/api/v1/users/{userId}`         | Recupera la información de una cuenta mediante su identificador. |
+| Tokens                 | POST        | `/api/v1/tokens`                 | Autentica al usuario y genera un token JWT.                      |
+| Roles                  | GET         | `/api/v1/roles`                  | Recupera los roles disponibles en el sistema.                    |
+| Profiles               | GET         | `/api/v1/profiles/{id}`          | Recupera la información de un perfil mediante su identificador.  |
+| Profiles               | PUT         | `/api/v1/profiles/{id}`          | Actualiza la información correspondiente al perfil.              |
+| Verification Documents | GET         | `/api/v1/verification-documents` | Recupera los registros de documentos de verificación.            |
+
+Los servicios descritos forman parte de los recursos implementados en el backend de ParkShare. Las evidencias de ejecución presentadas en este apartado se concentran en las operaciones de registro y autenticación de usuarios.
+
+##### User Registration Service
+
+Para comprobar el funcionamiento del registro de usuarios se utilizó el endpoint:
+
+`POST /api/v1/users`
+
+Este servicio permite registrar nuevas cuentas mediante el envío de un nombre de usuario, una contraseña y el tipo de cuenta seleccionado.
+
+Los tipos de cuenta contemplados en el registro público corresponden a DRIVER y OWNER, permitiendo diferenciar a los usuarios que desean reservar espacios de estacionamiento de aquellos que desean publicar sus propias cocheras.
+
+La estructura de la solicitud utilizada durante la prueba fue la siguiente, omitiendo la contraseña por motivos de seguridad:
+
+```json
+{
+  "username": "parkshare_tb2_test",
+  "password": "[REDACTED]",
+  "role": "DRIVER"
+}
+```
+
+<div align="center">
+
+![User Registration Request](../assets/chapter-05/sprint-4/swagger-sign-up-0.png)
+
+_Solicitud de registro de una nueva cuenta mediante Swagger UI. Fuente: elaboración propia._
+
+</div>
+
+Como resultado de la ejecución, el servidor devolvió el código HTTP:
+
+`201 Created`
+
+<div align="center">
+
+![User Registration Response](../assets/chapter-05/sprint-4/swagger-sign-up-1.png)
+
+_Respuesta HTTP 201 correspondiente al registro exitoso de una cuenta de usuario. Fuente: elaboración propia._
+
+</div>
+
+El cuerpo de la respuesta obtenida fue:
+
+```json
+{
+  "id": 13,
+  "username": "parkshare_tb2_test",
+  "roles": ["ROLE_DRIVER"],
+  "profileId": 13
+}
+```
+
+La respuesta permite identificar la cuenta creada, el rol asignado y el identificador del perfil vinculado.
+
+La incorporación del atributo `profileId` constituye uno de los principales avances del Sprint 4, debido a que permite relacionar las cuentas administradas por el bounded context IAM con los perfiles utilizados por los demás módulos de ParkShare.
+
+Esta evidencia se relaciona con las historias US01 y US05, así como con las tareas TSK401 y TSK402 del Sprint Backlog 4.
+
+##### Duplicate User Registration Validation
+
+Como parte de la validación de los escenarios alternativos del registro de usuarios, se ejecutó nuevamente una solicitud utilizando un nombre de usuario previamente registrado.
+
+El servidor respondió con el siguiente código HTTP:
+
+`409 Conflict`
+
+<div align="center">
+
+![Duplicate User Registration](../assets/chapter-05/sprint-4/swagger-sign-up-error.png)
+
+_Respuesta HTTP 409 ante un intento de registro con un nombre de usuario existente. Fuente: elaboración propia._
+
+</div>
+
+El cuerpo de la respuesta obtenida fue:
+
+```json
+{
+  "type": "/api/v1/errors/conflict",
+  "title": "Resource Conflict",
+  "status": 409,
+  "detail": "User already exists",
+  "instance": "/api/v1/users",
+  "code": "USER_CONFLICT",
+  "details": "Username already exists"
+}
+```
+
+Este resultado permite comprobar que los Web Services rechazan las solicitudes de registro cuando el nombre de usuario ya se encuentra registrado.
+
+Asimismo, el servicio proporciona una respuesta estructurada que permite identificar el conflicto y facilita la comunicación del error hacia la Web Application.
+
+La prueba acredita el escenario crítico EC01 del Capítulo III, relacionado con la prevención de registros duplicados.
+
+##### Authentication and JWT Generation
+
+Para comprobar el funcionamiento del servicio de autenticación se utilizó el endpoint:
+
+`POST /api/v1/tokens`
+
+Este servicio recibe las credenciales de una cuenta registrada y, cuando la autenticación es satisfactoria, devuelve un token JWT junto con la información correspondiente al usuario.
+
+La estructura de la solicitud utilizada fue:
+
+```json
+{
+  "username": "parkshare_tb2_test",
+  "password": "[REDACTED]"
+}
+```
+
+<div align="center">
+
+![Authentication Request](../assets/chapter-05/sprint-4/swagger-sign-in-0.png)
+
+_Solicitud de autenticación mediante el endpoint POST /api/v1/tokens. Fuente: elaboración propia._
+
+</div>
+
+Como resultado de la ejecución, el servidor devolvió:
+
+`200 OK`
+
+<div align="center">
+
+![Authentication Response](../assets/chapter-05/sprint-4/swagger-sign-in-1.png)
+
+_Respuesta satisfactoria del servicio de autenticación con generación de un token JWT. Fuente: elaboración propia._
+
+</div>
+
+La estructura de la respuesta obtenida se presenta a continuación, omitiendo el valor del token por motivos de seguridad:
+
+```json
+{
+  "id": 13,
+  "username": "parkshare_tb2_test",
+  "token": "[REDACTED]",
+  "roles": ["ROLE_DRIVER"],
+  "profileId": 13
+}
+```
+
+Los atributos de la respuesta cumplen las siguientes responsabilidades:
+
+| Attribute   | Description                                          |
+| ----------- | ---------------------------------------------------- |
+| `id`        | Identificador de la cuenta autenticada.              |
+| `username`  | Nombre de usuario correspondiente a la cuenta.       |
+| `token`     | Token JWT generado por el servicio de autenticación. |
+| `roles`     | Roles asociados a la cuenta autenticada.             |
+| `profileId` | Identificador del perfil vinculado a la cuenta.      |
+
+La inclusión de los roles y del identificador del perfil permite que la Web Application disponga de la información necesaria para diferenciar las funcionalidades presentadas al usuario y relacionar las operaciones del producto con su perfil.
+
+Asimismo, se observa que los identificadores devueltos durante las operaciones de registro e inicio de sesión corresponden a la misma cuenta y perfil.
+
+Esta evidencia se relaciona con las historias US02 y US05 y con las tareas TSK401, TSK404 y TSK405 del Sprint Backlog 4.
+
+##### Invalid Credentials Validation
+
+Como parte de la comprobación de los escenarios alternativos del servicio de autenticación, se ejecutó una solicitud utilizando credenciales incorrectas.
+
+El servidor respondió con el siguiente código HTTP:
+
+`401 Unauthorized`
+
+<div align="center">
+
+![Invalid Credentials Response](../assets/chapter-05/sprint-4/swagger-sign-in-error.png)
+
+_Respuesta HTTP 401 obtenida ante un intento de autenticación con credenciales incorrectas. Fuente: elaboración propia._
+
+</div>
+
+El cuerpo de la respuesta obtenido fue:
+
+```json
+{
+  "type": "about:blank",
+  "title": "Authentication failed",
+  "status": 401,
+  "detail": "Invalid username or password",
+  "instance": "/api/v1/tokens"
+}
+```
+
+Este resultado permite comprobar que el servicio de autenticación rechaza las credenciales incorrectas y proporciona una respuesta estructurada para comunicar el error al cliente.
+
+La evidencia complementa el resultado observado en la Web Application, donde se presenta un mensaje de error al ingresar credenciales inválidas.
+
+Esta prueba permite acreditar el escenario crítico EC02 correspondiente a la US02.
+
+##### Integration between IAM and Profile
+
+Uno de los principales avances del Sprint 4 corresponde a la integración entre los bounded contexts Identity & Access Management y Profile.
+
+A partir de las respuestas obtenidas durante las pruebas de registro e inicio de sesión, se observa que ambos servicios proporcionan un identificador de perfil asociado a la cuenta del usuario.
+
+| Operation           | User ID | Profile ID | Assigned Role |
+| ------------------- | ------: | ---------: | ------------- |
+| User Registration   |      13 |         13 | ROLE_DRIVER   |
+| User Authentication |      13 |         13 | ROLE_DRIVER   |
+
+La correspondencia entre los valores obtenidos permite documentar la consistencia de la referencia al perfil entre ambas operaciones.
+
+Esta integración proporciona la información necesaria para que los componentes de la Web Application puedan utilizar el identificador del perfil autenticado en las funcionalidades relacionadas con reservas, espacios de estacionamiento, gestión de vehículos y consulta de indicadores del propietario.
+
+La implementación de esta integración se encuentra respaldada por los siguientes commits del backend:
+
+- [93f538a - Account and Profile Integration](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/93f538a).
+- [99dcdfd - Automatic Profile Creation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/99dcdfd).
+- [089bb71 - Identity Documents Creation](https://github.com/1ASI0729-7793-ParkShare/ParkShare-Platform/commit/089bb71).
+
+##### Services Validation Results
+
+A continuación, se presentan los resultados de las pruebas satisfactorias correspondientes a los servicios de registro y autenticación documentados durante el Sprint 4.
+
+| Test ID | User Story | HTTP Method | Endpoint         | Test Scenario                                                               | Expected Status | Actual Status | Result |
+| ------- | ---------- | ----------- | ---------------- | --------------------------------------------------------------------------- | --------------- | ------------- | ------ |
+| PS401   | US01, US05 | POST        | `/api/v1/users`  | Registro de una nueva cuenta con datos válidos.                             | 201             | 201           | Passed |
+| PS402   | US01       | POST        | `/api/v1/users`  | Registro con un nombre de usuario existente.                                | 409             | 409           | Passed |
+| PS403   | US02, US05 | POST        | `/api/v1/tokens` | Autenticación con credenciales válidas y recuperación de roles y profileId. | 200             | 200           | Passed |
+| PS404   | US02       | POST        | `/api/v1/tokens` | Autenticación con credenciales incorrectas.                                 | 401             | 401           | Passed |
+
+Los resultados presentados permiten documentar tanto escenarios de ejecución exitosa como escenarios alternativos relacionados con la validación de credenciales y la prevención de registros duplicados.
+
+El alcance de las evidencias presentadas en esta sección corresponde a las operaciones de registro y autenticación. La validación de otros servicios y mecanismos de autorización constituye una actividad complementaria.
+
+##### Services Traceability
+
+| User Story | Task ID                | Service                                     | Validation Evidence |
+| ---------- | ---------------------- | ------------------------------------------- | ------------------- |
+| US01       | TSK402, TSK404         | POST `/api/v1/users`                        | PS401, PS402        |
+| US02       | TSK401, TSK404, TSK405 | POST `/api/v1/tokens`                       | PS403, PS404        |
+| US05       | TSK401, TSK402         | POST `/api/v1/users`, POST `/api/v1/tokens` | PS401, PS403        |
+
+La matriz permite establecer una relación entre las historias de usuario, las tareas implementadas durante el Sprint 4 y las evidencias obtenidas mediante la ejecución de los Web Services.
+
+##### Services Documentation Summary
+
+Durante el Sprint 4 se consolidó la documentación de los servicios REST correspondientes al registro y autenticación de usuarios mediante OpenAPI y Swagger UI.
+
+Las evidencias presentadas permiten acreditar los siguientes resultados:
+
+- Registro satisfactorio de nuevas cuentas de usuario.
+- Asignación del rol correspondiente al tipo de cuenta seleccionado.
+- Devolución del identificador del perfil vinculado durante el registro.
+- Prevención de registros con nombres de usuario duplicados.
+- Autenticación mediante credenciales válidas.
+- Generación de tokens JWT.
+- Recuperación de roles y del identificador del perfil asociado.
+- Rechazo de credenciales incorrectas mediante respuestas HTTP estructuradas.
+
+Estos resultados contribuyen a fortalecer la integración entre los Web Services y la Web Application de ParkShare, proporcionando una base para la gestión de cuentas, sesiones y funcionalidades asociadas a los diferentes tipos de usuario.
+
+La documentación de los servicios facilita su comprensión, mantenimiento e integración por parte del equipo de desarrollo, permitiendo identificar los contratos REST y los resultados observados durante su ejecución.
+
 ## 5.3. Validation Interviews
 
 ### 5.3.1. Diseño de Entrevistas
